@@ -1,4 +1,4 @@
-import { SOCIALS } from './consts'
+import { SOCIALS } from 'constants/socials'
 
 import Profile from 'assets/profile.png'
 

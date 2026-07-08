@@ -84,12 +84,7 @@ export const ProjectsHeader = styled.div`
   justify-content: center;
 
   h2 {
-    font-size: ${({ theme }) => theme.FONT_SIZE.XXLARGE};
     text-align: left !important;
-  }
-
-  h2 span {
-    font-size: ${({ theme }) => theme.FONT_SIZE.XXLARGE};
   }
 `
 
