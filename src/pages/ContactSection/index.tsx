@@ -145,7 +145,9 @@ export const ContactSection = () => {
         <ContactInfoPanel>
           <ContactInfoHeader>
             <ContactEyebrow>{CONTACT_ALTERNATIVE_EYEBROW[lang]}</ContactEyebrow>
-            <ContactPanelTitle>{CONTACT_ALTERNATIVE_TITLE[lang]}</ContactPanelTitle>
+            <ContactPanelTitle>
+              {CONTACT_ALTERNATIVE_TITLE[lang]}
+            </ContactPanelTitle>
             <ContactPanelDescription>
               {CONTACT_ALTERNATIVE_DESCRIPTION[lang]}
             </ContactPanelDescription>
@@ -162,11 +164,7 @@ export const ContactSection = () => {
               >
                 <ContactLinkMeta>
                   <ContactLinkIcon $tone={link.tone}>
-                    <Icon
-                      name={link.iconName}
-                      size={20}
-                      color={link.tone}
-                    />
+                    <Icon name={link.iconName} size={20} color={link.tone} />
                   </ContactLinkIcon>
 
                   <ContactLinkCopy>
@@ -178,11 +176,7 @@ export const ContactSection = () => {
                 </ContactLinkMeta>
 
                 <ContactLinkArrow $tone={link.tone}>
-                  <Icon
-                    name='FaArrowRight'
-                    size={14}
-                    color={link.tone}
-                  />
+                  <Icon name='FaArrowRight' size={14} color={link.tone} />
                 </ContactLinkArrow>
               </ContactLinkCard>
             ))}

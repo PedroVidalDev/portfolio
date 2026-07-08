@@ -47,8 +47,9 @@ export const ExperienceSection = () => {
     useState<ExperienceSectionValue>('experience')
 
   const currentSection =
-    EXPERIENCE_SECTIONS.find((section) => section.value === selectedExperienceItem) ??
-    EXPERIENCE_SECTIONS[0]
+    EXPERIENCE_SECTIONS.find(
+      (section) => section.value === selectedExperienceItem,
+    ) ?? EXPERIENCE_SECTIONS[0]
 
   return (
     <ExperienceContainer id='experience'>
@@ -124,7 +125,9 @@ export const ExperienceSection = () => {
           <ExperiencePanelEyebrow>
             {currentSection.panelLabel[lang]}
           </ExperiencePanelEyebrow>
-          <ExperiencePanelTitle>{currentSection.title[lang]}</ExperiencePanelTitle>
+          <ExperiencePanelTitle>
+            {currentSection.title[lang]}
+          </ExperiencePanelTitle>
           <ExperiencePanelDescription>
             {currentSection.panelDescription[lang]}
           </ExperiencePanelDescription>
