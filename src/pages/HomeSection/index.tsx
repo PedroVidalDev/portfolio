@@ -31,6 +31,7 @@ export const HomeSection = () => {
           icon='FaFile'
           label='Download CV'
           type='primary'
+          color='PRIMARY'
           onClick={() => window.open(File, '_blank')}
         />
 

@@ -58,7 +58,9 @@ export const ContactSection = () => {
     }
   }
 
-  const handleSubmit = () => {
+  const handleSubmit = (event?: React.FormEvent<HTMLFormElement>) => {
+    event?.preventDefault()
+
     const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID
     const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID
     const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY
@@ -112,6 +114,7 @@ export const ContactSection = () => {
       <Button
         label={t('contact.contactButton')}
         type='primary'
+        color='ACCENT_WARM'
         hide={!isMobile}
         onClick={handleSubmit}
       />
@@ -165,6 +168,7 @@ export const ContactSection = () => {
         <Button
           label={t('contact.contactButton')}
           type='primary'
+          color='ACCENT_WARM'
           hide={isMobile}
           onClick={handleSubmit}
         />

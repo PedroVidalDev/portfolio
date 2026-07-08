@@ -10,18 +10,20 @@ export const RightSectionContainer = styled.div`
   align-items: flex-start;
   justify-content: flex-start;
 
-  border-radius: 8px;
+  border-radius: 24px;
 
   padding: 32px 48px;
 
-  background: ${({ theme }) => theme.COLORS.DARKER_SECONDARY};
-  border: 2px solid ${({ theme }) => theme.COLORS.DARK_PRIMARY};
+  background: ${({ theme }) => theme.COLORS.SURFACE_1};
+  border: 1px solid ${({ theme }) => theme.COLORS.PRIMARY_SURFACE};
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.22);
 
-  overflow-y: scroll;
+  overflow-y: visible;
 
   @media (max-width: 1000px) {
     min-width: 100%;
     overflow-y: visible;
+    padding: 28px 24px;
   }
 `
 
@@ -36,6 +38,8 @@ export const RightSectionContainerTitle = styled.h2`
   `}
 
   margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid ${({ theme }) => theme.COLORS.ACCENT_WARM_SURFACE};
 `
 
 export const ExperienceItemsContainer = styled.div`
@@ -59,12 +63,12 @@ export const ExperienceItemDetails = styled.div`
   color: ${({ theme }) => theme.COLORS.GRAY_0};
 
   padding: 32px 0;
-  border-bottom: 2px solid ${({ theme }) => theme.COLORS.LIGHTER_PRIMARY};
+  border-bottom: 1px solid ${({ theme }) => theme.COLORS.PRIMARY_SURFACE};
 
   span {
     ${({ theme }) => css`
       font-size: ${theme.FONT_SIZE.XSMALL};
-      color: ${theme.COLORS.LIGHTER_PRIMARY};
+      color: ${theme.COLORS.ACCENT_COOL_SOFT};
       font-weight: ${theme.FONT_WEIGHT.BOLD};
 
       @media (max-width: 1500px) {
@@ -87,7 +91,7 @@ export const ExperienceItemDetails = styled.div`
   h4 {
     ${({ theme }) => css`
       font-size: ${theme.FONT_SIZE.XSMALL};
-      color: ${theme.COLORS.LIGHT_PRIMARY};
+      color: ${theme.COLORS.ACCENT_WARM};
       font-weight: ${theme.FONT_WEIGHT.BOLD};
 
       @media (max-width: 1500px) {
@@ -133,8 +137,8 @@ export const IconScrap = styled.div`
   }
 
   &:hover svg {
-    filter: brightness(1.8)
-      drop-shadow(0px 0px 20px ${({ theme }) => theme.COLORS.PRIMARY})
-      drop-shadow(0px 0px 40px ${({ theme }) => theme.COLORS.PRIMARY});
+    filter: brightness(1.25)
+      drop-shadow(0px 0px 20px ${({ theme }) => theme.COLORS.ACCENT_WARM})
+      drop-shadow(0px 0px 40px ${({ theme }) => theme.COLORS.ACCENT_WARM});
   }
 `

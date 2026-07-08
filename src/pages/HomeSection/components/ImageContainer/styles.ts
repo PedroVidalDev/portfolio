@@ -1,14 +1,16 @@
 import styled from 'styled-components'
 
+type SocialTone = 'PRIMARY' | 'ACCENT_COOL' | 'ACCENT_WARM'
+
 interface ImageContainerProps {
-  backgroundImage: string
+  $backgroundImage: string
 }
 
 export const ImageContainerScrap = styled.div`
   display: flex;
   align-items: center;
 
-  gap: 16px;
+  gap: 24px;
 
   height: 100%;
   width: fit-content;
@@ -22,23 +24,35 @@ export const ImageContainerScrap = styled.div`
 `
 
 export const ImageContainer = styled.div<ImageContainerProps>`
-  min-width: 480px;
-  height: 80%;
+  min-width: clamp(320px, 30vw, 520px);
+  width: clamp(320px, 30vw, 520px);
+  height: clamp(420px, 70vh, 640px);
 
-  border-radius: 8px;
+  border-radius: 24px;
+  border: 1px solid ${({ theme }) => theme.COLORS.PRIMARY_SURFACE};
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.32),
+    0 0 0 1px rgba(255, 122, 26, 0.08);
 
-  background-image: url(${(props) => props.backgroundImage});
+  background-image: url(${(props) => props.$backgroundImage});
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
 
   @media (max-width: 1333px) {
-    height: 60%;
+    width: clamp(360px, 34vw, 440px);
     min-width: 360px;
+    height: clamp(360px, 58vh, 520px);
   }
 
   @media (max-width: 1084px) {
-    height: 0px;
+    width: min(100%, 420px);
+    min-width: min(100%, 420px);
+    height: 420px;
+  }
+
+  @media (max-width: 512px) {
+    height: 340px;
     min-width: 100%;
   }
 `
@@ -61,23 +75,24 @@ export const ButtonsContainer = styled.div`
   }
 `
 
-export const Social = styled.div`
+export const Social = styled.div<{ $tone: SocialTone }>`
   display: flex;
 
   align-items: center;
   justify-content: center;
 
-  border: 2px solid ${({ theme }) => theme.COLORS.LIGHT_PRIMARY};
+  border: 2px solid ${({ theme, $tone }) => theme.COLORS[$tone]};
   border-radius: 100%;
+  background: ${({ theme }) => theme.COLORS.SURFACE_1};
 
   padding: 12px;
 
   cursor: pointer;
 
-  transition: 0.5s;
+  transition: 0.35s ease;
 
   &:hover {
-    transform: scale(1.1);
+    transform: scale(1.08);
   }
 
   svg {
@@ -85,9 +100,9 @@ export const Social = styled.div`
   }
 
   &:hover svg {
-    filter: brightness(1.8)
-      drop-shadow(0px 0px 20px ${({ theme }) => theme.COLORS.PRIMARY})
-      drop-shadow(0px 0px 40px ${({ theme }) => theme.COLORS.PRIMARY});
+    filter: brightness(1.35)
+      drop-shadow(0px 0px 20px ${({ theme, $tone }) => theme.COLORS[$tone]})
+      drop-shadow(0px 0px 40px ${({ theme, $tone }) => theme.COLORS[$tone]});
   }
 
   @media (max-width: 1333px) {

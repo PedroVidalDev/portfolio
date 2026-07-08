@@ -18,7 +18,11 @@ export const ExperienceLeftSection = styled.div`
   }
 
   li {
-    background-color: ${({ theme }) => theme.COLORS.LIGHT_PRIMARY};
+    background: linear-gradient(
+      90deg,
+      ${({ theme }) => theme.COLORS.PRIMARY} 0%,
+      ${({ theme }) => theme.COLORS.ACCENT_WARM} 100%
+    );
     height: 2px;
   }
 
@@ -32,7 +36,7 @@ export const ExperienceLeftSection = styled.div`
 `
 
 interface ExperienceItemProps {
-  selected: boolean
+  $selected: boolean
 }
 
 export const ExperienceItem = styled.div<ExperienceItemProps>`
@@ -46,17 +50,17 @@ export const ExperienceItem = styled.div<ExperienceItemProps>`
 
   gap: 16px;
 
-  border: 2px solid ${({ theme }) => theme.COLORS.LIGHT_PRIMARY};
-  border-radius: 8px;
+  border: 1px solid ${({ theme }) => theme.COLORS.PRIMARY_SURFACE};
+  border-radius: 12px;
 
   padding: 8px 16px;
 
   cursor: pointer;
 
-  transition: background-color 0.3s;
+  transition: background-color 0.3s, border-color 0.3s, transform 0.3s;
 
-  background-color: ${({ selected, theme }) =>
-    selected ? theme.COLORS.LIGHTER_PRIMARY : 'transparent'};
+  background-color: ${({ $selected, theme }) =>
+    $selected ? theme.COLORS.PRIMARY_SURFACE : 'transparent'};
 
   svg {
     transition: fill 0.3s;
@@ -67,12 +71,15 @@ export const ExperienceItem = styled.div<ExperienceItemProps>`
   }
 
   &:hover {
+    border-color: ${({ theme }) => theme.COLORS.ACCENT_WARM_SURFACE};
+    transform: translateX(6px);
+
     svg {
-      fill: ${({ theme }) => theme.COLORS.LIGHT_PRIMARY};
+      fill: ${({ theme }) => theme.COLORS.ACCENT_WARM};
     }
 
     span {
-      color: ${({ theme }) => theme.COLORS.LIGHT_PRIMARY};
+      color: ${({ theme }) => theme.COLORS.ACCENT_WARM};
     }
   }
 `
@@ -95,6 +102,7 @@ export const ExperienceItemLabel = styled.span`
   ${({ theme }) => css`
     font-size: ${theme.FONT_SIZE.MEDIUM};
     color: ${theme.COLORS.GRAY_0};
+    font-weight: ${theme.FONT_WEIGHT.MEDIUM};
 
     @media (max-width: 1500px) {
       font-size: ${theme.FONT_SIZE.SMALL};

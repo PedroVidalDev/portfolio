@@ -50,7 +50,8 @@ export const SkillItem = styled.div`
 
   border-radius: 8px;
 
-  border: 2px solid ${({ theme }) => theme.COLORS.DARK_PRIMARY};
+  border: 2px solid ${({ theme }) => theme.COLORS.SURFACE_2};
+  background-color: ${({ theme }) => theme.COLORS.SURFACE_2};
 
   img {
     width: 100%;
@@ -66,7 +67,7 @@ export const SkillItem = styled.div`
   transition: all 0.2s ease-in-out;
 
   &:hover {
-    border-color: ${({ theme }) => theme.COLORS.PRIMARY};
+    border-color: ${({ theme }) => theme.COLORS.ACCENT_WARM};
     background-color: ${({ theme }) => theme.COLORS.DARK_PRIMARY};
   }
 

@@ -36,7 +36,7 @@ export const LeftSection = (props: LeftSectionProps) => {
       {EXPERIENCE_ITEMS.map((item, index) => (
         <ExperienceItem
           key={index}
-          selected={selectedExperienceItem === item.value}
+          $selected={selectedExperienceItem === item.value}
           onClick={() => setSelectedExperienceItem(item.value)}
         >
           <ExperienceItemLeftSide>
@@ -53,7 +53,7 @@ export const LeftSection = (props: LeftSectionProps) => {
         icon='FaFile'
         type='primary'
         label='Download CV'
-        color='LIGHT_PRIMARY'
+        color='PRIMARY'
         onClick={() => window.open(File, '_blank')}
       />
     </ExperienceLeftSection>

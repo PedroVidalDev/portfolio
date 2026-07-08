@@ -11,14 +11,24 @@ import {
   ImageContainerScrap,
 } from './styles'
 
+const SOCIAL_TONES = ['PRIMARY', 'ACCENT_COOL', 'ACCENT_WARM'] as const
+
 export const ImageContainer = () => {
   return (
     <ImageContainerScrap>
-      <ImageContainerStyled backgroundImage={Profile} />
+      <ImageContainerStyled $backgroundImage={Profile} />
       <ButtonsContainer>
-        {SOCIALS.map((social) => (
-          <Social onClick={() => window.open(social.url, '_blank')}>
-            <Icon name={social.iconName} color='LIGHT_PRIMARY' size={24} />
+        {SOCIALS.map((social, index) => (
+          <Social
+            key={social.url}
+            $tone={SOCIAL_TONES[index % SOCIAL_TONES.length]}
+            onClick={() => window.open(social.url, '_blank')}
+          >
+            <Icon
+              name={social.iconName}
+              color={SOCIAL_TONES[index % SOCIAL_TONES.length]}
+              size={24}
+            />
           </Social>
         ))}
       </ButtonsContainer>

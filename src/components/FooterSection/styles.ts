@@ -3,7 +3,8 @@ import styled, { css } from 'styled-components'
 export const FooterSectionContainer = styled.footer`
   width: 100%;
 
-  background-color: ${({ theme }) => theme.COLORS.DARKER_PRIMARY};
+  background-color: ${({ theme }) => theme.COLORS.SURFACE_0};
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
 
   display: flex;
   justify-content: center;

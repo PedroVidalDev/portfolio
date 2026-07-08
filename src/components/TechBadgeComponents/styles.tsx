@@ -11,16 +11,20 @@ export const TechBadgeWrapper = styled.div`
 
 export const TechBadge = styled.span`
   ${({ theme }) => css`
-    border: 1px solid ${theme.COLORS.LIGHT_PRIMARY};
-    border-radius: 4px;
-    padding: 2px 6px;
+    border: 1px solid ${theme.COLORS.ACCENT_WARM_SURFACE};
+    border-radius: 999px;
+    padding: 4px 10px;
 
     font-family: ${theme.FONTS.PRIMARY};
     font-size: ${theme.FONT_SIZE.SMALL};
-    color: ${theme.COLORS.LIGHT_PRIMARY};
-    font-weight: ${theme.FONT_WEIGHT.REGULAR};
+    color: ${theme.COLORS.ACCENT_WARM_SOFT};
+    font-weight: ${theme.FONT_WEIGHT.MEDIUM};
 
-    background-color: ${theme.COLORS.DARK_PRIMARY};
+    background: linear-gradient(
+      135deg,
+      rgba(255, 122, 26, 0.14) 0%,
+      rgba(123, 77, 255, 0.08) 100%
+    );
 
     @media (max-width: 1333px) {
       font-size: ${theme.FONT_SIZE.XSMALL};
