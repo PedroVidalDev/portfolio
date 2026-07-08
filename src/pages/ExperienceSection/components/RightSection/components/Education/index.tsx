@@ -3,10 +3,14 @@ import { useLanguageContext } from 'contexts/LanguageContext'
 import { EDUCATION_ITEMS } from './consts'
 
 import {
+  ExperienceCardAction,
   ExperienceItemDetails,
+  ExperienceItemDetailsHeader,
   ExperienceItemDetailsLeft,
+  ExperienceItemCompany,
+  ExperienceItemDate,
+  ExperienceItemTitle,
   ExperienceItemsContainer,
-  IconScrap,
 } from '../../styles'
 import { Icon } from 'components/Icon'
 
@@ -18,16 +22,25 @@ export const Education = () => {
     <ExperienceItemsContainer>
       {EDUCATION_ITEMS.map((item, index) => (
         <ExperienceItemDetails key={index}>
-          <ExperienceItemDetailsLeft>
-            <span> {item.date[lang]} </span>
-            <h3> {item.title[lang]} </h3>
-            <h4> {item.company} </h4>
-          </ExperienceItemDetailsLeft>
-          {item.link && (
-            <IconScrap onClick={() => window.open(item.link, '_blank')}>
-              <Icon name='FaUpRightFromSquare' color='GRAY_0' size={18} />
-            </IconScrap>
-          )}
+          <ExperienceItemDetailsHeader>
+            <ExperienceItemDetailsLeft>
+              <ExperienceItemDate>{item.date[lang]}</ExperienceItemDate>
+              <ExperienceItemTitle>{item.title[lang]}</ExperienceItemTitle>
+              <ExperienceItemCompany>{item.company}</ExperienceItemCompany>
+            </ExperienceItemDetailsLeft>
+
+            {item.link && (
+              <ExperienceCardAction
+                type='button'
+                aria-label={
+                  lang === 'pt' ? 'Abrir certificado' : 'Open certificate'
+                }
+                onClick={() => window.open(item.link, '_blank')}
+              >
+                <Icon name='FaUpRightFromSquare' color='ACCENT_WARM' size={18} />
+              </ExperienceCardAction>
+            )}
+          </ExperienceItemDetailsHeader>
         </ExperienceItemDetails>
       ))}
     </ExperienceItemsContainer>
