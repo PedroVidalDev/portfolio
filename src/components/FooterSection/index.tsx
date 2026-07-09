@@ -6,7 +6,7 @@ export const FooterSection = () => {
 
   return (
     <FooterSectionContainer>
-      <p>© 2025 Pedro Vidal. {t('footer.footerText')}</p>
+      <p>© {new Date().getFullYear()} Pedro Vidal. {t('footer.footerText')}</p>
     </FooterSectionContainer>
   )
 }

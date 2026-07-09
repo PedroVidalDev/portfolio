@@ -20,6 +20,18 @@ export const GitOverviewItem = styled.div`
   justify-content: center;
   gap: 8px;
 
+  &:nth-child(1) strong {
+    color: ${({ theme }) => theme.COLORS.PRIMARY};
+  }
+
+  &:nth-child(2) strong {
+    color: ${({ theme }) => theme.COLORS.LIGHT_PRIMARY};
+  }
+
+  &:nth-child(3) strong {
+    color: ${({ theme }) => theme.COLORS.ACCENT_WARM};
+  }
+
   strong {
     ${({ theme }) => css`
       width: 100%;
@@ -28,7 +40,7 @@ export const GitOverviewItem = styled.div`
 
       font-family: ${theme.FONTS.PRIMARY};
       font-size: ${theme.FONT_SIZE.XXXLARGE};
-      color: ${theme.COLORS.LIGHTER_PRIMARY};
+      color: ${theme.COLORS.PRIMARY};
       font-weight: ${theme.FONT_WEIGHT.BOLD};
 
       @media (max-width: 1500px) {

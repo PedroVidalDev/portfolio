@@ -42,7 +42,10 @@
         "projectTitle": {
             "part1": "My",
             "part2": " Projects"
-        }
+        },
+        "projectCta": "Open project",
+        "prevProject": "Previous project",
+        "nextProject": "Next project"
     },
     "contact": {
         "contactTitle": {

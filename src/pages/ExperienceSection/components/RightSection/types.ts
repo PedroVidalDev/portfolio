@@ -1,7 +1,8 @@
+import type { ExperienceSectionValue } from '../../consts'
 import type { LocalizedString } from 'types/LocalizedString'
 
 export type RightSectionProps = {
-  selectedExperienceItem: string | null
+  selectedExperienceItem: ExperienceSectionValue
 }
 
 export type ExperienceItem = {

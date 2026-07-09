@@ -1,24 +1,58 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
 import emailjs from '@emailjs/browser'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { Button } from 'components/Button'
+import { Icon } from 'components/Icon'
 import { Title } from 'components/Title/styles'
+import { useLanguageContext } from 'contexts/LanguageContext'
 
 import {
+  CONTACT_ALTERNATIVE_DESCRIPTION,
+  CONTACT_ALTERNATIVE_EYEBROW,
+  CONTACT_ALTERNATIVE_TITLE,
+  CONTACT_FORM_DESCRIPTION,
+  CONTACT_FORM_EYEBROW,
+  CONTACT_FORM_NOTE,
+  CONTACT_FORM_TITLE,
+  CONTACT_LINKS,
+  CONTACT_MESSAGE_HINT,
+} from './consts'
+import {
   ContactForm,
+  ContactFieldsGrid,
+  ContactField,
+  ContactFieldLabel,
+  ContactFormFooter,
+  ContactFormHeader,
+  ContactFormNote,
+  ContactFormPanel,
+  ContactContentGrid,
+  ContactEyebrow,
+  ContactHero,
+  ContactInfoHeader,
+  ContactInfoPanel,
   ContactInput,
+  ContactIntro,
+  ContactLinkArrow,
+  ContactLinkCard,
+  ContactLinkCopy,
+  ContactLinkDescription,
+  ContactLinkIcon,
+  ContactLinkLabel,
+  ContactLinkMeta,
+  ContactLinksList,
+  ContactPanelDescription,
+  ContactPanelTitle,
   ContactSectionContainer,
   ContactTextarea,
-  ContactTextSection,
 } from './styles'
 import { toastEmmiter } from 'utils/toast'
 
 export const ContactSection = () => {
   const { t } = useTranslation()
-
-  const [isMobile, setIsMobile] = useState(false)
+  const { currentLang } = useLanguageContext()
+  const lang = currentLang as 'en' | 'pt'
   const [formData, setFormData] = useState({
     name: '',
     subject: '',
@@ -58,7 +92,9 @@ export const ContactSection = () => {
     }
   }
 
-  const handleSubmit = () => {
+  const handleSubmit = (event?: React.FormEvent<HTMLFormElement>) => {
+    event?.preventDefault()
+
     const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID
     const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID
     const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY
@@ -94,81 +130,156 @@ export const ContactSection = () => {
       )
   }
 
-  const handleResize = () => {
-    setIsMobile(window.innerWidth <= 512)
-  }
-
-  useEffect(() => {
-    window.addEventListener('resize', handleResize)
-    handleResize()
-
-    return () => {
-      window.removeEventListener('resize', handleResize)
-    }
-  }, [])
-
   return (
     <ContactSectionContainer id='contact'>
-      <Button
-        label={t('contact.contactButton')}
-        type='primary'
-        hide={!isMobile}
-        onClick={handleSubmit}
-      />
-      <ContactForm onSubmit={handleSubmit}>
-        <div>
-          <ContactInput
-            type='text'
-            name='name'
-            placeholder={t('contact.inputs.name')}
-            value={formData.name}
-            onChange={handleInputChange}
-          />
-          <ContactInput
-            type='text'
-            name='subject'
-            placeholder={t('contact.inputs.subject')}
-            value={formData.subject}
-            onChange={handleInputChange}
-          />
-        </div>
-        <div>
-          <ContactInput
-            type='email'
-            name='email'
-            placeholder={t('contact.inputs.email')}
-            value={formData.email}
-            onChange={handleInputChange}
-          />
-          <ContactInput
-            type='text'
-            name='phone'
-            placeholder={t('contact.inputs.phone')}
-            value={formData.phone}
-            onChange={handleInputChange}
-          />
-        </div>
-        <ContactTextarea
-          name='message'
-          placeholder={t('contact.inputs.message')}
-          value={formData.message}
-          onChange={handleInputChange}
-        />
-      </ContactForm>
-      <ContactTextSection>
+      <ContactHero>
         <Title>
           <span>{t('contact.contactTitle.part1')}</span>
           {t('contact.contactTitle.part2')}
           {t('contact.contactTitle.part3')}
         </Title>
-        <p>{t('contact.contactText')}</p>
-        <Button
-          label={t('contact.contactButton')}
-          type='primary'
-          hide={isMobile}
-          onClick={handleSubmit}
-        />
-      </ContactTextSection>
+        <ContactIntro>{t('contact.contactText')}</ContactIntro>
+      </ContactHero>
+
+      <ContactContentGrid>
+        <ContactInfoPanel>
+          <ContactInfoHeader>
+            <ContactEyebrow>{CONTACT_ALTERNATIVE_EYEBROW[lang]}</ContactEyebrow>
+            <ContactPanelTitle>
+              {CONTACT_ALTERNATIVE_TITLE[lang]}
+            </ContactPanelTitle>
+            <ContactPanelDescription>
+              {CONTACT_ALTERNATIVE_DESCRIPTION[lang]}
+            </ContactPanelDescription>
+          </ContactInfoHeader>
+
+          <ContactLinksList>
+            {CONTACT_LINKS.map((link) => (
+              <ContactLinkCard
+                key={link.label}
+                href={link.href}
+                target='_blank'
+                rel='noreferrer'
+                $tone={link.tone}
+              >
+                <ContactLinkMeta>
+                  <ContactLinkIcon $tone={link.tone}>
+                    <Icon name={link.iconName} size={20} color={link.tone} />
+                  </ContactLinkIcon>
+
+                  <ContactLinkCopy>
+                    <ContactLinkLabel>{link.label}</ContactLinkLabel>
+                    <ContactLinkDescription>
+                      {link.description[lang]}
+                    </ContactLinkDescription>
+                  </ContactLinkCopy>
+                </ContactLinkMeta>
+
+                <ContactLinkArrow $tone={link.tone}>
+                  <Icon name='FaArrowRight' size={14} color={link.tone} />
+                </ContactLinkArrow>
+              </ContactLinkCard>
+            ))}
+          </ContactLinksList>
+        </ContactInfoPanel>
+
+        <ContactFormPanel>
+          <ContactFormHeader>
+            <ContactEyebrow>{CONTACT_FORM_EYEBROW[lang]}</ContactEyebrow>
+            <ContactPanelTitle>{CONTACT_FORM_TITLE[lang]}</ContactPanelTitle>
+            <ContactPanelDescription>
+              {CONTACT_FORM_DESCRIPTION[lang]}
+            </ContactPanelDescription>
+          </ContactFormHeader>
+
+          <ContactForm onSubmit={handleSubmit}>
+            <ContactFieldsGrid>
+              <ContactField>
+                <ContactFieldLabel htmlFor='contact-name'>
+                  {t('contact.inputs.name')}
+                </ContactFieldLabel>
+                <ContactInput
+                  id='contact-name'
+                  type='text'
+                  name='name'
+                  autoComplete='name'
+                  value={formData.name}
+                  onChange={handleInputChange}
+                />
+              </ContactField>
+
+              <ContactField>
+                <ContactFieldLabel htmlFor='contact-subject'>
+                  {t('contact.inputs.subject')}
+                </ContactFieldLabel>
+                <ContactInput
+                  id='contact-subject'
+                  type='text'
+                  name='subject'
+                  autoComplete='off'
+                  value={formData.subject}
+                  onChange={handleInputChange}
+                />
+              </ContactField>
+            </ContactFieldsGrid>
+
+            <ContactFieldsGrid>
+              <ContactField>
+                <ContactFieldLabel htmlFor='contact-email'>
+                  {t('contact.inputs.email')}
+                </ContactFieldLabel>
+                <ContactInput
+                  id='contact-email'
+                  type='email'
+                  name='email'
+                  autoComplete='email'
+                  value={formData.email}
+                  onChange={handleInputChange}
+                />
+              </ContactField>
+
+              <ContactField>
+                <ContactFieldLabel htmlFor='contact-phone'>
+                  {t('contact.inputs.phone')}
+                </ContactFieldLabel>
+                <ContactInput
+                  id='contact-phone'
+                  type='text'
+                  name='phone'
+                  autoComplete='tel'
+                  value={formData.phone}
+                  onChange={handleInputChange}
+                />
+              </ContactField>
+            </ContactFieldsGrid>
+
+            <ContactField>
+              <ContactFieldLabel htmlFor='contact-message'>
+                {t('contact.inputs.message')}
+              </ContactFieldLabel>
+              <ContactTextarea
+                id='contact-message'
+                name='message'
+                rows={8}
+                placeholder={CONTACT_MESSAGE_HINT[lang]}
+                value={formData.message}
+                onChange={handleInputChange}
+              />
+            </ContactField>
+
+            <ContactFormFooter>
+              <ContactFormNote>{CONTACT_FORM_NOTE[lang]}</ContactFormNote>
+              <Button
+                label={t('contact.contactButton')}
+                type='primary'
+                color='ACCENT_WARM'
+                icon='FaPaperPlane'
+                onClick={() => handleSubmit()}
+              />
+            </ContactFormFooter>
+          </ContactForm>
+        </ContactFormPanel>
+      </ContactContentGrid>
     </ContactSectionContainer>
   )
 }

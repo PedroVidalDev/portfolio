@@ -2,9 +2,15 @@ import * as DiIcons from 'react-icons/di'
 import * as IoIcons from 'react-icons/fa6'
 
 import { Icon } from 'components/Icon'
+import { useLanguageContext } from 'contexts/LanguageContext'
 import { SKILLS_LANGUAGES, SKILLS_TOOLS } from './consts'
 import {
   SkillItem,
+  SkillDescription,
+  SkillIconFrame,
+  SkillMeta,
+  SkillName,
+  SkillType,
   SkillsItemsContainer,
   SkillsTopicContainer,
   SkillsTopicItems,
@@ -14,6 +20,9 @@ import { useTranslation } from 'react-i18next'
 
 export const Skills = () => {
   const { t } = useTranslation()
+  const { currentLang } = useLanguageContext()
+
+  const lang = currentLang as 'en' | 'pt'
 
   return (
     <SkillsItemsContainer>
@@ -22,17 +31,25 @@ export const Skills = () => {
         <SkillsTopicItems>
           {SKILLS_LANGUAGES.map((skill) => (
             <SkillItem key={skill.name}>
-              {skill.iconType === 'CustomIcon' ? (
-                <img src={skill.icon} alt={skill.name} />
-              ) : (
-                <Icon
-                  name={
-                    skill.icon as keyof typeof DiIcons | keyof typeof IoIcons
-                  }
-                  color='GRAY_0'
-                  size={48}
-                />
-              )}
+              <SkillIconFrame>
+                {skill.iconType === 'CustomIcon' ? (
+                  <img src={skill.icon} alt={skill.name} />
+                ) : (
+                  <Icon
+                    name={
+                      skill.icon as keyof typeof DiIcons | keyof typeof IoIcons
+                    }
+                    color='GRAY_0'
+                    size={36}
+                  />
+                )}
+              </SkillIconFrame>
+
+              <SkillMeta>
+                <SkillType>{skill.type[lang]}</SkillType>
+                <SkillName>{skill.name}</SkillName>
+                <SkillDescription>{skill.description[lang]}</SkillDescription>
+              </SkillMeta>
             </SkillItem>
           ))}
         </SkillsTopicItems>
@@ -43,17 +60,25 @@ export const Skills = () => {
         <SkillsTopicItems>
           {SKILLS_TOOLS.map((skill) => (
             <SkillItem key={skill.name}>
-              {skill.iconType === 'CustomIcon' ? (
-                <img src={skill.icon} alt={skill.name} />
-              ) : (
-                <Icon
-                  name={
-                    skill.icon as keyof typeof DiIcons | keyof typeof IoIcons
-                  }
-                  color='GRAY_0'
-                  size={48}
-                />
-              )}
+              <SkillIconFrame>
+                {skill.iconType === 'CustomIcon' ? (
+                  <img src={skill.icon} alt={skill.name} />
+                ) : (
+                  <Icon
+                    name={
+                      skill.icon as keyof typeof DiIcons | keyof typeof IoIcons
+                    }
+                    color='GRAY_0'
+                    size={36}
+                  />
+                )}
+              </SkillIconFrame>
+
+              <SkillMeta>
+                <SkillType>{skill.type[lang]}</SkillType>
+                <SkillName>{skill.name}</SkillName>
+                <SkillDescription>{skill.description[lang]}</SkillDescription>
+              </SkillMeta>
             </SkillItem>
           ))}
         </SkillsTopicItems>

@@ -1,4 +1,5 @@
 import styled, { css, keyframes } from 'styled-components'
+import type { HeaderItemTone } from '.'
 
 import { Title } from 'components/Title/styles'
 
@@ -22,8 +23,9 @@ export const HeaderSectionContainer = styled.header`
   align-items: center;
   justify-content: space-between;
 
-  background-color: transparent;
-  backdrop-filter: blur(10px);
+  background-color: rgba(4, 3, 13, 0.74);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(18px);
 `
 
 export const TitleHeader = styled(Title)`
@@ -67,7 +69,7 @@ const slideOut = keyframes`
 `
 
 interface OptionsProps {
-  expanded: boolean
+  $expanded: boolean
 }
 
 export const Options = styled.nav<OptionsProps>`
@@ -90,31 +92,39 @@ export const Options = styled.nav<OptionsProps>`
     width: 100%;
     padding: 32px 0;
 
-    background-color: rgba(18, 18, 18, 0.9);
-    backdrop-filter: blur(10px);
+    background-color: rgba(7, 6, 17, 0.96);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(18px);
 
     z-index: 1000;
 
-    animation: ${(props) => (props.expanded ? slideIn : slideOut)} 0.3s
+    animation: ${(props) => (props.$expanded ? slideIn : slideOut)} 0.25s
       ease-in-out forwards;
     animation-fill-mode: forwards;
+
+    pointer-events: ${(props) => (props.$expanded ? 'auto' : 'none')};
   }
 `
 
 interface OptionProps {
-  selected: boolean
+  $selected: boolean
+  $tone: HeaderItemTone
 }
 
-export const Option = styled.a<OptionProps>`
+export const Option = styled.button<OptionProps>`
   cursor: pointer;
+  background: transparent;
+  border: 0;
+  padding: 0 0 4px;
 
-  ${({ theme, selected }) => css`
+  ${({ theme, $selected, $tone }) => css`
     font-family: ${theme.FONTS.PRIMARY};
     font-size: ${theme.FONT_SIZE.MEDIUM};
-    color: ${selected ? theme.COLORS.PRIMARY : theme.COLORS.GRAY_0};
+    color: ${$selected ? theme.COLORS[$tone] : theme.COLORS.GRAY_0};
     font-weight: ${theme.FONT_WEIGHT.REGULAR};
 
-    border-bottom: ${selected ? `2px solid ${theme.COLORS.PRIMARY}` : 'none'};
+    border-bottom: 2px solid
+      ${$selected ? theme.COLORS[$tone] : 'transparent'};
 
     @media (max-width: 1333px) {
       font-size: ${theme.FONT_SIZE.XSMALL};
@@ -128,28 +138,32 @@ export const Option = styled.a<OptionProps>`
   transition: all 0.2s ease-in-out;
 
   &:hover {
-    opacity: 0.7;
+    color: ${({ theme }) => theme.COLORS.ACCENT_WARM};
   }
 `
 
-export const LanguageSelector = styled.button<{ language: string }>`
+export const LanguageSelector = styled.button<{ $language: string }>`
   cursor: pointer;
 
   width: 32px;
   height: 18px;
 
-  background-image: ${({ language }) =>
-    language === 'en' ? `url(${USFlag})` : `url(${BrazilFlag})`};
+  background-image: ${({ $language }) =>
+    $language === 'en' ? `url(${USFlag})` : `url(${BrazilFlag})`};
 
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
 
   border: 0;
+  border-radius: 999px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
 `
 
-export const MobileMenuIcon = styled.div`
+export const MobileMenuIcon = styled.button`
   display: none;
+  background: transparent;
+  border: 0;
 
   @media (max-width: 1000px) {
     display: block;
