@@ -1,6 +1,7 @@
 import SphynxImage from 'assets/projects/sphynx.png'
 import F20 from 'assets/projects/f20.png'
 import TaskvelImage from 'assets/projects/taskvel.png'
+import FitchaImage from 'assets/projects/fitcha.png'
 import type { LocalizedString } from 'types/LocalizedString'
 
 type ProjectsItemType = {
@@ -27,6 +28,24 @@ export const PROJECTS_ITEMS: ProjectsItemType[] = [
     },
     image: SphynxImage,
     link: 'https://github.com/orgs/Cliyo/repositories',
+  },
+  {
+    name: 'Fitcha',
+    technologies: [
+      'React',
+      'TypeScript',
+      'Golang',
+      'Gin',
+      'OpenAI API',
+      'API Mercado Pago',
+      'Docker',
+    ],
+    description: {
+      en: 'Fitcha is a mobile app for people who train and want to track their progress in a practical way. No spreadsheets, no hassle. Plan your week, start your workout, and log your weights as you move through each machine.',
+      pt: 'Fitcha é um app mobile para quem treina e quer acompanhar sua evolução de forma prática. Sem planilha, sem complicação. Monte sua semana, inicie o treino e registre os pesos conforme avança nas máquinas.',
+    },
+    image: FitchaImage,
+    link: 'https://github.com/PedroVidalDev/fitcha',
   },
   {
     name: 'F20',
