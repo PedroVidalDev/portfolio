@@ -32,13 +32,14 @@ export const PROJECTS_ITEMS: ProjectsItemType[] = [
   {
     name: 'Fitcha',
     technologies: [
-      'React',
       'TypeScript',
+      'React Native',
       'Golang',
       'Gin',
       'OpenAI API',
-      'API Mercado Pago',
+      'Mercado Pago API',
       'Docker',
+      'Nginx',
     ],
     description: {
       en: 'Fitcha is a mobile app for people who train and want to track their progress in a practical way. No spreadsheets, no hassle. Plan your week, start your workout, and log your weights as you move through each machine.',
