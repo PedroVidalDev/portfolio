@@ -3,14 +3,55 @@ import type { ExperienceItem } from '../../types'
 export const EXPERIENCE_ITEMS: ExperienceItem[] = [
   {
     date: {
-      en: 'Jun 2025 - Present · 8 months',
-      pt: 'Jun 2025 - Presente · 8 meses',
+      en: 'Apr 2026 - Present · 4 months',
+      pt: 'Abr 2026 - Presente · 4 meses',
+    },
+    title: {
+      en: 'Mid-Level Fullstack Developer',
+      pt: 'Desenvolvedor Fullstack Pleno',
+    },
+    company: 'NewCAD',
+    skills: [
+      'TypeScript',
+      'React.js',
+      'React Three Fiber',
+      'NestJS',
+      'Domain-Driven Design (DDD)',
+      'BullMQ',
+      'Redis',
+      'Backend Architecture',
+      'Full-time',
+      'On-site',
+    ],
+    description: [
+      {
+        en: 'Led the technical rewrite of a complex monolithic system into a Domain-Driven Design (DDD) architecture, reducing technical debt by 35% and improving system maintainability.',
+        pt: 'Liderei tecnicamente a reescrita de um monólito complexo para uma arquitetura baseada em Domain-Driven Design (DDD), reduzindo 35% da dívida técnica e melhorando a manutenibilidade do sistema.',
+      },
+      {
+        en: 'Acted as a technical reference in backend modernization, promoting best practices and supporting the growth of the development team.',
+        pt: 'Atuei como referência técnica na modernização de serviços de back-end, disseminando boas práticas e apoiando o crescimento da equipe.',
+      },
+      {
+        en: 'Collaborated with design and product teams to implement interactive workflows, improving user experience and achieving 40% higher rendering efficiency.',
+        pt: 'Colaborei com equipes de design e produto para implementar fluxos interativos, melhorando significativamente a experiência do usuário e aumentando em 40% a eficiência de renderização.',
+      },
+      {
+        en: 'Designed asynchronous processing workflows using BullMQ and Redis, ensuring high availability for complex integrations.',
+        pt: 'Estruturei o processamento assíncrono utilizando BullMQ e Redis, garantindo alta disponibilidade para integrações complexas.',
+      },
+    ],
+  },
+  {
+    date: {
+      en: 'Jun 2025 - Mar 2026 · 10 months',
+      pt: 'Jun 2025 - Mar 2026 · 10 meses',
     },
     title: {
       en: 'Junior Fullstack Developer',
       pt: 'Desenvolvedor Fullstack Júnior',
     },
-    company: 'Valcenter Planejados',
+    company: 'NewCAD',
     skills: [
       'TypeScript',
       'React.js',
@@ -18,14 +59,45 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
       'Full-time',
       'Hybrid',
     ],
+  },
+  {
+    date: {
+      en: 'Mar 2025 - Jul 2025 · 5 months',
+      pt: 'Mar 2025 - Jul 2025 · 5 meses',
+    },
+    title: {
+      en: 'Junior Fullstack Developer',
+      pt: 'Desenvolvedor Fullstack Júnior',
+    },
+    company: 'DC TECNOLOGIA',
+    skills: [
+      'PHP',
+      'Laravel',
+      'SOLID',
+      'Object-Oriented Programming',
+      'MySQL',
+      'Queues',
+      'Caching',
+      'Refactoring',
+      'Full-time',
+      'Remote',
+    ],
     description: [
       {
-        en: 'Development and maintenance of back-end systems using TypeScript.',
-        pt: 'Desenvolvimento e manutenção de sistemas back-end utilizando TypeScript.',
+        en: 'Led the architectural restructuring of poorly organized Laravel projects by applying SOLID principles and clear separation of responsibilities, reducing coupling and accelerating the delivery of new features.',
+        pt: 'Liderei a reestruturação arquitetural de projetos em Laravel previamente mal organizados, aplicando princípios SOLID e separação clara de responsabilidades, reduzindo o acoplamento e acelerando a entrega de novas funcionalidades.',
       },
       {
-        en: 'Front-end development using React.js with React Three Fiber.',
-        pt: 'Desenvolvimento front-end utilizando React.js com React Three Fiber.',
+        en: 'Maintained and modernized legacy PHP systems through incremental refactoring, reducing technical debt while preserving production stability.',
+        pt: 'Atuei na modernização e manutenção de sistemas legados em PHP por meio de refatorações graduais, reduzindo a dívida técnica sem comprometer a estabilidade dos sistemas em produção.',
+      },
+      {
+        en: 'Promoted PHP best practices by guiding the team in transitioning from procedural code to clean object-oriented design.',
+        pt: 'Disseminei boas práticas no ecossistema PHP, orientando a equipe na transição de códigos procedurais para uma arquitetura limpa orientada a objetos.',
+      },
+      {
+        en: 'Improved application performance by optimizing complex database queries and implementing asynchronous processing with Laravel queues and caching.',
+        pt: 'Otimizei o desempenho das aplicações reescrevendo consultas complexas ao banco de dados e implementando processamento assíncrono com filas e cache do Laravel.',
       },
     ],
   },
@@ -40,65 +112,34 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
     },
     company: 'NewGo Tecnologia',
     skills: [
+      'Java',
+      'Spring Boot',
+      'Node.js',
       'Express.js',
-      'TypeScript',
-      'React.js',
-      'EJS',
-      'Jest',
-      'Vitest',
-      'Cypress',
+      'JUnit',
+      'Mockito',
       'Docker',
       'PostgreSQL',
+      'CI/CD',
       'Agile Methodology',
+      'Remote',
     ],
     description: [
       {
-        en: 'Development and maintenance of back-end systems using Express.js with TypeScript.',
-        pt: 'Desenvolvimento e manutenção back-end utilizando Express.js com TypeScript.',
+        en: 'Developed and maintained back-end APIs and services using Java with Spring Boot and Node.js with Express, prioritizing a loosely coupled architecture.',
+        pt: 'Desenvolvi e mantive APIs e serviços back-end utilizando Java com Spring Boot e Node.js com Express, priorizando uma arquitetura desacoplada.',
       },
       {
-        en: 'Front-end development using EJS and React.js.',
-        pt: 'Desenvolvimento front-end utilizando EJS e React.js.',
+        en: 'Ensured application quality by designing and maintaining a testing pyramid using JUnit and Mockito.',
+        pt: 'Garanti a qualidade das aplicações por meio da arquitetura de uma pirâmide de testes, utilizando JUnit e Mockito.',
       },
       {
-        en: 'Writing automated tests (unit, integration, and E2E) using Jest, Vitest and Cypress.',
-        pt: 'Escrita de testes automatizados (unitários, integração e E2E) utilizando Jest, Vitest e Cypress.',
+        en: 'Worked in containerized environments with Docker and PostgreSQL while structuring secure CI/CD pipelines.',
+        pt: 'Operei em ambientes conteinerizados com Docker e PostgreSQL, estruturando pipelines seguros de CI/CD.',
       },
       {
-        en: 'Using Docker for containerization and PostgreSQL databases.',
-        pt: 'Utilização de Docker para containerização e bancos de dados PostgreSQL.',
-      },
-      {
-        en: 'Experience in agile delivery methodology, focusing on open communication with the team and timely delivery to clients.',
-        pt: 'Experiência em metodologia de entrega ágil, focando em comunicação aberta com a equipe e entrega para o cliente nos tempos estimados.',
-      },
-    ],
-  },
-  {
-    date: {
-      en: 'Jul 2024 - Dec 2024 · 6 months',
-      pt: 'Jul 2024 - Dez 2024 · 6 meses',
-    },
-    title: {
-      en: 'Programming and Robotics Teacher',
-      pt: 'Professor de Programação e Robótica',
-    },
-    company: 'Ctrl+Play',
-    skills: [
-      'Programming',
-      'Robotics',
-      'Embedded Systems',
-      'Teaching',
-      'Multiple Programming Languages',
-    ],
-    description: [
-      {
-        en: 'Teaching programming and robotics to students of various age groups.',
-        pt: 'Ensino de programação e robótica para alunos de diversas faixas etárias.',
-      },
-      {
-        en: 'In-depth instruction on programming in multiple languages and robotics with embedded systems.',
-        pt: 'Instrução aprofundada sobre programação em várias linguagens e robótica com sistemas embarcados.',
+        en: 'Worked within agile frameworks, coordinating tasks to ensure technical transparency and predictable deliveries.',
+        pt: 'Atuei sob frameworks ágeis, coordenando tarefas para garantir transparência técnica e previsibilidade nas entregas.',
       },
     ],
   },
