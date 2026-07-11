@@ -10,6 +10,7 @@ type ProjectsItemType = {
   description: LocalizedString
   image: string
   link: string
+  deploy?: string
 }
 
 export const PROJECTS_ITEMS: ProjectsItemType[] = [
@@ -27,7 +28,8 @@ export const PROJECTS_ITEMS: ProjectsItemType[] = [
       pt: 'Um sistema de segurança abrangente projetado para prevenir acesso não autorizado, controlar o fluxo de pessoas e aumentar a segurança em espaços públicos, particularmente instituições educacionais.',
     },
     image: SphynxImage,
-    link: 'https://cliyo.github.io/Sphynx-Enterprise-Website',
+    link: 'https://github.com/Cliyo',
+    deploy: 'https://cliyo.github.io/Sphynx-Enterprise-Website',
   },
   {
     name: 'Fitcha',
@@ -46,7 +48,8 @@ export const PROJECTS_ITEMS: ProjectsItemType[] = [
       pt: 'Fitcha é um app mobile para quem treina e quer acompanhar sua evolução de forma prática. Sem planilha, sem complicação. Monte sua semana, inicie o treino e registre os pesos conforme avança nas máquinas.',
     },
     image: FitchaImage,
-    link: 'https://fitchaofficial.pedrovidaldev.com.br',
+    link: 'https://github.com/PedroVidalDev/fitcha',
+    deploy: 'https://fitchaofficial.pedrovidaldev.com.br',
   },
   {
     name: 'F20',

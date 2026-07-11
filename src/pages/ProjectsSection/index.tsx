@@ -170,12 +170,21 @@ export const ProjectsSection = () => {
 
             <ProjectActionRow>
               <Button
-                icon='FaUpRightFromSquare'
-                label={t('project.projectCta')}
-                type='primary'
+                icon='FaGithub'
+                label={t('project.codeCta')}
+                type='secondary'
                 color='ACCENT_WARM'
                 onClick={() => window.open(displayedProject.link, '_blank')}
               />
+              {displayedProject.deploy && (
+                <Button
+                  icon='FaUpRightFromSquare'
+                  label={t('project.projectCta')}
+                  type='primary'
+                  color='ACCENT_WARM'
+                  onClick={() => window.open(displayedProject.deploy, '_blank')}
+                />
+              )}
             </ProjectActionRow>
           </ProjectBody>
 

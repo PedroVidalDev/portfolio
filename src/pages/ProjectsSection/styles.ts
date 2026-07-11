@@ -102,12 +102,11 @@ export const ProjectShowcase = styled.div`
 
   border-radius: 28px;
   border: 1px solid ${({ theme }) => theme.COLORS.PRIMARY_SURFACE};
-  background:
-    linear-gradient(
-      140deg,
-      rgba(24, 17, 49, 0.98) 0%,
-      rgba(12, 10, 28, 0.96) 100%
-    );
+  background: linear-gradient(
+    140deg,
+    rgba(24, 17, 49, 0.98) 0%,
+    rgba(12, 10, 28, 0.96) 100%
+  );
   box-shadow: 0 30px 60px rgba(0, 0, 0, 0.24);
 
   @media (max-width: 1180px) {
@@ -193,7 +192,10 @@ export const ProjectControlButton = styled.button`
   background: ${({ theme }) => theme.COLORS.SURFACE_2};
 
   cursor: pointer;
-  transition: transform 0.2s, border-color 0.2s, background-color 0.2s;
+  transition:
+    transform 0.2s,
+    border-color 0.2s,
+    background-color 0.2s;
 
   &:hover {
     transform: translateY(-2px);
@@ -212,7 +214,11 @@ export const ProjectInfo = styled.div`
 export const ProjectTitle = styled.h3`
   ${({ theme }) => css`
     font-family: ${theme.FONTS.PRIMARY};
-    font-size: clamp(${theme.FONT_SIZE.XXLARGE}, 3.2vw, ${theme.FONT_SIZE.XXXXLARGE});
+    font-size: clamp(
+      ${theme.FONT_SIZE.XXLARGE},
+      3.2vw,
+      ${theme.FONT_SIZE.XXXXLARGE}
+    );
     color: ${theme.COLORS.GRAY_0};
     font-weight: ${theme.FONT_WEIGHT.MEDIUM};
     line-height: 1.05;
@@ -238,7 +244,6 @@ export const ProjectDescription = styled.p`
 export const ProjectActionRow = styled.div`
   display: flex;
   align-items: center;
-  justify-content: space-between;
 
   gap: 18px;
   flex-wrap: wrap;
@@ -257,11 +262,7 @@ export const ProjectVisual = styled.div<ProjectVisualProps>`
   border-left: 1px solid rgba(255, 255, 255, 0.04);
 
   background-image:
-    linear-gradient(
-      180deg,
-      rgba(9, 7, 20, 0.12) 0%,
-      rgba(9, 7, 20, 0.54) 100%
-    ),
+    linear-gradient(180deg, rgba(9, 7, 20, 0.12) 0%, rgba(9, 7, 20, 0.54) 100%),
     linear-gradient(
       135deg,
       rgba(123, 77, 255, 0.22) 0%,
