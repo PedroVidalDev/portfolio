@@ -59,6 +59,24 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
       'Full-time',
       'Hybrid',
     ],
+    description: [
+      {
+        en: 'Spearheaded the planning and restructuring of the backend architecture using Domain-Driven Design (DDD) principles to reduce coupling and prepare the codebase for scalable growth.',
+        pt: 'Iniciei e liderei o planejamento da reestruturação da arquitetura do backend aplicando conceitos de Domain-Driven Design (DDD) para reduzir o acoplamento e preparar a base de código para um crescimento escalável.',
+      },
+      {
+        en: 'Served as the primary technical point of contact during the Discovery phase. Responsible for conducting scope extraction meetings, thoroughly documenting functional requirements, non-functional requirements, and business rules prior to starting development.',
+        pt: 'Atuei na interface direta com clientes durante a fase de Discovery. Fui responsável por conduzir reuniões de extração de escopo, documentando os requisitos funcionais, não funcionais e regras de negócio antes do início da codificação.',
+      },
+      {
+        en: 'Ensured flexibility and continuity throughout the development lifecycle by analytically adapting solutions to major scope shifts, managing deep-level restructuring of entity modeling.',
+        pt: 'Garanti flexibilidade e continuidade no ciclo de desenvolvimento ao adaptar soluções de forma analítica frente a mudanças completas de escopo, gerenciando reestruturações profundas na modelagem das entidades.',
+      },
+      {
+        en: 'Championed the adoption of Agile (Scrum) methodologies within the team, establishing rituals that improved internal communication, reduced information bottlenecks, and ensured continuous alignment with client objectives.',
+        pt: 'Protagonizei a adoção de metodologias ágeis (Scrum) dentro do time, estabelecendo reuniões que aprimoraram a comunicação interna, reduziram gargalos de informação e garantiram um alinhamento constante com os objetivos do cliente.',
+      },
+    ],
   },
   {
     date: {
