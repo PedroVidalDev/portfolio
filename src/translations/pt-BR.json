@@ -11,13 +11,13 @@
         "option5": "Contato"
     },
     "home": {
-        "currentJob": "Desenvolvedor de Software Fullstack",
+        "currentJob": "Engenheiro de Software Pleno",
         "welcomeTitle": {
             "part1": " Olá! ",
             "part2": " Eu sou ",
             "part3": " Pedro Vidal"
         },
-        "welcomeText": "Sou um desenvolvedor de software apaixonado com experiência na construção de aplicações fullstack com diversas stacks, sempre disposto a aprender novas tecnologias e aprimorar minhas habilidades.",
+        "welcomeText": "Sou um engenheiro de software pleno apaixonado com experiência na construção de aplicações fullstack com diversas stacks, sempre disposto a aprender novas tecnologias e aprimorar minhas habilidades.",
         "gitOverview": {
             "projects": "Projetos",
             "experienceYears": "Anos de Experiência",
