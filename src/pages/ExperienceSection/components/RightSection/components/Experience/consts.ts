@@ -3,6 +3,25 @@ import type { ExperienceItem } from '../../types'
 export const EXPERIENCE_ITEMS: ExperienceItem[] = [
   {
     date: {
+      en: 'Aug 2026 - Present',
+      pt: 'Ago 2026 - Presente',
+    },
+    title: {
+      en: 'Mid-Level Fullstack Developer',
+      pt: 'Desenvolvedor Fullstack Pleno',
+    },
+    company: 'T.O. Brasil | PRODESP',
+    skills: [
+      'TypeScript',
+      'React.js',
+      'Domain-Driven Design (DDD)',
+      'Backend Architecture',
+      'Full-time',
+      'On-site',
+    ],
+  },
+  {
+    date: {
       en: 'Apr 2026 - Present · 4 months',
       pt: 'Abr 2026 - Presente · 4 meses',
     },
@@ -119,46 +138,46 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
       },
     ],
   },
-  {
-    date: {
-      en: 'Jul 2024 - Jun 2025 · 1 year',
-      pt: 'Jul 2024 - Jun 2025 · 1 ano',
-    },
-    title: {
-      en: 'IT Intern',
-      pt: 'Estagiário de TI',
-    },
-    company: 'NewGo Tecnologia',
-    skills: [
-      'Java',
-      'Spring Boot',
-      'Node.js',
-      'Express.js',
-      'JUnit',
-      'Mockito',
-      'Docker',
-      'PostgreSQL',
-      'CI/CD',
-      'Agile Methodology',
-      'Remote',
-    ],
-    description: [
-      {
-        en: 'Developed and maintained back-end APIs and services using Java with Spring Boot and Node.js with Express, prioritizing a loosely coupled architecture.',
-        pt: 'Desenvolvi e mantive APIs e serviços back-end utilizando Java com Spring Boot e Node.js com Express, priorizando uma arquitetura desacoplada.',
-      },
-      {
-        en: 'Ensured application quality by designing and maintaining a testing pyramid using JUnit and Mockito.',
-        pt: 'Garanti a qualidade das aplicações por meio da arquitetura de uma pirâmide de testes, utilizando JUnit e Mockito.',
-      },
-      {
-        en: 'Worked in containerized environments with Docker and PostgreSQL while structuring secure CI/CD pipelines.',
-        pt: 'Operei em ambientes conteinerizados com Docker e PostgreSQL, estruturando pipelines seguros de CI/CD.',
-      },
-      {
-        en: 'Worked within agile frameworks, coordinating tasks to ensure technical transparency and predictable deliveries.',
-        pt: 'Atuei sob frameworks ágeis, coordenando tarefas para garantir transparência técnica e previsibilidade nas entregas.',
-      },
-    ],
-  },
+  // {
+  //   date: {
+  //     en: 'Jul 2024 - Jun 2025 · 1 year',
+  //     pt: 'Jul 2024 - Jun 2025 · 1 ano',
+  //   },
+  //   title: {
+  //     en: 'IT Intern',
+  //     pt: 'Estagiário de TI',
+  //   },
+  //   company: 'NewGo Tecnologia',
+  //   skills: [
+  //     'Java',
+  //     'Spring Boot',
+  //     'Node.js',
+  //     'Express.js',
+  //     'JUnit',
+  //     'Mockito',
+  //     'Docker',
+  //     'PostgreSQL',
+  //     'CI/CD',
+  //     'Agile Methodology',
+  //     'Remote',
+  //   ],
+  //   description: [
+  //     {
+  //       en: 'Developed and maintained back-end APIs and services using Java with Spring Boot and Node.js with Express, prioritizing a loosely coupled architecture.',
+  //       pt: 'Desenvolvi e mantive APIs e serviços back-end utilizando Java com Spring Boot e Node.js com Express, priorizando uma arquitetura desacoplada.',
+  //     },
+  //     {
+  //       en: 'Ensured application quality by designing and maintaining a testing pyramid using JUnit and Mockito.',
+  //       pt: 'Garanti a qualidade das aplicações por meio da arquitetura de uma pirâmide de testes, utilizando JUnit e Mockito.',
+  //     },
+  //     {
+  //       en: 'Worked in containerized environments with Docker and PostgreSQL while structuring secure CI/CD pipelines.',
+  //       pt: 'Operei em ambientes conteinerizados com Docker e PostgreSQL, estruturando pipelines seguros de CI/CD.',
+  //     },
+  //     {
+  //       en: 'Worked within agile frameworks, coordinating tasks to ensure technical transparency and predictable deliveries.',
+  //       pt: 'Atuei sob frameworks ágeis, coordenando tarefas para garantir transparência técnica e previsibilidade nas entregas.',
+  //     },
+  //   ],
+  // },
 ]
