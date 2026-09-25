@@ -1,5 +1,4 @@
 import SphynxImage from 'assets/projects/sphynx.png'
-import F20 from 'assets/projects/f20.png'
 import TaskvelImage from 'assets/projects/taskvel.png'
 import FitchaImage from 'assets/projects/fitcha.png'
 import type { LocalizedString } from 'types/LocalizedString'
@@ -50,16 +49,6 @@ export const PROJECTS_ITEMS: ProjectsItemType[] = [
     image: FitchaImage,
     link: 'https://github.com/PedroVidalDev/fitcha',
     deploy: 'https://fitchaofficial.pedrovidaldev.com.br',
-  },
-  {
-    name: 'F20',
-    technologies: ['React', 'TypeScript', 'Styled Components', 'CI/CD'],
-    description: {
-      en: 'A web application for creating and managing character sheets for the Tormenta RPG system. Features an intuitive interface for character creation, stats management, and digital sheet storage.',
-      pt: 'Uma aplicação web para criar e gerenciar fichas de personagens para o sistema de RPG Tormenta. Apresenta uma interface intuitiva para criação de personagens, gerenciamento de atributos e armazenamento digital de fichas.',
-    },
-    image: F20,
-    link: 'https://github.com/F20Org/f20-front',
   },
   {
     name: 'Taskvel Manager',

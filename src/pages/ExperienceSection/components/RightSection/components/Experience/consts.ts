@@ -10,11 +10,28 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
       en: 'Mid-Level Fullstack Developer',
       pt: 'Desenvolvedor Fullstack Pleno',
     },
+    description: [
+      {
+        en: 'Engaged in the refactoring and modernization of critical legacy systems (rendering services to PRODESP), implementing software engineering best practices using TypeScript, Express (back-end), and React (front-end).',
+        pt: 'Atuação na refatoração e modernização de sistemas legados críticos (prestação de serviços para a PRODESP), aplicando boas práticas de engenharia de software com TypeScript, Express (back-end) e React (front-end).',
+      },
+      {
+        en: 'Optimized web performance and mapped bottlenecks, successfully reducing page load times from 20 seconds to just 3 seconds, significantly improving user experience.',
+        pt: 'Otimização de performance web e mapeamento de gargalos, alcançando a redução do tempo de carregamento de páginas de 20 segundos para apenas 3 segundos, impactando diretamente a usabilidade.',
+      },
+      {
+        en: 'Actively participated in security architecture definitions, collaborating on the design of a new authentication ecosystem and the structuring of access controls and permissions (Roles and Capabilities).',
+        pt: 'Participação ativa nas definições de arquitetura de segurança, colaborando no desenho do novo ecossistema de autenticação e na estruturação do controle de acessos e permissões (Roles e Capabilities).',
+      },
+    ],
     company: 'T.O. Brasil | PRODESP',
     skills: [
       'TypeScript',
       'React.js',
       'Domain-Driven Design (DDD)',
+      'Web Performance Optimization',
+      'Security Architecture',
+      'Legacy System Refactoring',
       'Backend Architecture',
       'Full-time',
       'On-site',
@@ -35,6 +52,7 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
       'React.js',
       'React Three Fiber',
       'NestJS',
+      'Web Performance Optimization',
       'Domain-Driven Design (DDD)',
       'BullMQ',
       'Redis',

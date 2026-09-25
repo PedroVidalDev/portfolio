@@ -14,18 +14,6 @@ export const EDUCATION_ITEMS: ExperienceItem[] = [
   },
   {
     date: {
-      en: 'Oct 2024',
-      pt: 'Out 2024',
-    },
-    title: {
-      en: 'Full Stack JavaScript',
-      pt: 'Formação Full stack JavaScript',
-    },
-    company: 'Alura',
-    link: 'https://cursos.alura.com.br/degree/certificate/fb3108ca-577d-4444-9a49-88d6a9b5334d?lang',
-  },
-  {
-    date: {
       en: 'Sep 2024',
       pt: 'Set 2024',
     },
@@ -50,18 +38,6 @@ export const EDUCATION_ITEMS: ExperienceItem[] = [
   },
   {
     date: {
-      en: 'Apr 2024',
-      pt: 'Abr 2024',
-    },
-    title: {
-      en: 'APIs with Node.js and Express',
-      pt: 'Formação APIs com Node.js e Express',
-    },
-    company: 'Alura',
-    link: 'https://cursos.alura.com.br/degree/certificate/61798eaf-00f8-4ea5-a417-22405b15ad04?lang',
-  },
-  {
-    date: {
       en: 'Nov 2023',
       pt: 'Nov 2023',
     },
@@ -71,17 +47,5 @@ export const EDUCATION_ITEMS: ExperienceItem[] = [
     },
     company: 'Alura',
     link: 'https://cursos.alura.com.br/degree/certificate/10d216f2-a7c6-4b3a-b96f-32b7fae85217',
-  },
-  {
-    date: {
-      en: 'Dec 2022',
-      pt: 'Dez 2022',
-    },
-    title: {
-      en: 'Technician in Mechatronics',
-      pt: 'Técnico em Mecatrônica',
-    },
-    company: 'ETEC Presidente Vargas',
-    link: '',
   },
 ]
