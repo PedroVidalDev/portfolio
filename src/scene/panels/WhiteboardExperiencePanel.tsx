@@ -13,13 +13,13 @@ import {
   type ExperienceSectionValue,
 } from 'pages/ExperienceSection/consts'
 
-const BoardFrame = styled.div`
-  width: 980px;
-  height: 600px;
-  padding: 24px 28px;
+const BoardFrame = styled.div<{ $compact?: boolean }>`
+  width: ${({ $compact }) => ($compact ? '370px' : '980px')};
+  height: ${({ $compact }) => ($compact ? '540px' : '600px')};
+  padding: ${({ $compact }) => ($compact ? '16px' : '24px 28px')};
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: ${({ $compact }) => ($compact ? '12px' : '16px')};
   border-radius: 18px;
   color: ${({ theme }) => theme.COLORS.GRAY_0};
   background:
@@ -35,8 +35,8 @@ const BoardFrame = styled.div`
     ),
     linear-gradient(
       155deg,
-      rgba(16, 12, 34, 0.96) 0%,
-      rgba(8, 6, 19, 0.98) 100%
+      rgba(16, 12, 34, 0.94) 0%,
+      rgba(8, 6, 19, 0.96) 100%
     );
   border: 1px solid rgba(183, 140, 255, 0.34);
   box-shadow:
@@ -46,31 +46,32 @@ const BoardFrame = styled.div`
   user-select: text;
 `
 
-const BoardTopBar = styled.div`
+const BoardTopBar = styled.div<{ $compact?: boolean }>`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding-bottom: 12px;
+  gap: 12px;
+  padding-bottom: 10px;
   border-bottom: 1px dashed rgba(183, 140, 255, 0.25);
+  flex-wrap: ${({ $compact }) => ($compact ? 'wrap' : 'nowrap')};
 `
 
 const BoardHeading = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
 `
 
 const BoardTag = styled.span`
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: ${({ theme }) => theme.COLORS.LIGHT_PRIMARY};
 `
 
-const BoardTitle = styled.h2`
-  font-size: 26px;
+const BoardTitle = styled.h2<{ $compact?: boolean }>`
+  font-size: ${({ $compact }) => ($compact ? '20px' : '26px')};
   font-weight: 700;
   line-height: 1.15;
   color: ${({ theme }) => theme.COLORS.GRAY_0};
@@ -80,18 +81,19 @@ const BoardTitle = styled.h2`
   }
 `
 
-const TabsRow = styled.div`
+const TabsRow = styled.div<{ $compact?: boolean }>`
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
+  gap: ${({ $compact }) => ($compact ? '6px' : '10px')};
 `
 
-const TabButton = styled.button<{ $active: boolean }>`
+const TabButton = styled.button<{ $active: boolean; $compact?: boolean }>`
   cursor: pointer;
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 14px;
+  justify-content: ${({ $compact }) => ($compact ? 'center' : 'flex-start')};
+  gap: ${({ $compact }) => ($compact ? '6px' : '10px')};
+  padding: ${({ $compact }) => ($compact ? '9px 6px' : '10px 14px')};
   border-radius: 12px;
   text-align: left;
   transition: all 0.2s ease;
@@ -124,21 +126,15 @@ const TabIndex = styled.span<{ $active: boolean }>`
     $active ? theme.COLORS.ACCENT_WARM : theme.COLORS.LIGHT_PRIMARY};
 `
 
-const TabCopy = styled.div`
+const TabCopy = styled.div<{ $compact?: boolean }>`
   display: flex;
   flex-direction: column;
   gap: 2px;
 
   strong {
-    font-size: 13px;
+    font-size: ${({ $compact }) => ($compact ? '11.5px' : '13px')};
     font-weight: 600;
     color: inherit;
-  }
-
-  small {
-    font-size: 11px;
-    color: ${({ theme }) => theme.COLORS.GRAY_450};
-    line-height: 1.25;
   }
 `
 
@@ -147,10 +143,11 @@ const BoardScrollBody = styled.div`
   min-height: 0;
   overflow-y: auto;
   overflow-x: hidden;
-  padding-right: 8px;
+  padding-right: 4px;
   overscroll-behavior: contain;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
 
-  /* Compact existing Experience/Education/Skills styles inside the 3D whiteboard */
   section,
   article,
   div {
@@ -168,7 +165,13 @@ const BoardFooterNote = styled.div`
   border-top: 1px solid rgba(255, 255, 255, 0.06);
 `
 
-export const WhiteboardExperiencePanel = () => {
+interface WhiteboardExperiencePanelProps {
+  compact?: boolean
+}
+
+export const WhiteboardExperiencePanel = ({
+  compact = false,
+}: WhiteboardExperiencePanelProps) => {
   const { t } = useTranslation()
   const { currentLang } = useLanguageContext()
   const lang = (currentLang === 'en' ? 'en' : 'pt') as 'en' | 'pt'
@@ -181,15 +184,15 @@ export const WhiteboardExperiencePanel = () => {
     EXPERIENCE_SECTIONS[0]
 
   return (
-    <BoardFrame>
-      <BoardTopBar>
+    <BoardFrame $compact={compact}>
+      <BoardTopBar $compact={compact}>
         <BoardHeading>
           <BoardTag>
             {lang === 'pt'
               ? 'Lousa Interativa • Trajetória'
               : 'Interactive Whiteboard • Journey'}
           </BoardTag>
-          <BoardTitle>
+          <BoardTitle $compact={compact}>
             {t('experience.experienceTitle.part1')}{' '}
             <span>{t('experience.experienceTitle.part2')}</span>
           </BoardTitle>
@@ -204,7 +207,7 @@ export const WhiteboardExperiencePanel = () => {
         />
       </BoardTopBar>
 
-      <TabsRow>
+      <TabsRow $compact={compact}>
         {EXPERIENCE_SECTIONS.map((section, idx) => {
           const active = section.value === selectedItem
           return (
@@ -212,18 +215,21 @@ export const WhiteboardExperiencePanel = () => {
               key={section.value}
               type='button'
               $active={active}
+              $compact={compact}
               onClick={() => setSelectedItem(section.value)}
             >
               <Icon
                 name={section.icon}
-                size={18}
+                size={compact ? 14 : 18}
                 color={active ? 'ACCENT_WARM' : 'LIGHT_PRIMARY'}
               />
-              <TabCopy>
-                <TabIndex $active={active}>
-                  {String(idx + 1).padStart(2, '0')} •{' '}
-                  {section.panelLabel[lang]}
-                </TabIndex>
+              <TabCopy $compact={compact}>
+                {!compact && (
+                  <TabIndex $active={active}>
+                    {String(idx + 1).padStart(2, '0')} •{' '}
+                    {section.panelLabel[lang]}
+                  </TabIndex>
+                )}
                 <strong>{section.title[lang]}</strong>
               </TabCopy>
             </TabButton>
@@ -235,9 +241,11 @@ export const WhiteboardExperiencePanel = () => {
         <RightSection selectedExperienceItem={selectedItem} />
       </BoardScrollBody>
 
-      <BoardFooterNote>
-        <span>{activeSection.panelDescription[lang]}</span>
-      </BoardFooterNote>
+      {!compact && (
+        <BoardFooterNote>
+          <span>{activeSection.panelDescription[lang]}</span>
+        </BoardFooterNote>
+      )}
     </BoardFrame>
   )
 }

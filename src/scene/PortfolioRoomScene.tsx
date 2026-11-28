@@ -1,4 +1,4 @@
-import { Suspense, useCallback, useEffect, useRef } from 'react'
+import { Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
 import styled from 'styled-components'
 
@@ -22,10 +22,18 @@ import {
   SCENE_WAYPOINTS,
 } from './waypoints'
 
+const detectPortrait = () => {
+  if (typeof window === 'undefined') return false
+  return (
+    window.innerWidth <= 860 || window.innerHeight > window.innerWidth * 1.05
+  )
+}
+
 const StageRoot = styled.div`
   position: relative;
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
   overflow: hidden;
   background: #05030e;
   touch-action: none;
@@ -74,7 +82,6 @@ const SurfaceInnerDiv = styled.div`
   transform-style: flat;
   contain: layout style;
 
-  /* Prevent child hover transforms/filters from causing GPU layer-promotion jitter inside CSS3D */
   & > * button:hover,
   & > * a:hover,
   & > * article:hover,
@@ -119,21 +126,21 @@ const StationRail = styled.aside`
   align-items: flex-end;
   gap: 14px;
 
-  @media (max-width: 820px) {
+  @media (max-width: 900px) {
     right: 12px;
     top: auto;
-    bottom: 18px;
+    bottom: max(12px, env(safe-area-inset-bottom));
     transform: none;
     flex-direction: row;
     align-items: center;
     left: 12px;
-    justify-content: center;
-    background: rgba(8, 6, 20, 0.8);
-    border: 1px solid rgba(183, 140, 255, 0.22);
+    justify-content: space-around;
+    background: rgba(8, 6, 20, 0.88);
+    border: 1px solid rgba(183, 140, 255, 0.26);
     backdrop-filter: blur(12px);
-    padding: 8px 12px;
+    padding: 8px 10px;
     border-radius: 999px;
-    gap: 10px;
+    gap: 4px;
   }
 `
 
@@ -147,7 +154,7 @@ const RailTrack = styled.div`
   border-radius: 999px;
   overflow: hidden;
 
-  @media (max-width: 820px) {
+  @media (max-width: 900px) {
     display: none;
   }
 `
@@ -196,15 +203,18 @@ const RailItem = styled.button<{ $active: boolean; $accent: string }>`
     transition: all 0.25s ease;
   }
 
-  @media (max-width: 820px) {
-    gap: 6px;
-    padding: 2px 4px;
+  @media (max-width: 900px) {
+    gap: 5px;
+    padding: 4px 6px;
 
     .label {
-      font-size: 10px;
+      font-size: 9.5px;
+      letter-spacing: 0.02em;
     }
 
     .dot {
+      width: ${({ $active }) => ($active ? '9px' : '7px')};
+      height: ${({ $active }) => ($active ? '9px' : '7px')};
       margin-right: 0;
     }
   }
@@ -244,6 +254,17 @@ const canElementScroll = (
   return false
 }
 
+const isInsideInteractiveInput = (element: HTMLElement | null): boolean => {
+  let node: HTMLElement | null = element
+  while (node && node !== document.body) {
+    if (['INPUT', 'TEXTAREA', 'SELECT', 'IFRAME'].includes(node.tagName)) {
+      return true
+    }
+    node = node.parentElement
+  }
+  return false
+}
+
 export const PortfolioRoomScene = ({
   currentSection,
   navigationTarget,
@@ -251,6 +272,14 @@ export const PortfolioRoomScene = ({
 }: PortfolioRoomSceneProps) => {
   const { currentLang } = useLanguageContext()
   const lang = (currentLang === 'en' ? 'en' : 'pt') as 'en' | 'pt'
+
+  const [isPortrait, setIsPortrait] = useState(detectPortrait)
+
+  useEffect(() => {
+    const onResize = () => setIsPortrait(detectPortrait())
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [])
 
   const targetProgressRef = useRef(0)
   const currentProgressRef = useRef(0)
@@ -296,7 +325,7 @@ export const PortfolioRoomScene = ({
           closest = wp
         }
       }
-      if (minDist < 0.12) {
+      if (minDist < 0.14) {
         targetProgressRef.current = closest.progress
       }
     }, 320)
@@ -351,11 +380,14 @@ export const PortfolioRoomScene = ({
 
     const handleTouchMove = (event: TouchEvent) => {
       if (touchStartYRef.current === null || event.touches.length !== 1) return
+      const target = event.target as HTMLElement | null
+      if (isInsideInteractiveInput(target)) return
+
       const currentY = event.touches[0].clientY
       const deltaY = touchStartYRef.current - currentY
       touchStartYRef.current = currentY
 
-      if (canElementScroll(event.target as HTMLElement | null, deltaY)) {
+      if (canElementScroll(target, deltaY)) {
         return
       }
 
@@ -458,7 +490,12 @@ export const PortfolioRoomScene = ({
         <Canvas
           shadows
           dpr={[1, 1.75]}
-          camera={{ fov: 46, near: 0.1, far: 40, position: [2.35, 1.98, 2.45] }}
+          camera={{
+            fov: isPortrait ? 52 : 46,
+            near: 0.1,
+            far: 40,
+            position: [2.35, 1.98, 2.45],
+          }}
           gl={{ antialias: true, powerPreference: 'high-performance' }}
         >
           <color attach='background' args={['#060412']} />
@@ -469,6 +506,7 @@ export const PortfolioRoomScene = ({
               targetProgressRef={targetProgressRef}
               currentProgressRef={currentProgressRef}
               isMovingRef={isMovingRef}
+              isPortrait={isPortrait}
               onMotionUpdate={handleMotionUpdate}
               onSectionReach={onSectionChange}
             />
@@ -477,6 +515,7 @@ export const PortfolioRoomScene = ({
               refsMap={surfaceRefsMap}
               activeSectionRef={activeSectionRef}
               isMovingRef={isMovingRef}
+              isPortrait={isPortrait}
             />
 
             <RoomArchitecture />
@@ -484,23 +523,26 @@ export const PortfolioRoomScene = ({
 
             <WhiteboardStation
               isActive={currentSection === 'experience'}
+              isPortrait={isPortrait}
               onFocusStation={focusExperience}
             />
 
             <DeskAndMonitors
               isActive={currentSection === 'projects'}
+              isPortrait={isPortrait}
               onFocusStation={focusProjects}
             />
 
             <DogAndContactStation
               isActive={currentSection === 'contact'}
+              isPortrait={isPortrait}
               onFocusStation={focusContact}
             />
           </Suspense>
         </Canvas>
       </CanvasViewport>
 
-      {/* Native React DOM CSS3D surfaces — synced at 60fps with Three.js camera */}
+      {/* Embedded CSS3D surfaces on BOTH Desktop & Mobile — matching the 3D Whiteboard, Monitor & Dog Tablet! */}
       <SurfaceLayer>
         <SurfaceRootDiv
           ref={(el) => {
@@ -517,7 +559,7 @@ export const PortfolioRoomScene = ({
                 surfaceRefsMap.current.experience.inner = el
               }}
             >
-              <WhiteboardExperiencePanel />
+              <WhiteboardExperiencePanel compact={isPortrait} />
             </SurfaceInnerDiv>
           </SurfaceOuterDiv>
         </SurfaceRootDiv>
@@ -537,7 +579,7 @@ export const PortfolioRoomScene = ({
                 surfaceRefsMap.current.projects.inner = el
               }}
             >
-              <MonitorProjectsPanel />
+              <MonitorProjectsPanel compact={isPortrait} />
             </SurfaceInnerDiv>
           </SurfaceOuterDiv>
         </SurfaceRootDiv>
@@ -557,7 +599,7 @@ export const PortfolioRoomScene = ({
                 surfaceRefsMap.current.contact.inner = el
               }}
             >
-              <FloorContactPanel />
+              <FloorContactPanel compact={isPortrait} />
             </SurfaceInnerDiv>
           </SurfaceOuterDiv>
         </SurfaceRootDiv>

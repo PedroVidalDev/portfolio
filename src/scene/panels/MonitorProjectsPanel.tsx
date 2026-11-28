@@ -7,12 +7,12 @@ import { Icon } from 'components/Icon'
 import { useLanguageContext } from 'contexts/LanguageContext'
 import { PROJECTS_ITEMS } from 'pages/ProjectsSection/consts'
 
-const ScreenShell = styled.div`
-  width: 900px;
-  height: 520px;
+const ScreenShell = styled.div<{ $compact?: boolean }>`
+  width: ${({ $compact }) => ($compact ? '370px' : '900px')};
+  height: ${({ $compact }) => ($compact ? '540px' : '520px')};
   display: flex;
   flex-direction: column;
-  border-radius: 12px;
+  border-radius: ${({ $compact }) => ($compact ? '18px' : '12px')};
   overflow: hidden;
   color: ${({ theme }) => theme.COLORS.GRAY_0};
   background:
@@ -26,19 +26,19 @@ const ScreenShell = styled.div`
       rgba(255, 122, 26, 0.16),
       transparent 40%
     ),
-    #090617;
+    rgba(9, 6, 23, 0.96);
   border: 1px solid rgba(183, 140, 255, 0.35);
   box-shadow: inset 0 0 28px rgba(123, 77, 255, 0.15);
   user-select: text;
 `
 
 const WindowChrome = styled.div`
-  height: 42px;
-  padding: 0 14px;
+  min-height: 42px;
+  padding: 6px 12px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   background: rgba(20, 14, 42, 0.96);
   border-bottom: 1px solid rgba(183, 140, 255, 0.22);
 `
@@ -46,17 +46,18 @@ const WindowChrome = styled.div`
 const ChromeLeft = styled.div`
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  flex-shrink: 0;
 `
 
 const ChromeDots = styled.div`
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
 
   span {
-    width: 10px;
-    height: 10px;
+    width: 9px;
+    height: 9px;
     border-radius: 50%;
   }
 `
@@ -66,11 +67,12 @@ const ChromeActionButton = styled.button<{ $accent?: boolean }>`
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 11px;
+  padding: 5px 10px;
   border-radius: 8px;
   font-family: ${({ theme }) => theme.FONTS.PRIMARY};
   font-size: 11px;
   font-weight: 600;
+  white-space: nowrap;
   color: ${({ $accent }) => ($accent ? '#ffffff' : '#e8dbff')};
   background: ${({ $accent }) =>
     $accent ? 'rgba(255, 122, 26, 0.85)' : 'rgba(123, 77, 255, 0.22)'};
@@ -82,18 +84,18 @@ const ChromeActionButton = styled.button<{ $accent?: boolean }>`
   &:hover {
     background: ${({ $accent }) =>
       $accent ? '#ff7a1a' : 'rgba(123, 77, 255, 0.42)'};
-    transform: translateY(-1px);
   }
 `
 
 const AddressBar = styled.div`
   flex: 1;
+  min-width: 0;
   max-width: 440px;
-  padding: 4px 14px;
+  padding: 4px 10px;
   border-radius: 999px;
   background: rgba(123, 77, 255, 0.14);
   border: 1px solid rgba(183, 140, 255, 0.25);
-  font-size: 11px;
+  font-size: 10.5px;
   font-family: monospace;
   color: ${({ theme }) => theme.COLORS.LIGHTER_PRIMARY};
   white-space: nowrap;
@@ -102,35 +104,54 @@ const AddressBar = styled.div`
   text-align: center;
 `
 
+// Render embedded desktop previews at true widescreen desktop resolution (~1600x850)
+// scaled smoothly to fit the 900x478 monitor viewport, so sites never collapse into tablet/mobile layouts.
+const DESKTOP_IFRAME_SCALE = 0.5625
+
 const IframeContainer = styled.div`
   position: relative;
   flex: 1;
   min-height: 0;
   width: 100%;
+  overflow: hidden;
   background: #0d0a1c;
+  touch-action: pan-y;
 `
 
-const EmbeddedIframe = styled.iframe`
-  width: 100%;
-  height: 100%;
+const EmbeddedIframe = styled.iframe<{ $compact?: boolean }>`
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: ${({ $compact }) =>
+    $compact ? '100%' : `${100 / DESKTOP_IFRAME_SCALE}%`};
+  height: ${({ $compact }) =>
+    $compact ? '100%' : `${100 / DESKTOP_IFRAME_SCALE}%`};
+  transform: ${({ $compact }) =>
+    $compact ? 'none' : `scale(${DESKTOP_IFRAME_SCALE})`};
+  transform-origin: 0 0;
   border: 0;
   background: #ffffff;
 `
 
-const ScreenBody = styled.div`
+const ScreenBody = styled.div<{ $compact?: boolean }>`
   flex: 1;
-  display: grid;
-  grid-template-columns: 1.08fr 0.92fr;
-  gap: 20px;
-  padding: 20px 24px;
   min-height: 0;
+  display: grid;
+  grid-template-columns: ${({ $compact }) =>
+    $compact ? '1fr' : '1.08fr 0.92fr'};
+  gap: ${({ $compact }) => ($compact ? '14px' : '20px')};
+  padding: ${({ $compact }) => ($compact ? '16px' : '20px 24px')};
+  overflow-y: ${({ $compact }) => ($compact ? 'auto' : 'hidden')};
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
 `
 
 const LeftColumn = styled.div`
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 14px;
+  gap: 12px;
 `
 
 const TopMeta = styled.div`
@@ -172,18 +193,17 @@ const NavBtn = styled.button`
 
   &:hover {
     background: rgba(255, 122, 26, 0.28);
-    transform: translateY(-1px);
   }
 `
 
 const ProjectHeading = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 `
 
-const ProjectName = styled.h2`
-  font-size: 30px;
+const ProjectName = styled.h2<{ $compact?: boolean }>`
+  font-size: ${({ $compact }) => ($compact ? '24px' : '30px')};
   font-weight: 700;
   line-height: 1.1;
   color: ${({ theme }) => theme.COLORS.GRAY_0};
@@ -204,7 +224,7 @@ const TechRow = styled.div`
 const TechChip = styled.span`
   padding: 4px 10px;
   border-radius: 999px;
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 500;
   color: ${({ theme }) => theme.COLORS.LIGHTER_PRIMARY};
   background: rgba(123, 77, 255, 0.2);
@@ -217,11 +237,16 @@ const ActionRow = styled.div`
   gap: 10px;
 `
 
-const RightPreview = styled.div<{ $image: string; $clickable: boolean }>`
+const RightPreview = styled.div<{
+  $image: string
+  $clickable: boolean
+  $compact?: boolean
+}>`
   position: relative;
   cursor: ${({ $clickable }) => ($clickable ? 'pointer' : 'default')};
   border-radius: 14px;
   overflow: hidden;
+  min-height: ${({ $compact }) => ($compact ? '170px' : 'auto')};
   border: 1px solid rgba(183, 140, 255, 0.3);
   background:
     linear-gradient(
@@ -233,10 +258,8 @@ const RightPreview = styled.div<{ $image: string; $clickable: boolean }>`
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 16px;
-  transition:
-    border-color 0.2s ease,
-    transform 0.2s ease;
+  padding: 14px;
+  transition: border-color 0.2s ease;
 
   &:hover {
     border-color: ${({ $clickable }) =>
@@ -247,10 +270,10 @@ const RightPreview = styled.div<{ $image: string; $clickable: boolean }>`
 const PreviewCaption = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
 
   strong {
-    font-size: 16px;
+    font-size: 15px;
     color: ${({ theme }) => theme.COLORS.GRAY_0};
   }
 
@@ -281,7 +304,13 @@ const DotButton = styled.button<{ $active: boolean }>`
   transition: all 0.25s ease;
 `
 
-export const MonitorProjectsPanel = () => {
+interface MonitorProjectsPanelProps {
+  compact?: boolean
+}
+
+export const MonitorProjectsPanel = ({
+  compact = false,
+}: MonitorProjectsPanelProps) => {
   const { t } = useTranslation()
   const { currentLang } = useLanguageContext()
   const lang = (currentLang === 'en' ? 'en' : 'pt') as 'en' | 'pt'
@@ -302,14 +331,16 @@ export const MonitorProjectsPanel = () => {
   }
 
   return (
-    <ScreenShell>
+    <ScreenShell $compact={compact}>
       <WindowChrome>
         <ChromeLeft>
-          <ChromeDots>
-            <span style={{ background: '#ff5f56' }} />
-            <span style={{ background: '#ffbd2e' }} />
-            <span style={{ background: '#27c93f' }} />
-          </ChromeDots>
+          {!compact && (
+            <ChromeDots>
+              <span style={{ background: '#ff5f56' }} />
+              <span style={{ background: '#ffbd2e' }} />
+              <span style={{ background: '#27c93f' }} />
+            </ChromeDots>
+          )}
 
           {iframeUrl && (
             <ChromeActionButton
@@ -324,7 +355,7 @@ export const MonitorProjectsPanel = () => {
 
         <AddressBar>
           {iframeUrl ??
-            `https://pedrovidal.dev/projects/${project.name.toLowerCase().replace(/\s+/g, '-')}`}
+            `pedrovidal.dev/projects/${project.name.toLowerCase().replace(/\s+/g, '-')}`}
         </AddressBar>
 
         {iframeUrl ? (
@@ -333,21 +364,34 @@ export const MonitorProjectsPanel = () => {
             $accent
             onClick={() => window.open(iframeUrl, '_blank')}
           >
-            {lang === 'pt' ? 'Abrir no navegador' : 'Open in browser'}
+            {compact
+              ? lang === 'pt'
+                ? 'Navegador'
+                : 'Browser'
+              : lang === 'pt'
+                ? 'Abrir no navegador'
+                : 'Open in browser'}
             <Icon name='FaUpRightFromSquare' color='GRAY_0' size={10} />
           </ChromeActionButton>
         ) : (
-          <span
-            style={{ fontSize: 11, color: '#9deef2', fontFamily: 'monospace' }}
-          >
-            LIVE PREVIEW
-          </span>
+          !compact && (
+            <span
+              style={{
+                fontSize: 11,
+                color: '#9deef2',
+                fontFamily: 'monospace',
+              }}
+            >
+              LIVE PREVIEW
+            </span>
+          )
         )}
       </WindowChrome>
 
       {iframeUrl ? (
         <IframeContainer className='embedded-scrollable'>
           <EmbeddedIframe
+            $compact={compact}
             src={iframeUrl}
             title={project.name}
             sandbox='allow-scripts allow-same-origin allow-forms allow-popups'
@@ -356,7 +400,7 @@ export const MonitorProjectsPanel = () => {
         </IframeContainer>
       ) : (
         <>
-          <ScreenBody>
+          <ScreenBody $compact={compact} className='embedded-scrollable'>
             <LeftColumn>
               <TopMeta>
                 <SectionBadge>
@@ -394,7 +438,7 @@ export const MonitorProjectsPanel = () => {
                     <TechChip key={tech}>{tech}</TechChip>
                   ))}
                 </TechRow>
-                <ProjectName>{project.name}</ProjectName>
+                <ProjectName $compact={compact}>{project.name}</ProjectName>
                 <ProjectDesc>{project.description[lang]}</ProjectDesc>
               </ProjectHeading>
 
@@ -421,6 +465,7 @@ export const MonitorProjectsPanel = () => {
             <RightPreview
               $image={project.image}
               $clickable={Boolean(project.deploy)}
+              $compact={compact}
               onClick={() => {
                 if (project.deploy) {
                   openProjectPreview(project.deploy)

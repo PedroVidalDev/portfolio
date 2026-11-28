@@ -4,6 +4,7 @@ import * as THREE from 'three'
 
 interface DogAndContactStationProps {
   isActive: boolean
+  isPortrait: boolean
   onFocusStation: () => void
 }
 
@@ -13,7 +14,7 @@ const FUR_DARK = '#61391e'
 const FUR_SOFT = '#8a5733'
 
 export const DogAndContactStation = memo(
-  ({ isActive, onFocusStation }: DogAndContactStationProps) => {
+  ({ isActive, isPortrait, onFocusStation }: DogAndContactStationProps) => {
     const tailRef = useRef<THREE.Group>(null)
     const headRef = useRef<THREE.Group>(null)
     const leftEarRef = useRef<THREE.Group>(null)
@@ -129,7 +130,7 @@ export const DogAndContactStation = memo(
       <group>
         {/* === FLOOR CONTACT HOLOGRAPHIC STATION === */}
         <group
-          position={[1.28, 0.72, 2.45]}
+          position={[isPortrait ? 1.55 : 1.28, isPortrait ? 1.02 : 0.72, 2.45]}
           rotation={[0, Math.PI, 0]}
           onClick={(e) => {
             if (!isActive) {
@@ -138,16 +139,16 @@ export const DogAndContactStation = memo(
             }
           }}
         >
-          <mesh position={[0, -0.66, -0.06]}>
-            <boxGeometry args={[1.25, 0.1, 0.38]} />
+          <mesh position={[0, isPortrait ? -0.96 : -0.66, -0.06]}>
+            <boxGeometry args={[isPortrait ? 0.96 : 1.25, 0.1, 0.38]} />
             <meshStandardMaterial
               color='#141024'
               metalness={0.5}
               roughness={0.45}
             />
           </mesh>
-          <mesh position={[0, -0.61, 0.13]}>
-            <boxGeometry args={[1.1, 0.02, 0.02]} />
+          <mesh position={[0, isPortrait ? -0.91 : -0.61, 0.13]}>
+            <boxGeometry args={[isPortrait ? 0.84 : 1.1, 0.02, 0.02]} />
             <meshStandardMaterial
               color='#bdfbff'
               emissive='#33d1dc'
@@ -156,13 +157,13 @@ export const DogAndContactStation = memo(
             />
           </mesh>
 
-          {[-0.45, 0.45].map((lx, idx) => (
+          {[-0.36, 0.36].map((lx, idx) => (
             <mesh
               key={idx}
-              position={[lx, -0.45, -0.05]}
+              position={[lx, isPortrait ? -0.66 : -0.45, -0.05]}
               rotation={[0.14, 0, 0]}
             >
-              <boxGeometry args={[0.07, 0.42, 0.07]} />
+              <boxGeometry args={[0.07, isPortrait ? 0.62 : 0.42, 0.07]} />
               <meshStandardMaterial
                 color='#18122c'
                 metalness={0.6}
@@ -172,7 +173,9 @@ export const DogAndContactStation = memo(
           ))}
 
           <mesh castShadow>
-            <boxGeometry args={[1.76, 1.09, 0.05]} />
+            <boxGeometry
+              args={[isPortrait ? 1.2 : 1.76, isPortrait ? 1.71 : 1.09, 0.05]}
+            />
             <meshStandardMaterial
               color='#100c1f'
               roughness={0.35}
@@ -180,8 +183,8 @@ export const DogAndContactStation = memo(
             />
           </mesh>
 
-          <mesh position={[0, 0.555, 0.01]}>
-            <boxGeometry args={[1.55, 0.018, 0.02]} />
+          <mesh position={[0, isPortrait ? 0.865 : 0.555, 0.01]}>
+            <boxGeometry args={[isPortrait ? 1.02 : 1.55, 0.018, 0.02]} />
             <meshStandardMaterial
               color='#c9fbff'
               emissive={isActive ? '#33d1dc' : '#7b4dff'}
@@ -191,14 +194,16 @@ export const DogAndContactStation = memo(
           </mesh>
 
           <mesh position={[0, 0, 0.027]}>
-            <planeGeometry args={[1.69, 1.02]} />
+            <planeGeometry
+              args={[isPortrait ? 1.13 : 1.69, isPortrait ? 1.64 : 1.02]}
+            />
             <meshStandardMaterial color='#090717' roughness={0.3} />
           </mesh>
         </group>
 
         {/* === ALL-BROWN SMOOTH DOG ON THE FLOOR === */}
         <group
-          position={[2.46, 0, 2.22]}
+          position={isPortrait ? [2.04, 0, 1.52] : [2.46, 0, 2.22]}
           rotation={[0, Math.PI - 0.35, 0]}
           onClick={(e) => {
             if (!isActive) {

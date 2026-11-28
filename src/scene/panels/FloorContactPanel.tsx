@@ -12,13 +12,13 @@ import {
 } from 'pages/ContactSection/consts'
 import { toastEmmiter } from 'utils/toast'
 
-const TabletFrame = styled.div`
-  width: 860px;
-  height: 520px;
-  padding: 20px 24px;
+const TabletFrame = styled.div<{ $compact?: boolean }>`
+  width: ${({ $compact }) => ($compact ? '370px' : '860px')};
+  height: ${({ $compact }) => ($compact ? '540px' : '520px')};
+  padding: ${({ $compact }) => ($compact ? '16px' : '20px 24px')};
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: ${({ $compact }) => ($compact ? '12px' : '14px')};
   border-radius: 18px;
   color: ${({ theme }) => theme.COLORS.GRAY_0};
   background:
@@ -34,8 +34,8 @@ const TabletFrame = styled.div`
     ),
     linear-gradient(
       160deg,
-      rgba(14, 11, 30, 0.96) 0%,
-      rgba(7, 6, 17, 0.98) 100%
+      rgba(14, 11, 30, 0.94) 0%,
+      rgba(7, 6, 17, 0.96) 100%
     );
   border: 1px solid rgba(51, 209, 220, 0.35);
   box-shadow:
@@ -47,15 +47,16 @@ const TabletFrame = styled.div`
 
 const HeaderRow = styled.div`
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   padding-bottom: 10px;
   border-bottom: 1px solid rgba(51, 209, 220, 0.2);
+  flex-wrap: wrap;
 `
 
-const Heading = styled.h2`
-  font-size: 22px;
+const Heading = styled.h2<{ $compact?: boolean }>`
+  font-size: ${({ $compact }) => ($compact ? '18px' : '22px')};
   font-weight: 700;
   color: ${({ theme }) => theme.COLORS.GRAY_0};
 
@@ -65,7 +66,7 @@ const Heading = styled.h2`
 `
 
 const DogBadge = styled.span`
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 600;
   padding: 4px 10px;
   border-radius: 999px;
@@ -74,28 +75,35 @@ const DogBadge = styled.span`
   color: ${({ theme }) => theme.COLORS.ACCENT_WARM_SOFT};
 `
 
-const Grid = styled.div`
+const Grid = styled.div<{ $compact?: boolean }>`
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: 0.78fr 1.22fr;
-  gap: 18px;
+  grid-template-columns: ${({ $compact }) =>
+    $compact ? '1fr' : '0.78fr 1.22fr'};
+  gap: ${({ $compact }) => ($compact ? '14px' : '18px')};
+  overflow-y: ${({ $compact }) => ($compact ? 'auto' : 'hidden')};
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
 `
 
-const LinksColumn = styled.div`
-  display: flex;
+const LinksColumn = styled.div<{ $compact?: boolean }>`
+  display: ${({ $compact }) => ($compact ? 'grid' : 'flex')};
+  grid-template-columns: ${({ $compact }) =>
+    $compact ? 'repeat(2, 1fr)' : 'none'};
   flex-direction: column;
-  gap: 9px;
-  overflow-y: auto;
-  padding-right: 4px;
+  gap: 8px;
+  overflow-y: ${({ $compact }) => ($compact ? 'visible' : 'auto')};
+  padding-right: ${({ $compact }) => ($compact ? '0' : '4px')};
 `
 
-const LinkCard = styled.a`
+const LinkCard = styled.a<{ $compact?: boolean }>`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  padding: 10px 12px;
+  gap: 8px;
+  padding: ${({ $compact }) => ($compact ? '9px 10px' : '10px 12px')};
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(183, 140, 255, 0.2);
@@ -105,23 +113,24 @@ const LinkCard = styled.a`
   &:hover {
     background: rgba(51, 209, 220, 0.12);
     border-color: rgba(51, 209, 220, 0.5);
-    transform: translateX(3px);
   }
 `
 
 const LinkMeta = styled.div`
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  min-width: 0;
 
   div {
     display: flex;
     flex-direction: column;
     gap: 2px;
+    min-width: 0;
   }
 
   strong {
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 600;
   }
 
@@ -138,9 +147,9 @@ const Form = styled.form`
   gap: 10px;
 `
 
-const TwoCols = styled.div`
+const TwoCols = styled.div<{ $compact?: boolean }>`
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: ${({ $compact }) => ($compact ? '1fr' : '1fr 1fr')};
   gap: 10px;
 `
 
@@ -158,13 +167,13 @@ const Label = styled.label`
 
 const Input = styled.input`
   width: 100%;
-  padding: 8px 11px;
+  padding: 9px 11px;
   border-radius: 9px;
   border: 1px solid rgba(183, 140, 255, 0.24);
   background: rgba(8, 6, 20, 0.85);
   color: ${({ theme }) => theme.COLORS.GRAY_0};
   font-family: ${({ theme }) => theme.FONTS.PRIMARY};
-  font-size: 12px;
+  font-size: 13px;
   outline: none;
 
   &:focus {
@@ -176,15 +185,15 @@ const Input = styled.input`
 const Textarea = styled.textarea`
   width: 100%;
   flex: 1;
-  min-height: 92px;
+  min-height: 84px;
   resize: none;
-  padding: 8px 11px;
+  padding: 9px 11px;
   border-radius: 9px;
   border: 1px solid rgba(183, 140, 255, 0.24);
   background: rgba(8, 6, 20, 0.85);
   color: ${({ theme }) => theme.COLORS.GRAY_0};
   font-family: ${({ theme }) => theme.FONTS.PRIMARY};
-  font-size: 12px;
+  font-size: 13px;
   outline: none;
 
   &:focus {
@@ -199,6 +208,7 @@ const FooterRow = styled.div`
   justify-content: space-between;
   gap: 10px;
   margin-top: auto;
+  flex-wrap: wrap;
 `
 
 const TinyNote = styled.span`
@@ -206,7 +216,13 @@ const TinyNote = styled.span`
   color: ${({ theme }) => theme.COLORS.GRAY_500};
 `
 
-export const FloorContactPanel = () => {
+interface FloorContactPanelProps {
+  compact?: boolean
+}
+
+export const FloorContactPanel = ({
+  compact = false,
+}: FloorContactPanelProps) => {
   const { t } = useTranslation()
   const { currentLang } = useLanguageContext()
   const lang = (currentLang === 'en' ? 'en' : 'pt') as 'en' | 'pt'
@@ -281,9 +297,9 @@ export const FloorContactPanel = () => {
   }
 
   return (
-    <TabletFrame>
+    <TabletFrame $compact={compact}>
       <HeaderRow>
-        <Heading>
+        <Heading $compact={compact}>
           <span>{t('contact.contactTitle.part1')}</span>
           {t('contact.contactTitle.part2')}
           {t('contact.contactTitle.part3')}
@@ -293,20 +309,24 @@ export const FloorContactPanel = () => {
         </DogBadge>
       </HeaderRow>
 
-      <Grid>
-        <LinksColumn className='embedded-scrollable'>
+      <Grid $compact={compact} className={compact ? 'embedded-scrollable' : ''}>
+        <LinksColumn
+          $compact={compact}
+          className={!compact ? 'embedded-scrollable' : ''}
+        >
           {CONTACT_LINKS.map((link) => (
             <LinkCard
               key={link.label}
               href={link.href}
               target='_blank'
               rel='noreferrer'
+              $compact={compact}
             >
               <LinkMeta>
-                <Icon name={link.iconName} size={18} color={link.tone} />
+                <Icon name={link.iconName} size={17} color={link.tone} />
                 <div>
                   <strong>{link.label}</strong>
-                  <small>{link.description[lang]}</small>
+                  {!compact && <small>{link.description[lang]}</small>}
                 </div>
               </LinkMeta>
               <Icon name='FaArrowRight' size={12} color={link.tone} />
@@ -315,7 +335,7 @@ export const FloorContactPanel = () => {
         </LinksColumn>
 
         <Form onSubmit={handleSubmit}>
-          <TwoCols>
+          <TwoCols $compact={compact}>
             <Field>
               <Label htmlFor='room-contact-name'>
                 {t('contact.inputs.name')}
@@ -342,7 +362,7 @@ export const FloorContactPanel = () => {
             </Field>
           </TwoCols>
 
-          <TwoCols>
+          <TwoCols $compact={compact}>
             <Field>
               <Label htmlFor='room-contact-email'>
                 {t('contact.inputs.email')}

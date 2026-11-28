@@ -12,6 +12,7 @@ interface CameraRigProps {
   targetProgressRef: React.MutableRefObject<number>
   currentProgressRef: React.MutableRefObject<number>
   isMovingRef: React.MutableRefObject<boolean>
+  isPortrait: boolean
   onMotionUpdate: (
     intensity: number,
     velocityX: number,
@@ -30,6 +31,7 @@ export const CameraRig = ({
   targetProgressRef,
   currentProgressRef,
   isMovingRef,
+  isPortrait,
   onMotionUpdate,
   onSectionReach,
 }: CameraRigProps) => {
@@ -55,14 +57,31 @@ export const CameraRig = ({
       currentProgressRef.current = THREE.MathUtils.clamp(nextProgress, 0, 1)
     }
 
-    getCameraPositionAt(currentProgressRef.current, _pos)
-    getCameraLookAtAt(currentProgressRef.current, _look)
+    getCameraPositionAt(currentProgressRef.current, _pos, isPortrait)
+    getCameraLookAtAt(currentProgressRef.current, _look, isPortrait)
 
     const aspect = size.width / Math.max(size.height, 1)
-    if (aspect < 1.15) {
-      const pullBack = THREE.MathUtils.clamp((1.15 - aspect) * 1.05, 0, 0.65)
-      _deltaVec.copy(_pos).sub(_look).normalize()
-      _pos.addScaledVector(_deltaVec, pullBack)
+    const baseFov = isPortrait ? 52 : 46
+
+    // Fine-tune distance dynamically based on horizontal aspect so embedded 3D panels
+    // always fill ~88% of viewport width without ever clipping on any phone/tablet!
+    if (isPortrait) {
+      // Portrait path is calibrated for aspect 0.462 (390x844); scale distance inversely with aspect
+      const ratio = THREE.MathUtils.clamp(
+        0.462 / Math.max(aspect, 0.35),
+        0.72,
+        1.25,
+      )
+      _deltaVec.copy(_pos).sub(_look)
+      _pos.copy(_look).addScaledVector(_deltaVec, ratio)
+    } else if (aspect < 1.38) {
+      const ratio = THREE.MathUtils.clamp(
+        1.38 / Math.max(aspect, 0.85),
+        1,
+        1.42,
+      )
+      _deltaVec.copy(_pos).sub(_look)
+      _pos.copy(_look).addScaledVector(_deltaVec, ratio)
     }
 
     if (!initializedRef.current) {
@@ -82,7 +101,6 @@ export const CameraRig = ({
     _rightVec.set(1, 0, 0).applyQuaternion(camera.quaternion)
     const lateralSpeed = delta > 0 ? _deltaVec.dot(_rightVec) / delta : 0
 
-    // Mark camera as moving whenever progress is changing meaningfully
     isMovingRef.current = Math.abs(diff) > 0.004 || speed > 0.14
 
     const targetIntensity = THREE.MathUtils.clamp((speed - 0.1) / 3.0, 0, 1)
@@ -104,7 +122,6 @@ export const CameraRig = ({
     )
 
     if (camera instanceof THREE.PerspectiveCamera) {
-      const baseFov = aspect < 1 ? 54 : 46
       const targetFov = baseFov + smoothSpeedRef.current * 6.5
       if (Math.abs(camera.fov - targetFov) > 0.015) {
         camera.fov = THREE.MathUtils.damp(camera.fov, targetFov, 8, delta)

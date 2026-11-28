@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import type { HeaderSectionId } from 'components/HeaderSection'
@@ -16,12 +16,9 @@ interface SurfaceTargetConfig {
   distanceFactor: number
 }
 
-// Multiplying CSS3D world space by 400 keeps the exact same perspective projection
-// while keeping the inner element scale around ~1.0 (instead of ~0.002).
-// This prevents Chromium float32 compositor jitter and blurry text on hover!
 const CSS_WORLD_SCALE = 400
 
-const SURFACE_CONFIGS: SurfaceTargetConfig[] = [
+const DESKTOP_SURFACE_CONFIGS: SurfaceTargetConfig[] = [
   {
     id: 'experience',
     position: [-4.088, 2.0, 0.05],
@@ -39,6 +36,32 @@ const SURFACE_CONFIGS: SurfaceTargetConfig[] = [
     position: [1.28, 0.72, 2.416],
     rotation: [0, Math.PI, 0],
     distanceFactor: 0.78,
+  },
+]
+
+// Exact matching 3D coordinates for vertical portrait whiteboard, vertical monitor, and vertical dog tablet!
+// Panels are 370px x 540px so:
+// - Whiteboard (1.42m x 2.07m): distanceFactor = 1.42 / 370 * 400 = 1.535
+// - Monitor (0.95m x 1.38m):    distanceFactor = 0.95 / 370 * 400 = 1.027
+// - Dog Tablet (1.11m x 1.62m): distanceFactor = 1.11 / 370 * 400 = 1.200
+const PORTRAIT_SURFACE_CONFIGS: SurfaceTargetConfig[] = [
+  {
+    id: 'experience',
+    position: [-4.088, 2.0, 0.05],
+    rotation: [0, Math.PI / 2 - 0.008, 0],
+    distanceFactor: 1.535,
+  },
+  {
+    id: 'projects',
+    position: [-0.55, 1.68, -2.588],
+    rotation: [0, 0, 0],
+    distanceFactor: 1.027,
+  },
+  {
+    id: 'contact',
+    position: [1.55, 1.02, 2.416],
+    rotation: [0, Math.PI, 0],
+    distanceFactor: 1.2,
   },
 ]
 
@@ -116,20 +139,25 @@ interface SurfaceSyncProps {
   >
   activeSectionRef: React.MutableRefObject<HeaderSectionId>
   isMovingRef: React.MutableRefObject<boolean>
+  isPortrait: boolean
 }
 
 export const SurfaceSync = ({
   refsMap,
   activeSectionRef,
   isMovingRef,
+  isPortrait,
 }: SurfaceSyncProps) => {
   const { camera, size } = useThree()
   const lastSignatureRef = useRef('')
 
-  const worldMatricesRef = useRef<Record<string, THREE.Matrix4> | null>(null)
-  if (!worldMatricesRef.current) {
+  const configs = isPortrait
+    ? PORTRAIT_SURFACE_CONFIGS
+    : DESKTOP_SURFACE_CONFIGS
+
+  const worldMatrices = useMemo(() => {
     const map: Record<string, THREE.Matrix4> = {}
-    for (const cfg of SURFACE_CONFIGS) {
+    for (const cfg of configs) {
       const m = new THREE.Matrix4()
       _euler.set(cfg.rotation[0], cfg.rotation[1], cfg.rotation[2])
       _quat.setFromEuler(_euler)
@@ -140,23 +168,20 @@ export const SurfaceSync = ({
       )
       map[cfg.id] = m
     }
-    worldMatricesRef.current = map
-  }
+    return map
+  }, [configs])
 
   useEffect(() => {
     lastSignatureRef.current = ''
-  }, [size.width, size.height])
+  }, [size.width, size.height, isPortrait])
 
   useFrame(() => {
-    const matrices = worldMatricesRef.current
-    if (!matrices) return
-
     camera.updateMatrixWorld()
 
     const moving = isMovingRef.current
     const activeSection = activeSectionRef.current
 
-    for (const cfg of SURFACE_CONFIGS) {
+    for (const cfg of configs) {
       const refs = refsMap.current[cfg.id]
       if (!refs?.inner) continue
       const desiredPointer =
@@ -171,7 +196,7 @@ export const SurfaceSync = ({
     const fov = camera.projectionMatrix.elements[5] * heightHalf
 
     const cm = camera.matrixWorldInverse.elements
-    const sig = `${size.width}:${size.height}:${fov.toFixed(2)}:${cm[0].toFixed(4)}:${cm[2].toFixed(4)}:${cm[5].toFixed(4)}:${cm[12].toFixed(4)}:${cm[13].toFixed(4)}:${cm[14].toFixed(4)}`
+    const sig = `${isPortrait ? 1 : 0}:${size.width}:${size.height}:${fov.toFixed(2)}:${cm[0].toFixed(4)}:${cm[2].toFixed(4)}:${cm[5].toFixed(4)}:${cm[12].toFixed(4)}:${cm[13].toFixed(4)}:${cm[14].toFixed(4)}`
     if (sig === lastSignatureRef.current) return
     lastSignatureRef.current = sig
 
@@ -179,11 +204,11 @@ export const SurfaceSync = ({
     _v2.setFromMatrixPosition(camera.matrixWorld)
     camera.getWorldDirection(_v3)
 
-    for (const cfg of SURFACE_CONFIGS) {
+    for (const cfg of configs) {
       const refs = refsMap.current[cfg.id]
       if (!refs?.root || !refs?.outer || !refs?.inner) continue
 
-      const objMatrix = matrices[cfg.id]
+      const objMatrix = worldMatrices[cfg.id]
       _v1.setFromMatrixPosition(objMatrix)
       const dist = _v1.distanceTo(_v2)
 

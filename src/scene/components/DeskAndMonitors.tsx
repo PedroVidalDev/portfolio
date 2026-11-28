@@ -6,11 +6,12 @@ import { createCodeScreenTexture } from '../textures'
 
 interface DeskAndMonitorsProps {
   isActive: boolean
+  isPortrait: boolean
   onFocusStation: () => void
 }
 
 export const DeskAndMonitors = memo(
-  ({ isActive, onFocusStation }: DeskAndMonitorsProps) => {
+  ({ isActive, isPortrait, onFocusStation }: DeskAndMonitorsProps) => {
     const steam1Ref = useRef<THREE.Mesh>(null)
     const steam2Ref = useRef<THREE.Mesh>(null)
     const keyPulseRef = useRef<THREE.MeshStandardMaterial>(null)
@@ -225,9 +226,9 @@ export const DeskAndMonitors = memo(
         </group>
 
         {/* === TRIPLE MONITOR SETUP === */}
-        {/* 1. CENTER MAIN MONITOR (Projects Embedded Interactive Screen!) */}
+        {/* 1. CENTER MAIN MONITOR (rotates into a vertical dev monitor in portrait mobile!) */}
         <group
-          position={[-0.2, 1.52, -0.37]}
+          position={[-0.2, isPortrait ? 1.68 : 1.52, -0.37]}
           onClick={(e) => {
             if (!isActive) {
               e.stopPropagation()
@@ -236,7 +237,7 @@ export const DeskAndMonitors = memo(
           }}
         >
           {/* Stand base & arm */}
-          <mesh position={[0, -0.62, -0.06]}>
+          <mesh position={[0, isPortrait ? -0.78 : -0.62, -0.06]}>
             <boxGeometry args={[0.36, 0.025, 0.24]} />
             <meshStandardMaterial
               color='#110e1d'
@@ -244,8 +245,8 @@ export const DeskAndMonitors = memo(
               roughness={0.4}
             />
           </mesh>
-          <mesh position={[0, -0.34, -0.08]}>
-            <boxGeometry args={[0.08, 0.56, 0.06]} />
+          <mesh position={[0, isPortrait ? -0.42 : -0.34, -0.08]}>
+            <boxGeometry args={[0.08, isPortrait ? 0.72 : 0.56, 0.06]} />
             <meshStandardMaterial
               color='#141024'
               metalness={0.55}
@@ -255,7 +256,9 @@ export const DeskAndMonitors = memo(
 
           {/* Monitor Outer Bezel */}
           <mesh castShadow>
-            <boxGeometry args={[1.52, 0.91, 0.05]} />
+            <boxGeometry
+              args={[isPortrait ? 1.04 : 1.52, isPortrait ? 1.47 : 0.91, 0.05]}
+            />
             <meshStandardMaterial
               color='#0e0a1b'
               roughness={0.35}
@@ -264,8 +267,8 @@ export const DeskAndMonitors = memo(
           </mesh>
 
           {/* Subtle neon accent bar under center monitor */}
-          <mesh position={[0, -0.465, 0.025]}>
-            <boxGeometry args={[0.6, 0.014, 0.014]} />
+          <mesh position={[0, isPortrait ? -0.745 : -0.465, 0.025]}>
+            <boxGeometry args={[0.52, 0.014, 0.014]} />
             <meshStandardMaterial
               color='#ffe0c4'
               emissive={isActive ? '#ff7a1a' : '#8c4dff'}
@@ -276,7 +279,9 @@ export const DeskAndMonitors = memo(
 
           {/* Screen Backing */}
           <mesh position={[0, 0, 0.026]}>
-            <planeGeometry args={[1.45, 0.84]} />
+            <planeGeometry
+              args={[isPortrait ? 0.97 : 1.45, isPortrait ? 1.4 : 0.84]}
+            />
             <meshStandardMaterial
               color='#090617'
               emissive='#24114c'

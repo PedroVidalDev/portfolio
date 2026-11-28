@@ -2,11 +2,17 @@ import { memo } from 'react'
 
 interface WhiteboardStationProps {
   isActive: boolean
+  isPortrait: boolean
   onFocusStation: () => void
 }
 
 export const WhiteboardStation = memo(
-  ({ isActive, onFocusStation }: WhiteboardStationProps) => {
+  ({ isActive, isPortrait, onFocusStation }: WhiteboardStationProps) => {
+    const w = isPortrait ? 1.46 : 2.68
+    const h = isPortrait ? 2.1 : 1.66
+    const halfW = w / 2
+    const halfH = h / 2
+
     return (
       <group
         position={[-4.12, 2.0, 0.05]}
@@ -20,7 +26,7 @@ export const WhiteboardStation = memo(
       >
         {/* Back mount shadow plate */}
         <mesh position={[0, 0, -0.04]}>
-          <boxGeometry args={[2.82, 1.8, 0.04]} />
+          <boxGeometry args={[w + 0.14, h + 0.14, 0.04]} />
           <meshStandardMaterial
             color='#0c091a'
             roughness={0.65}
@@ -30,7 +36,7 @@ export const WhiteboardStation = memo(
 
         {/* Main Dark Glass Whiteboard Surface */}
         <mesh position={[0, 0, -0.01]}>
-          <boxGeometry args={[2.68, 1.66, 0.025]} />
+          <boxGeometry args={[w, h, 0.025]} />
           <meshStandardMaterial
             color='#110d24'
             roughness={0.22}
@@ -39,32 +45,32 @@ export const WhiteboardStation = memo(
         </mesh>
 
         {/* Brushed Aluminum / Neon Rim Frame */}
-        <mesh position={[0, 0.85, 0.015]}>
-          <boxGeometry args={[2.8, 0.06, 0.05]} />
+        <mesh position={[0, halfH + 0.02, 0.015]}>
+          <boxGeometry args={[w + 0.12, 0.06, 0.05]} />
           <meshStandardMaterial
             color='#22193d'
             metalness={0.6}
             roughness={0.3}
           />
         </mesh>
-        <mesh position={[0, -0.85, 0.015]}>
-          <boxGeometry args={[2.8, 0.06, 0.05]} />
+        <mesh position={[0, -(halfH + 0.02), 0.015]}>
+          <boxGeometry args={[w + 0.12, 0.06, 0.05]} />
           <meshStandardMaterial
             color='#22193d'
             metalness={0.6}
             roughness={0.3}
           />
         </mesh>
-        <mesh position={[-1.37, 0, 0.015]}>
-          <boxGeometry args={[0.06, 1.76, 0.05]} />
+        <mesh position={[-(halfW + 0.03), 0, 0.015]}>
+          <boxGeometry args={[0.06, h + 0.1, 0.05]} />
           <meshStandardMaterial
             color='#22193d'
             metalness={0.6}
             roughness={0.3}
           />
         </mesh>
-        <mesh position={[1.37, 0, 0.015]}>
-          <boxGeometry args={[0.06, 1.76, 0.05]} />
+        <mesh position={[halfW + 0.03, 0, 0.015]}>
+          <boxGeometry args={[0.06, h + 0.1, 0.05]} />
           <meshStandardMaterial
             color='#22193d'
             metalness={0.6}
@@ -73,16 +79,16 @@ export const WhiteboardStation = memo(
         </mesh>
 
         {/* Overhead LED Light Bar illuminating the whiteboard */}
-        <mesh position={[0, 0.94, 0.14]}>
-          <boxGeometry args={[2.2, 0.04, 0.08]} />
+        <mesh position={[0, halfH + 0.11, 0.14]}>
+          <boxGeometry args={[w * 0.82, 0.04, 0.08]} />
           <meshStandardMaterial
             color='#17112b'
             roughness={0.4}
             metalness={0.5}
           />
         </mesh>
-        <mesh position={[0, 0.915, 0.14]}>
-          <boxGeometry args={[2.05, 0.018, 0.035]} />
+        <mesh position={[0, halfH + 0.085, 0.14]}>
+          <boxGeometry args={[w * 0.76, 0.018, 0.035]} />
           <meshStandardMaterial
             color='#f2dcff'
             emissive={isActive ? '#ff7a1a' : '#9c5cff'}
@@ -92,8 +98,8 @@ export const WhiteboardStation = memo(
         </mesh>
 
         {/* Marker Tray + Neon Markers + Eraser */}
-        <mesh position={[0, -0.88, 0.09]}>
-          <boxGeometry args={[2.4, 0.03, 0.12]} />
+        <mesh position={[0, -(halfH + 0.05), 0.09]}>
+          <boxGeometry args={[w * 0.88, 0.03, 0.12]} />
           <meshStandardMaterial
             color='#1c1534'
             metalness={0.5}
@@ -101,16 +107,16 @@ export const WhiteboardStation = memo(
           />
         </mesh>
         {[
-          [-0.75, '#ff7a1a'],
-          [-0.52, '#7b4dff'],
-          [-0.29, '#33d1dc'],
+          [-w * 0.28, '#ff7a1a'],
+          [-w * 0.14, '#7b4dff'],
+          [0, '#33d1dc'],
         ].map(([mx, col], idx) => (
           <mesh
             key={idx}
-            position={[mx as number, -0.848, 0.1]}
+            position={[mx as number, -(halfH + 0.018), 0.1]}
             rotation={[0, 0, Math.PI / 2]}
           >
-            <cylinderGeometry args={[0.014, 0.014, 0.15, 10]} />
+            <cylinderGeometry args={[0.014, 0.014, 0.14, 10]} />
             <meshStandardMaterial
               color={col as string}
               emissive={col as string}
@@ -118,17 +124,16 @@ export const WhiteboardStation = memo(
             />
           </mesh>
         ))}
-        {/* Magnetic Eraser */}
-        <mesh position={[0.72, -0.84, 0.1]}>
+        <mesh position={[w * 0.26, -(halfH + 0.01), 0.1]}>
           <boxGeometry args={[0.16, 0.045, 0.065]} />
           <meshStandardMaterial color='#2c214a' roughness={0.75} />
         </mesh>
 
         {/* Colorful Sticky Notes pinned around the right border */}
         {[
-          [1.54, 0.52, 0.08, '#ff7a1a'],
-          [1.57, 0.28, -0.1, '#7b4dff'],
-          [1.53, 0.04, 0.05, '#33d1dc'],
+          [halfW + 0.2, halfH * 0.55, 0.08, '#ff7a1a'],
+          [halfW + 0.22, halfH * 0.22, -0.1, '#7b4dff'],
+          [halfW + 0.19, -halfH * 0.1, 0.05, '#33d1dc'],
         ].map(([px, py, rot, color], idx) => (
           <mesh
             key={idx}
