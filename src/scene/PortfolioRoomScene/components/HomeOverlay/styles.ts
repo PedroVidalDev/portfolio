@@ -1,12 +1,6 @@
-import { memo, type RefObject } from 'react'
-import { useTranslation } from 'react-i18next'
 import styled from 'styled-components'
 
-import File from 'assets/docs/Pedro Vidal.pdf'
-import { Button } from 'components/Button'
-import { GitOverview } from 'pages/HomeSection/components/GitOverview'
-
-const OverlayWrapper = styled.section`
+export const OverlayWrapper = styled.section`
   position: fixed;
   left: 6%;
   bottom: 7%;
@@ -15,7 +9,7 @@ const OverlayWrapper = styled.section`
   padding: 24px 26px;
   border-radius: 20px;
   background: linear-gradient(
-    145deg,
+    180deg,
     rgba(11, 8, 26, 0.84) 0%,
     rgba(17, 11, 38, 0.74) 100%
   );
@@ -39,7 +33,6 @@ const OverlayWrapper = styled.section`
     touch-action: pan-y;
     -webkit-overflow-scrolling: touch;
 
-    /* Ensure GitOverview fits cleanly on narrow phones (360px+) */
     & > div:last-child {
       max-width: 100%;
       width: 100%;
@@ -49,7 +42,7 @@ const OverlayWrapper = styled.section`
   }
 `
 
-const RolePill = styled.span`
+export const RolePill = styled.span`
   width: fit-content;
   padding: 4px 12px;
   border-radius: 999px;
@@ -62,7 +55,7 @@ const RolePill = styled.span`
   border: 1px solid rgba(183, 140, 255, 0.35);
 `
 
-const HeroTitle = styled.h1`
+export const HeroTitle = styled.h1`
   font-size: clamp(22px, 3vw, 38px);
   line-height: 1.12;
   font-weight: 700;
@@ -73,7 +66,7 @@ const HeroTitle = styled.h1`
   }
 `
 
-const HeroText = styled.p`
+export const HeroText = styled.p`
   font-size: 13.5px;
   line-height: 1.5;
   color: ${({ theme }) => theme.COLORS.GRAY_300};
@@ -84,44 +77,9 @@ const HeroText = styled.p`
   }
 `
 
-const ActionsRow = styled.div`
+export const ActionsRow = styled.div`
   display: flex;
   align-items: center;
   gap: 12px;
   flex-wrap: wrap;
 `
-
-interface HomeOverlayProps {
-  overlayRef: RefObject<HTMLElement | null>
-}
-
-export const HomeOverlay = memo(({ overlayRef }: HomeOverlayProps) => {
-  const { t } = useTranslation()
-
-  return (
-    <OverlayWrapper ref={overlayRef} className='embedded-scrollable'>
-      <RolePill>{t('home.currentJob')}</RolePill>
-
-      <HeroTitle>
-        <span>{t('home.welcomeTitle.part1')}</span>
-        {t('home.welcomeTitle.part2')}
-        <br />
-        {t('home.welcomeTitle.part3')}
-      </HeroTitle>
-
-      <HeroText>{t('home.welcomeText')}</HeroText>
-
-      <ActionsRow>
-        <Button
-          icon='FaFile'
-          label='Download CV'
-          type='primary'
-          color='PRIMARY'
-          onClick={() => window.open(File, '_blank')}
-        />
-      </ActionsRow>
-
-      <GitOverview />
-    </OverlayWrapper>
-  )
-})

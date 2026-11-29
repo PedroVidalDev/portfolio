@@ -2,16 +2,19 @@ import { memo, useEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 
-interface DogAndContactStationProps {
-  isActive: boolean
-  isPortrait: boolean
-  onFocusStation: () => void
-}
-
-// Rich all-brown fur palette (subtle tonal variation for natural 3D depth)
-const FUR_MAIN = '#7a4b2a'
-const FUR_DARK = '#61391e'
-const FUR_SOFT = '#8a5733'
+import {
+  BACK_LEG_X_OFFSETS,
+  BONE_END_X_OFFSETS,
+  DOG_EYE_X_OFFSETS,
+  FRONT_LEG_X_OFFSETS,
+  FUR_DARK,
+  FUR_MAIN,
+  FUR_SOFT,
+  PAW_TOE_X_OFFSETS,
+  STAND_LEG_X_OFFSETS,
+} from './consts'
+import { createDogGeometries, disposeDogGeometries } from './helpers'
+import type { DogAndContactStationProps } from './types'
 
 export const DogAndContactStation = memo(
   ({ isActive, isPortrait, onFocusStation }: DogAndContactStationProps) => {
@@ -24,60 +27,11 @@ export const DogAndContactStation = memo(
     const rightEyeRef = useRef<THREE.Group>(null)
     const tongueRef = useRef<THREE.Mesh>(null)
 
-    const dogGeometries = useMemo(() => {
-      const tailCurve = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(0, 0, 0),
-        new THREE.Vector3(0, 0.09, -0.07),
-        new THREE.Vector3(0, 0.21, -0.05),
-        new THREE.Vector3(0, 0.27, 0.03),
-      ])
-      const tailGeo = new THREE.TubeGeometry(tailCurve, 24, 0.044, 16, false)
-
-      const smileLeft = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(0, -0.042, 0.212),
-        new THREE.Vector3(-0.025, -0.058, 0.2),
-        new THREE.Vector3(-0.052, -0.048, 0.182),
-      ])
-      const smileRight = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(0, -0.042, 0.212),
-        new THREE.Vector3(0.025, -0.058, 0.2),
-        new THREE.Vector3(0.052, -0.048, 0.182),
-      ])
-      const smileLeftGeo = new THREE.TubeGeometry(
-        smileLeft,
-        12,
-        0.005,
-        8,
-        false,
-      )
-      const smileRightGeo = new THREE.TubeGeometry(
-        smileRight,
-        12,
-        0.005,
-        8,
-        false,
-      )
-
-      const bodyProfile = [
-        new THREE.Vector2(0.0, 0.0),
-        new THREE.Vector2(0.165, 0.02),
-        new THREE.Vector2(0.185, 0.12),
-        new THREE.Vector2(0.165, 0.25),
-        new THREE.Vector2(0.145, 0.36),
-        new THREE.Vector2(0.105, 0.42),
-        new THREE.Vector2(0.0, 0.43),
-      ]
-      const bodyGeo = new THREE.LatheGeometry(bodyProfile, 32)
-
-      return { tailGeo, smileLeftGeo, smileRightGeo, bodyGeo }
-    }, [])
+    const dogGeometries = useMemo(() => createDogGeometries(), [])
 
     useEffect(() => {
       return () => {
-        dogGeometries.tailGeo.dispose()
-        dogGeometries.smileLeftGeo.dispose()
-        dogGeometries.smileRightGeo.dispose()
-        dogGeometries.bodyGeo.dispose()
+        disposeDogGeometries(dogGeometries)
       }
     }, [dogGeometries])
 
@@ -115,7 +69,6 @@ export const DogAndContactStation = memo(
         tongueRef.current.scale.y = 1 + Math.sin(t * 6.5) * 0.12
       }
 
-      // Clean natural eye blink by squashing the eye group momentarily (no lid artifact!)
       const blinkCycle = (t + 1.5) % 4.1
       const blinkAmount =
         blinkCycle > 3.94 ? Math.sin(((blinkCycle - 3.94) / 0.16) * Math.PI) : 0
@@ -128,7 +81,6 @@ export const DogAndContactStation = memo(
 
     return (
       <group>
-        {/* === FLOOR CONTACT HOLOGRAPHIC STATION === */}
         <group
           position={[isPortrait ? 1.55 : 1.28, isPortrait ? 1.02 : 0.72, 2.45]}
           rotation={[0, Math.PI, 0]}
@@ -157,7 +109,7 @@ export const DogAndContactStation = memo(
             />
           </mesh>
 
-          {[-0.36, 0.36].map((lx, idx) => (
+          {STAND_LEG_X_OFFSETS.map((lx, idx) => (
             <mesh
               key={idx}
               position={[lx, isPortrait ? -0.66 : -0.45, -0.05]}
@@ -201,7 +153,6 @@ export const DogAndContactStation = memo(
           </mesh>
         </group>
 
-        {/* === ALL-BROWN SMOOTH DOG ON THE FLOOR === */}
         <group
           position={isPortrait ? [2.04, 0, 1.52] : [2.46, 0, 2.22]}
           rotation={[0, Math.PI - 0.35, 0]}
@@ -212,7 +163,6 @@ export const DogAndContactStation = memo(
             }
           }}
         >
-          {/* Plush Pet Bed */}
           <group position={[0, 0.04, 0]}>
             <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, 0.055, 0]}>
               <torusGeometry args={[0.42, 0.09, 20, 36]} />
@@ -224,13 +174,12 @@ export const DogAndContactStation = memo(
             </mesh>
           </group>
 
-          {/* Dog Bone Toy */}
           <group position={[-0.48, 0.035, 0.32]} rotation={[0, 0.65, 0]}>
             <mesh rotation={[0, 0, Math.PI / 2]}>
               <cylinderGeometry args={[0.022, 0.022, 0.16, 16]} />
               <meshStandardMaterial color='#f2e9dc' roughness={0.65} />
             </mesh>
-            {[-0.08, 0.08].map((bx, i) => (
+            {BONE_END_X_OFFSETS.map((bx, i) => (
               <group key={i} position={[bx, 0, 0]}>
                 <mesh position={[0, 0, 0.02]}>
                   <sphereGeometry args={[0.028, 16, 16]} />
@@ -244,7 +193,6 @@ export const DogAndContactStation = memo(
             ))}
           </group>
 
-          {/* Water Bowl */}
           <group position={[0.46, 0.045, 0.32]}>
             <mesh>
               <cylinderGeometry args={[0.11, 0.13, 0.075, 28]} />
@@ -260,9 +208,7 @@ export const DogAndContactStation = memo(
             </mesh>
           </group>
 
-          {/* === HIGH-SMOOTHNESS ALL-BROWN DOG === */}
           <group position={[0, 0.085, 0]}>
-            {/* Smooth Sculpted Body */}
             <group ref={chestRef}>
               <mesh
                 geometry={dogGeometries.bodyGeo}
@@ -272,20 +218,17 @@ export const DogAndContactStation = memo(
               >
                 <meshStandardMaterial color={FUR_MAIN} roughness={0.84} />
               </mesh>
-              {/* Full Soft Brown Chest */}
               <mesh position={[0, 0.23, 0.1]} scale={[0.96, 1.12, 0.8]}>
                 <sphereGeometry args={[0.145, 28, 24]} />
                 <meshStandardMaterial color={FUR_SOFT} roughness={0.86} />
               </mesh>
-              {/* Rounded Haunches */}
               <mesh position={[0, 0.12, -0.11]} scale={[1.08, 0.92, 1.05]}>
                 <sphereGeometry args={[0.155, 28, 24]} />
                 <meshStandardMaterial color={FUR_DARK} roughness={0.86} />
               </mesh>
             </group>
 
-            {/* Back Folded Legs + Brown Paws with Toes */}
-            {[-0.145, 0.145].map((x, idx) => (
+            {BACK_LEG_X_OFFSETS.map((x, idx) => (
               <group key={`back-${idx}`} position={[x, 0.06, -0.05]}>
                 <mesh position={[0, 0.05, -0.03]} scale={[0.85, 1.05, 1.15]}>
                   <sphereGeometry args={[0.092, 24, 20]} />
@@ -296,7 +239,7 @@ export const DogAndContactStation = memo(
                     <sphereGeometry args={[0.048, 20, 16]} />
                     <meshStandardMaterial color={FUR_MAIN} roughness={0.86} />
                   </mesh>
-                  {[-0.022, 0, 0.022].map((tx, ti) => (
+                  {PAW_TOE_X_OFFSETS.map((tx, ti) => (
                     <mesh key={ti} position={[tx, -0.008, 0.052]}>
                       <sphereGeometry args={[0.017, 12, 12]} />
                       <meshStandardMaterial color={FUR_DARK} roughness={0.86} />
@@ -306,8 +249,7 @@ export const DogAndContactStation = memo(
               </group>
             ))}
 
-            {/* Front Legs + Articulated Brown Paws */}
-            {[-0.095, 0.095].map((x, idx) => (
+            {FRONT_LEG_X_OFFSETS.map((x, idx) => (
               <group key={`front-${idx}`} position={[x, 0.16, 0.135]}>
                 <mesh position={[0, -0.03, 0]}>
                   <capsuleGeometry args={[0.046, 0.18, 14, 24]} />
@@ -318,7 +260,7 @@ export const DogAndContactStation = memo(
                     <sphereGeometry args={[0.048, 20, 16]} />
                     <meshStandardMaterial color={FUR_MAIN} roughness={0.86} />
                   </mesh>
-                  {[-0.022, 0, 0.022].map((tx, ti) => (
+                  {PAW_TOE_X_OFFSETS.map((tx, ti) => (
                     <mesh key={ti} position={[tx, -0.008, 0.046]}>
                       <sphereGeometry args={[0.017, 12, 12]} />
                       <meshStandardMaterial color={FUR_DARK} roughness={0.86} />
@@ -328,7 +270,6 @@ export const DogAndContactStation = memo(
               </group>
             ))}
 
-            {/* Fluffy Curved Brown Tail */}
             <group ref={tailRef} position={[0, 0.13, -0.22]}>
               <mesh geometry={dogGeometries.tailGeo} castShadow>
                 <meshStandardMaterial color={FUR_MAIN} roughness={0.85} />
@@ -339,7 +280,6 @@ export const DogAndContactStation = memo(
               </mesh>
             </group>
 
-            {/* Neon Collar + Glowing Cyan Tag */}
             <group position={[0, 0.37, 0.06]} rotation={[0.24, 0, 0]}>
               <mesh rotation={[Math.PI / 2, 0, 0]}>
                 <torusGeometry args={[0.125, 0.022, 16, 32]} />
@@ -356,15 +296,12 @@ export const DogAndContactStation = memo(
               </mesh>
             </group>
 
-            {/* Smooth Expressive All-Brown Dog Head */}
             <group ref={headRef} position={[0, 0.5, 0.085]}>
-              {/* Rounded Cranium */}
               <mesh scale={[1.05, 0.96, 1.02]} castShadow>
                 <sphereGeometry args={[0.168, 32, 32]} />
                 <meshStandardMaterial color={FUR_MAIN} roughness={0.84} />
               </mesh>
 
-              {/* Soft Brown Cheeks */}
               <mesh
                 position={[-0.092, -0.035, 0.082]}
                 scale={[1.08, 0.88, 0.9]}
@@ -377,7 +314,6 @@ export const DogAndContactStation = memo(
                 <meshStandardMaterial color={FUR_SOFT} roughness={0.86} />
               </mesh>
 
-              {/* Soft Rounded Brown Snout */}
               <mesh position={[0, -0.028, 0.155]} scale={[1.08, 0.82, 1.25]}>
                 <sphereGeometry args={[0.072, 28, 24]} />
                 <meshStandardMaterial color={FUR_SOFT} roughness={0.85} />
@@ -387,7 +323,6 @@ export const DogAndContactStation = memo(
                 <meshStandardMaterial color={FUR_MAIN} roughness={0.84} />
               </mesh>
 
-              {/* Glossy Rounded Nose */}
               <mesh position={[0, -0.008, 0.232]} scale={[1.25, 0.88, 0.95]}>
                 <sphereGeometry args={[0.028, 22, 22]} />
                 <meshStandardMaterial
@@ -397,7 +332,6 @@ export const DogAndContactStation = memo(
                 />
               </mesh>
 
-              {/* Happy Smile + Panting Tongue */}
               <mesh geometry={dogGeometries.smileLeftGeo}>
                 <meshStandardMaterial color='#241510' roughness={0.6} />
               </mesh>
@@ -414,8 +348,7 @@ export const DogAndContactStation = memo(
                 <meshStandardMaterial color='#ff7096' roughness={0.45} />
               </mesh>
 
-              {/* Clean Glossy Expressive Eyes (no weird lid/eyebrow bar!) */}
-              {[-0.068, 0.068].map((ex, idx) => (
+              {DOG_EYE_X_OFFSETS.map((ex, idx) => (
                 <group
                   key={idx}
                   ref={idx === 0 ? leftEyeRef : rightEyeRef}
@@ -429,7 +362,6 @@ export const DogAndContactStation = memo(
                     <sphereGeometry args={[0.019, 20, 20]} />
                     <meshStandardMaterial color='#0c0811' roughness={0.08} />
                   </mesh>
-                  {/* Dual white eye catchlights */}
                   <mesh position={[0.008, 0.008, 0.023]}>
                     <sphereGeometry args={[0.007, 12, 12]} />
                     <meshBasicMaterial color='#ffffff' />
@@ -441,7 +373,6 @@ export const DogAndContactStation = memo(
                 </group>
               ))}
 
-              {/* Soft Rounded All-Brown Ears */}
               <group
                 ref={leftEarRef}
                 position={[-0.115, 0.14, -0.008]}

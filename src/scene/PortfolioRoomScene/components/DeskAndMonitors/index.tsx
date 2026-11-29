@@ -2,13 +2,9 @@ import { memo, useEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 
-import { createCodeScreenTexture } from '../textures'
-
-interface DeskAndMonitorsProps {
-  isActive: boolean
-  isPortrait: boolean
-  onFocusStation: () => void
-}
+import { DESK_LEG_POSITIONS, PC_FAN_Y_OFFSETS } from './consts'
+import { createCodeScreenTexture } from './helpers'
+import type { DeskAndMonitorsProps } from './types'
 
 export const DeskAndMonitors = memo(
   ({ isActive, isPortrait, onFocusStation }: DeskAndMonitorsProps) => {
@@ -53,8 +49,6 @@ export const DeskAndMonitors = memo(
 
     return (
       <group position={[-0.35, 0, -2.25]}>
-        {/* === DESK STRUCTURE === */}
-        {/* Tabletop */}
         <mesh position={[0, 0.85, 0]} castShadow receiveShadow>
           <boxGeometry args={[3.4, 0.07, 1.18]} />
           <meshStandardMaterial
@@ -64,7 +58,6 @@ export const DeskAndMonitors = memo(
           />
         </mesh>
 
-        {/* Rear desk purple neon strip */}
         <mesh position={[0, 0.85, -0.6]}>
           <boxGeometry args={[3.32, 0.035, 0.025]} />
           <meshStandardMaterial
@@ -75,13 +68,7 @@ export const DeskAndMonitors = memo(
           />
         </mesh>
 
-        {/* Metallic Desk Legs */}
-        {[
-          [-1.55, -0.45],
-          [-1.55, 0.45],
-          [1.55, -0.45],
-          [1.55, 0.45],
-        ].map(([lx, lz], i) => (
+        {DESK_LEG_POSITIONS.map(([lx, lz], i) => (
           <mesh key={i} position={[lx, 0.41, lz]}>
             <boxGeometry args={[0.07, 0.82, 0.07]} />
             <meshStandardMaterial
@@ -91,7 +78,7 @@ export const DeskAndMonitors = memo(
             />
           </mesh>
         ))}
-        {/* Cross support bar */}
+
         <mesh position={[0, 0.25, -0.45]}>
           <boxGeometry args={[3.05, 0.05, 0.05]} />
           <meshStandardMaterial
@@ -101,7 +88,6 @@ export const DeskAndMonitors = memo(
           />
         </mesh>
 
-        {/* PC Tower on right floor under desk with glowing fans */}
         <group position={[1.28, 0.34, -0.15]}>
           <mesh castShadow>
             <boxGeometry args={[0.3, 0.62, 0.56]} />
@@ -111,8 +97,7 @@ export const DeskAndMonitors = memo(
               metalness={0.5}
             />
           </mesh>
-          {/* Front RGB Fans */}
-          {[0.14, -0.02, -0.18].map((fy, idx) => (
+          {PC_FAN_Y_OFFSETS.map((fy, idx) => (
             <mesh key={idx} position={[0, fy, 0.285]}>
               <torusGeometry args={[0.062, 0.012, 8, 20]} />
               <meshStandardMaterial
@@ -125,14 +110,11 @@ export const DeskAndMonitors = memo(
           ))}
         </group>
 
-        {/* === DESK ACCESSORIES (MATCHING profile.png!) === */}
-        {/* Giant RGB Mousepad */}
         <group position={[0.45, 0.892, 0.14]}>
           <mesh>
             <boxGeometry args={[1.38, 0.01, 0.52]} />
             <meshStandardMaterial color='#100c1e' roughness={0.9} />
           </mesh>
-          {/* Glowing neon rim around mousepad */}
           <mesh position={[0, 0.002, 0.262]}>
             <boxGeometry args={[1.39, 0.009, 0.01]} />
             <meshStandardMaterial
@@ -144,13 +126,11 @@ export const DeskAndMonitors = memo(
           </mesh>
         </group>
 
-        {/* Mechanical Keyboard with purple backlight */}
         <group position={[0.34, 0.912, 0.18]} rotation={[0.06, -0.08, 0]}>
           <mesh>
             <boxGeometry args={[0.52, 0.028, 0.19]} />
             <meshStandardMaterial color='#141024' roughness={0.5} />
           </mesh>
-          {/* Glowing keycap rows */}
           <mesh position={[0, 0.016, 0]}>
             <boxGeometry args={[0.48, 0.01, 0.15]} />
             <meshStandardMaterial
@@ -162,7 +142,6 @@ export const DeskAndMonitors = memo(
           </mesh>
         </group>
 
-        {/* Gaming Mouse */}
         <group position={[0.84, 0.91, 0.18]}>
           <mesh>
             <capsuleGeometry args={[0.036, 0.055, 6, 12]} />
@@ -179,7 +158,6 @@ export const DeskAndMonitors = memo(
           </mesh>
         </group>
 
-        {/* Gamepad / Xbox Controller on left side of desk (from profile.png!) */}
         <group position={[-0.78, 0.91, 0.32]} rotation={[0, 0.42, 0]}>
           <mesh>
             <boxGeometry args={[0.2, 0.045, 0.12]} />
@@ -193,7 +171,6 @@ export const DeskAndMonitors = memo(
             <capsuleGeometry args={[0.028, 0.06, 6, 10]} />
             <meshStandardMaterial color='#171326' roughness={0.45} />
           </mesh>
-          {/* Glowing guide button */}
           <mesh position={[0, 0.025, -0.01]}>
             <cylinderGeometry args={[0.014, 0.014, 0.008, 12]} />
             <meshStandardMaterial
@@ -205,7 +182,6 @@ export const DeskAndMonitors = memo(
           </mesh>
         </group>
 
-        {/* Coffee Mug with animated steam */}
         <group position={[1.3, 0.945, 0.24]}>
           <mesh>
             <cylinderGeometry args={[0.05, 0.045, 0.12, 16]} />
@@ -225,8 +201,6 @@ export const DeskAndMonitors = memo(
           </mesh>
         </group>
 
-        {/* === TRIPLE MONITOR SETUP === */}
-        {/* 1. CENTER MAIN MONITOR (rotates into a vertical dev monitor in portrait mobile!) */}
         <group
           position={[-0.2, isPortrait ? 1.68 : 1.52, -0.37]}
           onClick={(e) => {
@@ -236,7 +210,6 @@ export const DeskAndMonitors = memo(
             }
           }}
         >
-          {/* Stand base & arm */}
           <mesh position={[0, isPortrait ? -0.78 : -0.62, -0.06]}>
             <boxGeometry args={[0.36, 0.025, 0.24]} />
             <meshStandardMaterial
@@ -254,7 +227,6 @@ export const DeskAndMonitors = memo(
             />
           </mesh>
 
-          {/* Monitor Outer Bezel */}
           <mesh castShadow>
             <boxGeometry
               args={[isPortrait ? 1.04 : 1.52, isPortrait ? 1.47 : 0.91, 0.05]}
@@ -266,7 +238,6 @@ export const DeskAndMonitors = memo(
             />
           </mesh>
 
-          {/* Subtle neon accent bar under center monitor */}
           <mesh position={[0, isPortrait ? -0.745 : -0.465, 0.025]}>
             <boxGeometry args={[0.52, 0.014, 0.014]} />
             <meshStandardMaterial
@@ -277,7 +248,6 @@ export const DeskAndMonitors = memo(
             />
           </mesh>
 
-          {/* Screen Backing */}
           <mesh position={[0, 0, 0.026]}>
             <planeGeometry
               args={[isPortrait ? 0.97 : 1.45, isPortrait ? 1.4 : 0.84]}
@@ -290,7 +260,6 @@ export const DeskAndMonitors = memo(
           </mesh>
         </group>
 
-        {/* 2. LEFT ANGLED MONITOR (Animated Code + GitHub Stats) */}
         <group position={[-1.44, 1.5, -0.08]} rotation={[0, 0.44, 0]}>
           <mesh position={[0, -0.6, -0.05]}>
             <boxGeometry args={[0.28, 0.025, 0.2]} />
@@ -314,7 +283,6 @@ export const DeskAndMonitors = memo(
           </mesh>
         </group>
 
-        {/* 3. RIGHT ANGLED MONITOR (Animated Terminal + Lo-Fi Visualizer) */}
         <group position={[1.05, 1.5, -0.08]} rotation={[0, -0.44, 0]}>
           <mesh position={[0, -0.6, -0.05]}>
             <boxGeometry args={[0.28, 0.025, 0.2]} />

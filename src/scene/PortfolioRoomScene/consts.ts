@@ -1,17 +1,14 @@
 import * as THREE from 'three'
-import type { HeaderSectionId } from 'components/HeaderSection'
 
-export interface SceneWaypoint {
-  id: HeaderSectionId
-  progress: number
-  position: [number, number, number]
-  lookAt: [number, number, number]
-  accent: string
-  label: {
-    pt: string
-    en: string
-  }
-}
+import type { SceneWaypoint } from './types'
+
+export const CAMERA_INITIAL_POSITION: [number, number, number] = [
+  2.35, 1.98, 2.45,
+]
+
+export const INTERACTIVE_INPUT_TAGS = ['INPUT', 'TEXTAREA', 'SELECT', 'IFRAME']
+
+export const KEYBOARD_IGNORED_TAGS = ['INPUT', 'TEXTAREA', 'SELECT']
 
 export const SCENE_WAYPOINTS: SceneWaypoint[] = [
   {
@@ -60,7 +57,7 @@ export const SCENE_WAYPOINTS: SceneWaypoint[] = [
   },
 ]
 
-const DESKTOP_POS_SEGMENTS: THREE.CatmullRomCurve3[] = [
+export const DESKTOP_POS_SEGMENTS: THREE.CatmullRomCurve3[] = [
   new THREE.CatmullRomCurve3(
     [
       new THREE.Vector3(2.35, 1.98, 2.45),
@@ -90,7 +87,7 @@ const DESKTOP_POS_SEGMENTS: THREE.CatmullRomCurve3[] = [
   ),
 ]
 
-const DESKTOP_LOOK_SEGMENTS: THREE.CatmullRomCurve3[] = [
+export const DESKTOP_LOOK_SEGMENTS: THREE.CatmullRomCurve3[] = [
   new THREE.CatmullRomCurve3(
     [
       new THREE.Vector3(-0.25, 1.32, -1.65),
@@ -120,10 +117,7 @@ const DESKTOP_LOOK_SEGMENTS: THREE.CatmullRomCurve3[] = [
   ),
 ]
 
-// Portrait/Mobile 3D camera path — computed to frame the vertical 3D Whiteboard,
-// vertical 3D Center Monitor, and vertical 3D Dog Tablet edge-to-edge inside mobile screens!
-const PORTRAIT_POS_SEGMENTS: THREE.CatmullRomCurve3[] = [
-  // Home -> Vertical Whiteboard (dist 3.45m from x=-4.12 -> x=-0.67)
+export const PORTRAIT_POS_SEGMENTS: THREE.CatmullRomCurve3[] = [
   new THREE.CatmullRomCurve3(
     [
       new THREE.Vector3(2.45, 2.05, 2.65),
@@ -133,7 +127,6 @@ const PORTRAIT_POS_SEGMENTS: THREE.CatmullRomCurve3[] = [
     false,
     'centripetal',
   ),
-  // Vertical Whiteboard -> Vertical Monitor (dist 2.60m from z=-2.62 -> z=-0.02)
   new THREE.CatmullRomCurve3(
     [
       new THREE.Vector3(-0.67, 2.0, 0.08),
@@ -143,7 +136,6 @@ const PORTRAIT_POS_SEGMENTS: THREE.CatmullRomCurve3[] = [
     false,
     'centripetal',
   ),
-  // Vertical Monitor -> Vertical Dog Tablet (dist 2.75m from z=2.45 -> z=-0.30)
   new THREE.CatmullRomCurve3(
     [
       new THREE.Vector3(-0.55, 1.68, -0.02),
@@ -155,7 +147,7 @@ const PORTRAIT_POS_SEGMENTS: THREE.CatmullRomCurve3[] = [
   ),
 ]
 
-const PORTRAIT_LOOK_SEGMENTS: THREE.CatmullRomCurve3[] = [
+export const PORTRAIT_LOOK_SEGMENTS: THREE.CatmullRomCurve3[] = [
   new THREE.CatmullRomCurve3(
     [
       new THREE.Vector3(-0.25, 1.15, -1.65),
@@ -184,62 +176,3 @@ const PORTRAIT_LOOK_SEGMENTS: THREE.CatmullRomCurve3[] = [
     'centripetal',
   ),
 ]
-
-const sampleSegmentedCurve = (
-  segments: THREE.CatmullRomCurve3[],
-  progress: number,
-  target: THREE.Vector3,
-) => {
-  const clamped = THREE.MathUtils.clamp(progress, 0, 1)
-  const scaled = clamped * segments.length
-  const segIndex = Math.min(segments.length - 1, Math.floor(scaled))
-  const localT =
-    segIndex === segments.length - 1 && clamped === 1 ? 1 : scaled - segIndex
-
-  const easedT = THREE.MathUtils.smoothstep(localT, 0, 1)
-  segments[segIndex].getPoint(easedT, target)
-}
-
-export const getCameraPositionAt = (
-  progress: number,
-  target: THREE.Vector3,
-  isPortrait = false,
-) => {
-  sampleSegmentedCurve(
-    isPortrait ? PORTRAIT_POS_SEGMENTS : DESKTOP_POS_SEGMENTS,
-    progress,
-    target,
-  )
-}
-
-export const getCameraLookAtAt = (
-  progress: number,
-  target: THREE.Vector3,
-  isPortrait = false,
-) => {
-  sampleSegmentedCurve(
-    isPortrait ? PORTRAIT_LOOK_SEGMENTS : DESKTOP_LOOK_SEGMENTS,
-    progress,
-    target,
-  )
-}
-
-export const getSectionFromProgress = (progress: number): HeaderSectionId => {
-  let closest = SCENE_WAYPOINTS[0]
-  let minDist = Infinity
-
-  for (const wp of SCENE_WAYPOINTS) {
-    const dist = Math.abs(progress - wp.progress)
-    if (dist < minDist) {
-      minDist = dist
-      closest = wp
-    }
-  }
-
-  return closest.id
-}
-
-export const getProgressForSection = (sectionId: HeaderSectionId): number => {
-  const found = SCENE_WAYPOINTS.find((wp) => wp.id === sectionId)
-  return found ? found.progress : 0
-}

@@ -1,6 +1,5 @@
 import { Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
-import styled from 'styled-components'
 
 import type { HeaderSectionId } from 'components/HeaderSection'
 import { useLanguageContext } from 'contexts/LanguageContext'
@@ -9,261 +8,41 @@ import { CameraRig } from './components/CameraRig'
 import { DeskAndMonitors } from './components/DeskAndMonitors'
 import { DevCharacter } from './components/DevCharacter'
 import { DogAndContactStation } from './components/DogAndContactStation'
+import { FloorContactPanel } from './components/FloorContactPanel'
+import { HomeOverlay } from './components/HomeOverlay'
+import { MonitorProjectsPanel } from './components/MonitorProjectsPanel'
 import { RoomArchitecture } from './components/RoomArchitecture'
-import { SurfaceSync, type SurfaceDomRefs } from './components/SurfaceSync'
+import { SurfaceSync } from './components/SurfaceSync'
+import type { SurfaceDomRefs } from './components/SurfaceSync/types'
+import { WhiteboardExperiencePanel } from './components/WhiteboardExperiencePanel'
 import { WhiteboardStation } from './components/WhiteboardStation'
-import { FloorContactPanel } from './panels/FloorContactPanel'
-import { HomeOverlay } from './panels/HomeOverlay'
-import { MonitorProjectsPanel } from './panels/MonitorProjectsPanel'
-import { WhiteboardExperiencePanel } from './panels/WhiteboardExperiencePanel'
 import {
+  CAMERA_INITIAL_POSITION,
+  KEYBOARD_IGNORED_TAGS,
+  SCENE_WAYPOINTS,
+} from './consts'
+import {
+  canElementScroll,
+  detectPortrait,
+  getClosestWaypoint,
   getProgressForSection,
   getSectionFromProgress,
-  SCENE_WAYPOINTS,
-} from './waypoints'
-
-const detectPortrait = () => {
-  if (typeof window === 'undefined') return false
-  return (
-    window.innerWidth <= 860 || window.innerHeight > window.innerWidth * 1.05
-  )
-}
-
-const StageRoot = styled.div`
-  position: relative;
-  width: 100vw;
-  height: 100vh;
-  height: 100dvh;
-  overflow: hidden;
-  background: #05030e;
-  touch-action: none;
-`
-
-const CanvasViewport = styled.div`
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-  will-change: filter, transform;
-  transform-origin: center center;
-`
-
-const SurfaceLayer = styled.div`
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 15;
-  pointer-events: none;
-  overflow: hidden;
-`
-
-const SurfaceRootDiv = styled.div`
-  position: absolute;
-  top: 0;
-  left: 0;
-  overflow: hidden;
-  pointer-events: none;
-`
-
-const SurfaceOuterDiv = styled.div`
-  position: absolute;
-  top: 0;
-  left: 0;
-  transform-style: preserve-3d;
-  pointer-events: none;
-`
-
-const SurfaceInnerDiv = styled.div`
-  position: absolute;
-  pointer-events: none;
-  backface-visibility: hidden;
-  transform-style: flat;
-  contain: layout style;
-
-  & > * button:hover,
-  & > * a:hover,
-  & > * article:hover,
-  & > * div:hover {
-    transform: none !important;
-    filter: none !important;
-  }
-`
-
-const MotionBlurOverlay = styled.div`
-  position: fixed;
-  inset: 0;
-  z-index: 25;
-  pointer-events: none;
-  opacity: 0;
-  will-change: opacity, transform;
-  background:
-    radial-gradient(
-      ellipse at center,
-      transparent 48%,
-      rgba(123, 77, 255, 0.22) 80%,
-      rgba(6, 4, 18, 0.72) 100%
-    ),
-    repeating-linear-gradient(
-      90deg,
-      transparent 0px,
-      transparent 38px,
-      rgba(183, 140, 255, 0.045) 40px,
-      transparent 44px
-    );
-  mix-blend-mode: screen;
-`
-
-const StationRail = styled.aside`
-  position: fixed;
-  right: 22px;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 40;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 14px;
-
-  @media (max-width: 900px) {
-    right: 12px;
-    top: auto;
-    bottom: max(12px, env(safe-area-inset-bottom));
-    transform: none;
-    flex-direction: row;
-    align-items: center;
-    left: 12px;
-    justify-content: space-around;
-    background: rgba(8, 6, 20, 0.88);
-    border: 1px solid rgba(183, 140, 255, 0.26);
-    backdrop-filter: blur(12px);
-    padding: 8px 10px;
-    border-radius: 999px;
-    gap: 4px;
-  }
-`
-
-const RailTrack = styled.div`
-  position: absolute;
-  right: 5px;
-  top: 10px;
-  bottom: 10px;
-  width: 2px;
-  background: rgba(183, 140, 255, 0.18);
-  border-radius: 999px;
-  overflow: hidden;
-
-  @media (max-width: 900px) {
-    display: none;
-  }
-`
-
-const RailProgressFill = styled.div`
-  width: 100%;
-  height: 0%;
-  background: linear-gradient(180deg, #7b4dff 0%, #ff7a1a 60%, #33d1dc 100%);
-  border-radius: 999px;
-  will-change: height;
-`
-
-const RailItem = styled.button<{ $active: boolean; $accent: string }>`
-  cursor: pointer;
-  background: transparent;
-  border: 0;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 4px 0;
-  font-family: ${({ theme }) => theme.FONTS.PRIMARY};
-  color: ${({ $active }) => ($active ? '#ffffff' : 'rgba(224, 214, 255, 0.5)')};
-  transition: color 0.2s ease;
-
-  &:hover {
-    color: #ffffff;
-  }
-
-  .label {
-    font-size: 11px;
-    font-weight: ${({ $active }) => ($active ? 700 : 500)};
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    text-shadow: 0 2px 10px rgba(4, 3, 13, 0.9);
-  }
-
-  .dot {
-    width: ${({ $active }) => ($active ? '12px' : '8px')};
-    height: ${({ $active }) => ($active ? '12px' : '8px')};
-    border-radius: 50%;
-    margin-right: ${({ $active }) => ($active ? '0px' : '2px')};
-    background: ${({ $active, $accent }) =>
-      $active ? $accent : 'rgba(183, 140, 255, 0.45)'};
-    box-shadow: ${({ $active, $accent }) =>
-      $active ? `0 0 14px ${$accent}` : 'none'};
-    transition: all 0.25s ease;
-  }
-
-  @media (max-width: 900px) {
-    gap: 5px;
-    padding: 4px 6px;
-
-    .label {
-      font-size: 9.5px;
-      letter-spacing: 0.02em;
-    }
-
-    .dot {
-      width: ${({ $active }) => ($active ? '9px' : '7px')};
-      height: ${({ $active }) => ($active ? '9px' : '7px')};
-      margin-right: 0;
-    }
-  }
-`
-
-interface PortfolioRoomSceneProps {
-  currentSection: HeaderSectionId
-  navigationTarget: { section: HeaderSectionId; nonce: number } | null
-  onSectionChange: (section: HeaderSectionId) => void
-}
-
-const canElementScroll = (
-  element: HTMLElement | null,
-  deltaY: number,
-): boolean => {
-  let node: HTMLElement | null = element
-  while (node && node !== document.body) {
-    if (node.tagName === 'IFRAME') {
-      return true
-    }
-    if (node.classList.contains('embedded-scrollable')) {
-      const hasOverflow = node.scrollHeight > node.clientHeight + 2
-      if (!hasOverflow) return false
-      if (
-        deltaY > 0 &&
-        node.scrollTop + node.clientHeight < node.scrollHeight - 2
-      ) {
-        return true
-      }
-      if (deltaY < 0 && node.scrollTop > 2) {
-        return true
-      }
-      return false
-    }
-    node = node.parentElement
-  }
-  return false
-}
-
-const isInsideInteractiveInput = (element: HTMLElement | null): boolean => {
-  let node: HTMLElement | null = element
-  while (node && node !== document.body) {
-    if (['INPUT', 'TEXTAREA', 'SELECT', 'IFRAME'].includes(node.tagName)) {
-      return true
-    }
-    node = node.parentElement
-  }
-  return false
-}
+  isInsideInteractiveInput,
+} from './helpers'
+import {
+  CanvasViewport,
+  MotionBlurOverlay,
+  RailItem,
+  RailProgressFill,
+  RailTrack,
+  StageRoot,
+  StationRail,
+  SurfaceInnerDiv,
+  SurfaceLayer,
+  SurfaceOuterDiv,
+  SurfaceRootDiv,
+} from './styles'
+import type { PortfolioRoomSceneProps, SurfaceId } from './types'
 
 export const PortfolioRoomScene = ({
   currentSection,
@@ -294,9 +73,7 @@ export const PortfolioRoomScene = ({
   const railFillRef = useRef<HTMLDivElement>(null)
   const lastMotionBlurRef = useRef('0')
 
-  const surfaceRefsMap = useRef<
-    Record<'experience' | 'projects' | 'contact', SurfaceDomRefs>
-  >({
+  const surfaceRefsMap = useRef<Record<SurfaceId, SurfaceDomRefs>>({
     experience: { root: null, outer: null, inner: null },
     projects: { root: null, outer: null, inner: null },
     contact: { root: null, outer: null, inner: null },
@@ -315,18 +92,11 @@ export const PortfolioRoomScene = ({
       window.clearTimeout(snapTimeoutRef.current)
     }
     snapTimeoutRef.current = window.setTimeout(() => {
-      const target = targetProgressRef.current
-      let closest = SCENE_WAYPOINTS[0]
-      let minDist = Infinity
-      for (const wp of SCENE_WAYPOINTS) {
-        const d = Math.abs(wp.progress - target)
-        if (d < minDist) {
-          minDist = d
-          closest = wp
-        }
-      }
-      if (minDist < 0.14) {
-        targetProgressRef.current = closest.progress
+      const { waypoint, distance } = getClosestWaypoint(
+        targetProgressRef.current,
+      )
+      if (distance < 0.14) {
+        targetProgressRef.current = waypoint.progress
       }
     }, 320)
   }, [])
@@ -405,7 +175,7 @@ export const PortfolioRoomScene = ({
 
     const handleKeyDown = (event: KeyboardEvent) => {
       const activeTag = (document.activeElement?.tagName ?? '').toUpperCase()
-      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(activeTag)) return
+      if (KEYBOARD_IGNORED_TAGS.includes(activeTag)) return
 
       const currentIdx = SCENE_WAYPOINTS.findIndex(
         (wp) => wp.id === getSectionFromProgress(targetProgressRef.current),
@@ -494,7 +264,7 @@ export const PortfolioRoomScene = ({
             fov: isPortrait ? 52 : 46,
             near: 0.1,
             far: 40,
-            position: [2.35, 1.98, 2.45],
+            position: CAMERA_INITIAL_POSITION,
           }}
           gl={{ antialias: true, powerPreference: 'high-performance' }}
         >
@@ -542,7 +312,6 @@ export const PortfolioRoomScene = ({
         </Canvas>
       </CanvasViewport>
 
-      {/* Embedded CSS3D surfaces on BOTH Desktop & Mobile — matching the 3D Whiteboard, Monitor & Dog Tablet! */}
       <SurfaceLayer>
         <SurfaceRootDiv
           ref={(el) => {

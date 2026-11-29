@@ -1,25 +1,17 @@
 import { useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
+
 import type { HeaderSectionId } from 'components/HeaderSection'
+
 import {
   getCameraLookAtAt,
   getCameraPositionAt,
   getSectionFromProgress,
-} from '../waypoints'
-
-interface CameraRigProps {
-  targetProgressRef: React.MutableRefObject<number>
-  currentProgressRef: React.MutableRefObject<number>
-  isMovingRef: React.MutableRefObject<boolean>
-  isPortrait: boolean
-  onMotionUpdate: (
-    intensity: number,
-    velocityX: number,
-    progress: number,
-  ) => void
-  onSectionReach: (section: HeaderSectionId) => void
-}
+} from '../../helpers'
+import { DESKTOP_BASE_FOV, PORTRAIT_BASE_FOV } from './consts'
+import { adjustCameraPositionForAspect } from './helpers'
+import type { CameraRigProps } from './types'
 
 const _pos = new THREE.Vector3()
 const _look = new THREE.Vector3()
@@ -61,28 +53,9 @@ export const CameraRig = ({
     getCameraLookAtAt(currentProgressRef.current, _look, isPortrait)
 
     const aspect = size.width / Math.max(size.height, 1)
-    const baseFov = isPortrait ? 52 : 46
+    const baseFov = isPortrait ? PORTRAIT_BASE_FOV : DESKTOP_BASE_FOV
 
-    // Fine-tune distance dynamically based on horizontal aspect so embedded 3D panels
-    // always fill ~88% of viewport width without ever clipping on any phone/tablet!
-    if (isPortrait) {
-      // Portrait path is calibrated for aspect 0.462 (390x844); scale distance inversely with aspect
-      const ratio = THREE.MathUtils.clamp(
-        0.462 / Math.max(aspect, 0.35),
-        0.72,
-        1.25,
-      )
-      _deltaVec.copy(_pos).sub(_look)
-      _pos.copy(_look).addScaledVector(_deltaVec, ratio)
-    } else if (aspect < 1.38) {
-      const ratio = THREE.MathUtils.clamp(
-        1.38 / Math.max(aspect, 0.85),
-        1,
-        1.42,
-      )
-      _deltaVec.copy(_pos).sub(_look)
-      _pos.copy(_look).addScaledVector(_deltaVec, ratio)
-    }
+    adjustCameraPositionForAspect(_pos, _look, _deltaVec, aspect, isPortrait)
 
     if (!initializedRef.current) {
       camera.position.copy(_pos)

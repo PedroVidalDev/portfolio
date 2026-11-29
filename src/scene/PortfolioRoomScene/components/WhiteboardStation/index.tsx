@@ -1,17 +1,19 @@
 import { memo } from 'react'
 
-interface WhiteboardStationProps {
-  isActive: boolean
-  isPortrait: boolean
-  onFocusStation: () => void
-}
+import { WHITEBOARD_DIMENSIONS } from './consts'
+import { getWhiteboardMarkers, getWhiteboardStickyNotes } from './helpers'
+import type { WhiteboardStationProps } from './types'
 
 export const WhiteboardStation = memo(
   ({ isActive, isPortrait, onFocusStation }: WhiteboardStationProps) => {
-    const w = isPortrait ? 1.46 : 2.68
-    const h = isPortrait ? 2.1 : 1.66
+    const { width: w, height: h } = isPortrait
+      ? WHITEBOARD_DIMENSIONS.portrait
+      : WHITEBOARD_DIMENSIONS.desktop
     const halfW = w / 2
     const halfH = h / 2
+
+    const markers = getWhiteboardMarkers(w)
+    const stickyNotes = getWhiteboardStickyNotes(halfW, halfH)
 
     return (
       <group
@@ -24,7 +26,6 @@ export const WhiteboardStation = memo(
           }
         }}
       >
-        {/* Back mount shadow plate */}
         <mesh position={[0, 0, -0.04]}>
           <boxGeometry args={[w + 0.14, h + 0.14, 0.04]} />
           <meshStandardMaterial
@@ -34,7 +35,6 @@ export const WhiteboardStation = memo(
           />
         </mesh>
 
-        {/* Main Dark Glass Whiteboard Surface */}
         <mesh position={[0, 0, -0.01]}>
           <boxGeometry args={[w, h, 0.025]} />
           <meshStandardMaterial
@@ -44,7 +44,6 @@ export const WhiteboardStation = memo(
           />
         </mesh>
 
-        {/* Brushed Aluminum / Neon Rim Frame */}
         <mesh position={[0, halfH + 0.02, 0.015]}>
           <boxGeometry args={[w + 0.12, 0.06, 0.05]} />
           <meshStandardMaterial
@@ -78,7 +77,6 @@ export const WhiteboardStation = memo(
           />
         </mesh>
 
-        {/* Overhead LED Light Bar illuminating the whiteboard */}
         <mesh position={[0, halfH + 0.11, 0.14]}>
           <boxGeometry args={[w * 0.82, 0.04, 0.08]} />
           <meshStandardMaterial
@@ -97,7 +95,6 @@ export const WhiteboardStation = memo(
           />
         </mesh>
 
-        {/* Marker Tray + Neon Markers + Eraser */}
         <mesh position={[0, -(halfH + 0.05), 0.09]}>
           <boxGeometry args={[w * 0.88, 0.03, 0.12]} />
           <meshStandardMaterial
@@ -106,20 +103,16 @@ export const WhiteboardStation = memo(
             roughness={0.35}
           />
         </mesh>
-        {[
-          [-w * 0.28, '#ff7a1a'],
-          [-w * 0.14, '#7b4dff'],
-          [0, '#33d1dc'],
-        ].map(([mx, col], idx) => (
+        {markers.map((marker, idx) => (
           <mesh
             key={idx}
-            position={[mx as number, -(halfH + 0.018), 0.1]}
+            position={[marker.x, -(halfH + 0.018), 0.1]}
             rotation={[0, 0, Math.PI / 2]}
           >
             <cylinderGeometry args={[0.014, 0.014, 0.14, 10]} />
             <meshStandardMaterial
-              color={col as string}
-              emissive={col as string}
+              color={marker.color}
+              emissive={marker.color}
               emissiveIntensity={0.45}
             />
           </mesh>
@@ -129,21 +122,16 @@ export const WhiteboardStation = memo(
           <meshStandardMaterial color='#2c214a' roughness={0.75} />
         </mesh>
 
-        {/* Colorful Sticky Notes pinned around the right border */}
-        {[
-          [halfW + 0.2, halfH * 0.55, 0.08, '#ff7a1a'],
-          [halfW + 0.22, halfH * 0.22, -0.1, '#7b4dff'],
-          [halfW + 0.19, -halfH * 0.1, 0.05, '#33d1dc'],
-        ].map(([px, py, rot, color], idx) => (
+        {stickyNotes.map((note, idx) => (
           <mesh
             key={idx}
-            position={[px as number, py as number, 0.01]}
-            rotation={[0, 0, rot as number]}
+            position={[note.x, note.y, 0.01]}
+            rotation={[0, 0, note.rotation]}
           >
             <boxGeometry args={[0.18, 0.18, 0.006]} />
             <meshStandardMaterial
-              color={color as string}
-              emissive={color as string}
+              color={note.color}
+              emissive={note.color}
               emissiveIntensity={0.22}
               roughness={0.8}
             />
