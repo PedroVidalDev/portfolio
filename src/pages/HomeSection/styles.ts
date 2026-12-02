@@ -35,8 +35,8 @@ export const HomeSectionContainer = styled.section`
   overflow-x: clip;
 
   @media (max-width: 1024px) {
-    align-items: flex-start;
-    padding: 10px 12px;
+    align-items: center;
+    padding: 12px;
   }
 `
 
@@ -58,6 +58,10 @@ export const ComicPageSheet = styled.div`
 
   width: 100%;
   max-width: 1240px;
+
+  @media (max-width: 1024px) {
+    margin: auto 0;
+  }
 `
 
 export const ComicMastheadStrip = styled.div`
@@ -155,7 +159,7 @@ export const ComicPageGrid = styled.div`
 
   @media (max-width: 1024px) {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 20px;
   }
 `
 
@@ -178,8 +182,8 @@ export const StoryPanel = styled.div`
   box-shadow: 8px 8px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
 
   @media (max-width: 1024px) {
-    gap: 10px;
-    padding: 14px 14px;
+    gap: 16px;
+    padding: 20px 16px;
   }
 `
 
