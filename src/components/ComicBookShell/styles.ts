@@ -34,6 +34,17 @@ export const PortfolioShell = styled.main`
   background: #171422;
 `
 
+export const PageBody = styled.div`
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+`
+
 export const BookStage = styled.div<{
   $canDrag: boolean
   $isDragging: boolean
@@ -46,12 +57,25 @@ export const BookStage = styled.div<{
   overflow: hidden;
   background: ${({ theme }) => theme.COLORS.COMIC_PAPER};
   touch-action: pan-y;
-  cursor: ${({ $canDrag, $isDragging }) =>
-    $isDragging ? 'grabbing' : $canDrag ? 'grab' : 'default'};
+
+  ${({ $canDrag, $isDragging }) =>
+    !$isDragging &&
+    $canDrag &&
+    css`
+      ${PageBody},
+      ${PageBody} > section {
+        cursor: grab;
+      }
+
+      ${PageBody} > section > * {
+        cursor: auto;
+      }
+    `}
 
   ${({ $isDragging }) =>
     $isDragging &&
     css`
+      cursor: grabbing;
       user-select: none;
 
       * {
@@ -93,17 +117,6 @@ export const BasePageSheet = styled.div`
   background: ${({ theme }) => theme.COLORS.COMIC_PAPER};
 `
 
-export const PageBody = styled.div`
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-
-  overflow-y: auto;
-  overflow-x: hidden;
-  overscroll-behavior-y: contain;
-`
-
 export const CornerPeelButton = styled.button`
   position: absolute;
   right: 0;
@@ -115,11 +128,7 @@ export const CornerPeelButton = styled.button`
   padding: 0;
   border: 0;
   background: transparent;
-  cursor: grab;
-
-  &:active {
-    cursor: grabbing;
-  }
+  cursor: pointer;
 
   transition:
     width 0.22s cubic-bezier(0.22, 1, 0.36, 1),
