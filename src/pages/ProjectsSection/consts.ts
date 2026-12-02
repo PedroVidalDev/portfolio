@@ -1,7 +1,17 @@
+import FitchaImage from 'assets/projects/fitcha.png'
 import SphynxImage from 'assets/projects/sphynx.png'
 import TaskvelImage from 'assets/projects/taskvel.png'
-import FitchaImage from 'assets/projects/fitcha.png'
+import type { ComicBurstVariant } from 'components/ComicBurst'
 import type { LocalizedString } from 'types/LocalizedString'
+
+export const PROJECT_BURSTS: Array<{
+  text: string
+  variant: ComicBurstVariant
+}> = [
+  { text: 'SHIELD!', variant: 'cyan' },
+  { text: 'POWER!', variant: 'yellow' },
+  { text: 'DONE!', variant: 'red' },
+]
 
 type ProjectsItemType = {
   name: string

@@ -1,13 +1,10 @@
-import emailjs from '@emailjs/browser'
-import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import ContactSignalPanel from 'assets/comic/contact-signal-panel.png'
 import { ComicBurst } from 'components/ComicBurst'
+import { FloatingSpiderWeb } from 'components/FloatingSpiderWeb'
 import { Icon } from 'components/Icon'
-import { FloatingSpiderWeb, SpiderWebDecor } from 'components/SpiderWebDecor'
-import { useLanguageContext } from 'contexts/LanguageContext'
-import { toastEmmiter } from 'utils/toast'
+import { SpiderWebDecor } from 'components/SpiderWebDecor'
 
 import {
   CONTACT_ALTERNATIVE_EYEBROW,
@@ -19,6 +16,7 @@ import {
   CONTACT_LINKS,
   CONTACT_MESSAGE_HINT,
 } from './consts'
+import { useContactSection } from './hooks/useContactSection'
 import {
   ContactBurstAnchor,
   ContactChapterTag,
@@ -62,90 +60,16 @@ import {
   ContactTextarea,
 } from './styles'
 
-const SIGNAL_WORDS = ['PING!', 'SEND!', 'RING!', 'BEEP!']
-
 export const ContactSection = () => {
   const { t } = useTranslation()
-  const { currentLang } = useLanguageContext()
-  const lang = currentLang as 'en' | 'pt'
-
-  const [signalIndex, setSignalIndex] = useState(0)
-  const [formData, setFormData] = useState({
-    name: '',
-    subject: '',
-    email: '',
-    phone: '',
-    message: '',
-  })
-
-  const handleInputChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
-  ) => {
-    const { name, value } = e.target
-
-    if (name === 'phone') {
-      const numbers = value.replace(/\D/g, '')
-
-      let formatted = ''
-      if (numbers.length <= 2) {
-        formatted = numbers
-      } else if (numbers.length <= 7) {
-        formatted = `(${numbers.slice(0, 2)}) ${numbers.slice(2)}`
-      } else if (numbers.length <= 11) {
-        formatted = `(${numbers.slice(0, 2)}) ${numbers.slice(2, 7)}-${numbers.slice(7)}`
-      } else {
-        formatted = `(${numbers.slice(0, 2)}) ${numbers.slice(2, 7)}-${numbers.slice(7, 11)}`
-      }
-
-      setFormData((prevData) => ({
-        ...prevData,
-        [name]: formatted,
-      }))
-    } else {
-      setFormData((prevData) => ({
-        ...prevData,
-        [name]: value,
-      }))
-    }
-  }
-
-  const handleSubmit = (event?: React.FormEvent<HTMLFormElement>) => {
-    event?.preventDefault()
-
-    const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID
-    const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID
-    const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY
-
-    if (!formData.name || !formData.subject || !formData.message) {
-      toastEmmiter(t('contact.requiredFields'), 'error')
-      return
-    }
-
-    if (!formData.email || !/\S+@\S+\.\S+/.test(formData.email)) {
-      toastEmmiter(t('contact.invalidEmail'), 'error')
-      return
-    }
-
-    emailjs
-      .send(SERVICE_ID, TEMPLATE_ID, formData, {
-        publicKey: PUBLIC_KEY,
-      })
-      .then(
-        () => {
-          toastEmmiter(t('contact.successMessage'), 'success')
-          setFormData({
-            name: '',
-            subject: '',
-            email: '',
-            phone: '',
-            message: '',
-          })
-        },
-        () => {
-          toastEmmiter(t('contact.errorMessage'), 'error')
-        },
-      )
-  }
+  const {
+    lang,
+    formData,
+    currentSignalWord,
+    handleCycleSignal,
+    handleInputChange,
+    handleSubmit,
+  } = useContactSection()
 
   return (
     <ContactSectionContainer id='contact'>
@@ -205,11 +129,11 @@ export const ContactSection = () => {
               />
               <ContactBurstAnchor>
                 <ComicBurst
-                  text={SIGNAL_WORDS[signalIndex % SIGNAL_WORDS.length]}
+                  text={currentSignalWord}
                   variant='yellow'
                   rotation={10}
                   size='sm'
-                  onClick={() => setSignalIndex((prev) => prev + 1)}
+                  onClick={handleCycleSignal}
                 />
               </ContactBurstAnchor>
             </ContactSignalCard>

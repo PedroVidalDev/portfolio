@@ -1,10 +1,10 @@
-import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { FaBars, FaXmark } from 'react-icons/fa6'
 
 import BrandIcon from 'assets/icon.png'
-import { useLanguageContext } from 'contexts/LanguageContext'
 
+import { HEADER_ITEMS } from './consts'
+import { useHeaderSection } from './hooks/useHeaderSection'
 import {
   BrandBadgeIcon,
   HeaderSectionContainer,
@@ -16,55 +16,22 @@ import {
   Options,
   TitleHeader,
 } from './styles'
+import type { HeaderSectionProps } from './types'
 
-const HEADER_ITEMS = [
-  {
-    id: 'home',
-    labelKey: 'header.option1',
-    tone: 'COMIC_YELLOW',
-  },
-  {
-    id: 'experience',
-    labelKey: 'header.option2',
-    tone: 'COMIC_CYAN',
-  },
-  {
-    id: 'projects',
-    labelKey: 'header.option4',
-    tone: 'COMIC_RED',
-  },
-  {
-    id: 'contact',
-    labelKey: 'header.option5',
-    tone: 'COMIC_PURPLE',
-  },
-] as const
+export type { HeaderItemTone, HeaderSectionId } from './types'
 
-export type HeaderSectionId = (typeof HEADER_ITEMS)[number]['id']
-export type HeaderItemTone = (typeof HEADER_ITEMS)[number]['tone']
-
-interface HeaderSectionProps {
-  currentSection: HeaderSectionId
-  onNavigate: (sectionId: HeaderSectionId) => void
-}
-
-export const HeaderSection = (props: HeaderSectionProps) => {
-  const { currentSection, onNavigate } = props
+export const HeaderSection = ({
+  currentSection,
+  onNavigate,
+}: HeaderSectionProps) => {
   const { t } = useTranslation()
-
-  const { currentLang, changeLanguage } = useLanguageContext()
-
-  const [menuExpanded, setMenuExpanded] = useState(false)
-
-  const handleMenu = (sectionId?: HeaderSectionId) => {
-    if (sectionId) {
-      onNavigate(sectionId)
-    }
-
-    if (menuExpanded) {
-      setMenuExpanded(false)
-    }
-  }
+  const {
+    currentLang,
+    menuExpanded,
+    handleMenu,
+    handleToggleLanguage,
+    handleToggleMenu,
+  } = useHeaderSection({ onNavigate })
 
   return (
     <HeaderSectionContainer>
@@ -84,7 +51,7 @@ export const HeaderSection = (props: HeaderSectionProps) => {
       <MobileMenuIcon
         type='button'
         aria-label='Toggle navigation menu'
-        onClick={() => setMenuExpanded(!menuExpanded)}
+        onClick={handleToggleMenu}
       >
         {menuExpanded ? (
           <FaXmark size={20} color='#111111' />
@@ -110,10 +77,7 @@ export const HeaderSection = (props: HeaderSectionProps) => {
           type='button'
           aria-label='Change language'
           $language={currentLang}
-          onClick={() => {
-            changeLanguage(currentLang === 'en' ? 'pt' : 'en')
-            handleMenu()
-          }}
+          onClick={handleToggleLanguage}
         />
       </Options>
     </HeaderSectionContainer>

@@ -1,5 +1,5 @@
 import styled, { css, keyframes } from 'styled-components'
-import type { ComicBurstVariant } from '.'
+import type { ComicBurstVariant } from './types'
 
 const popWiggle = keyframes`
   0% {

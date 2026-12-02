@@ -1,17 +1,7 @@
-export interface Point2D {
-  x: number
-  y: number
-}
+import type { FoldFrameGeometry, Point2D } from './types'
 
-export interface FoldFrameGeometry {
-  keepClipPath: string
-  flapPoints: string
-  shadowStripPoints: string
-  creaseLine: { x1: number; y1: number; x2: number; y2: number }
-  flapGrad: { x1: number; y1: number; x2: number; y2: number }
-  underGrad: { x1: number; y1: number; x2: number; y2: number }
-  hasFlap: boolean
-}
+export const easeInOutCubic = (t: number) =>
+  t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
 
 const clipPolygonAgainstHalfPlane = (
   poly: Point2D[],
@@ -85,7 +75,6 @@ export const computePageFoldFrame = (
     { x: 0, y: height },
   ]
 
-  // Angle starts diagonal at bottom-right corner (~38deg) and straightens (~9deg) near left spine
   const alphaStart = 0.66
   const alphaEnd = 0.15
   const alpha = alphaStart + (alphaEnd - alphaStart) * Math.pow(u, 0.82)
@@ -112,7 +101,6 @@ export const computePageFoldFrame = (
     }
   }
 
-  // Slight curl foreshortening gives a realistic arched-paper look instead of flat origami
   const curlFactor = 0.82 + 0.12 * Math.sin(Math.PI * u)
 
   let maxDist = 1

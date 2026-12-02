@@ -1,13 +1,14 @@
 import { useTranslation } from 'react-i18next'
 
 import File from 'assets/docs/Pedro Vidal.pdf'
+import { FloatingSpiderWeb } from 'components/FloatingSpiderWeb'
 import { Icon } from 'components/Icon'
-import { FloatingSpiderWeb, SpiderWebDecor } from 'components/SpiderWebDecor'
+import { SpiderWebDecor } from 'components/SpiderWebDecor'
 import { SOCIALS } from 'constants/socials'
 
 import { GitOverview } from './components/GitOverview'
 import { ImageContainer } from './components/ImageContainer'
-
+import { SOCIAL_COLORS } from './consts'
 import {
   ActionsRow,
   ApresentationText,
@@ -33,8 +34,6 @@ import {
   SpiderHangingAccent,
   StoryPanel,
 } from './styles'
-
-const SOCIAL_COLORS = ['yellow', 'cyan', 'purple'] as const
 
 export const HomeSection = () => {
   const { t } = useTranslation()

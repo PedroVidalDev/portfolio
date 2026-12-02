@@ -1,18 +1,19 @@
-import * as IoIcons from 'react-icons/fa6'
-
 import File from 'assets/docs/Pedro Vidal.pdf'
 import { SOCIALS } from 'constants/socials'
-
 import type { LocalizedString } from 'types/LocalizedString'
 
-export type ContactLinkTone = 'PRIMARY' | 'ACCENT_COOL' | 'ACCENT_WARM'
+import type { ContactFormData, ContactLink } from './types'
 
-type ContactLink = {
-  description: LocalizedString
-  href: string
-  iconName: keyof typeof IoIcons
-  label: string
-  tone: ContactLinkTone
+export type { ContactLinkTone } from './types'
+
+export const SIGNAL_WORDS = ['PING!', 'SEND!', 'RING!', 'BEEP!'] as const
+
+export const INITIAL_CONTACT_FORM_DATA: ContactFormData = {
+  name: '',
+  subject: '',
+  email: '',
+  phone: '',
+  message: '',
 }
 
 const socialById = Object.fromEntries(

@@ -1,19 +1,19 @@
-import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import File from 'assets/docs/Pedro Vidal.pdf'
 import { ComicBurst } from 'components/ComicBurst'
+import { FloatingSpiderWeb } from 'components/FloatingSpiderWeb'
 import { Icon } from 'components/Icon'
-import { FloatingSpiderWeb, SpiderWebDecor } from 'components/SpiderWebDecor'
-import { useLanguageContext } from 'contexts/LanguageContext'
+import { SpiderWebDecor } from 'components/SpiderWebDecor'
 
 import { RightSection } from './components/RightSection'
 import {
   EXPERIENCE_RESUME_LABEL,
   EXPERIENCE_SECTION_INTRO,
   EXPERIENCE_SECTIONS,
-  type ExperienceSectionValue,
+  EXPERIENCE_TAB_TONES,
 } from './consts'
+import { useExperienceSection } from './hooks/useExperienceSection'
 import {
   ExperienceActions,
   ExperienceBurstAnchor,
@@ -48,38 +48,17 @@ import {
   ExperienceStamp,
 } from './styles'
 
-const TAB_TONES = ['yellow', 'cyan', 'purple'] as const
-
 export const ExperienceSection = () => {
   const { t } = useTranslation()
-  const { currentLang } = useLanguageContext()
-
-  const lang = currentLang as 'en' | 'pt'
-
-  const [selectedExperienceItem, setSelectedExperienceItem] =
-    useState<ExperienceSectionValue>('experience')
-  const [burstWordIndex, setBurstWordIndex] = useState(0)
-  const contentPanelRef = useRef<HTMLDivElement | null>(null)
-
-  const handleSelectSection = (value: ExperienceSectionValue) => {
-    setSelectedExperienceItem(value)
-
-    if (window.matchMedia('(max-width: 1024px)').matches) {
-      window.requestAnimationFrame(() => {
-        contentPanelRef.current?.scrollIntoView({
-          behavior: 'smooth',
-          block: 'start',
-        })
-      })
-    }
-  }
-
-  const burstWords = ['LEVEL UP!', 'XP +999!', 'STACK!', 'PRO!']
-
-  const currentSection =
-    EXPERIENCE_SECTIONS.find(
-      (section) => section.value === selectedExperienceItem,
-    ) ?? EXPERIENCE_SECTIONS[0]
+  const {
+    lang,
+    selectedExperienceItem,
+    currentSection,
+    currentBurstWord,
+    contentPanelRef,
+    handleSelectSection,
+    handleCycleBurstWord,
+  } = useExperienceSection()
 
   return (
     <ExperienceContainer id='experience'>
@@ -142,11 +121,11 @@ export const ExperienceSection = () => {
 
             <ExperienceBurstAnchor>
               <ComicBurst
-                text={burstWords[burstWordIndex % burstWords.length]}
+                text={currentBurstWord}
                 variant='yellow'
                 rotation={9}
                 size='md'
-                onClick={() => setBurstWordIndex((prev) => prev + 1)}
+                onClick={handleCycleBurstWord}
               />
             </ExperienceBurstAnchor>
           </ExperienceActions>
@@ -155,7 +134,8 @@ export const ExperienceSection = () => {
         <ExperienceNavigationGrid>
           {EXPERIENCE_SECTIONS.map((section, index) => {
             const isSelected = selectedExperienceItem === section.value
-            const tone = TAB_TONES[index % TAB_TONES.length]
+            const tone =
+              EXPERIENCE_TAB_TONES[index % EXPERIENCE_TAB_TONES.length]
 
             return (
               <ExperienceNavigationCard
@@ -180,11 +160,7 @@ export const ExperienceSection = () => {
                   </ExperienceNavigationMeta>
 
                   <ExperienceNavigationArrow $selected={isSelected}>
-                    <Icon
-                      name='FaArrowRight'
-                      size={14}
-                      color={isSelected ? 'COMIC_INK' : 'COMIC_INK'}
-                    />
+                    <Icon name='FaArrowRight' size={14} color='COMIC_INK' />
                   </ExperienceNavigationArrow>
                 </ExperienceNavigationTop>
 

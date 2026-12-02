@@ -1,12 +1,13 @@
-import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { ComicBurst, type ComicBurstVariant } from 'components/ComicBurst'
+import { ComicBurst } from 'components/ComicBurst'
+import { FloatingSpiderWeb } from 'components/FloatingSpiderWeb'
 import { Icon } from 'components/Icon'
-import { FloatingSpiderWeb, SpiderWebDecor } from 'components/SpiderWebDecor'
-import { useLanguageContext } from 'contexts/LanguageContext'
+import { SpiderWebDecor } from 'components/SpiderWebDecor'
 
 import { PROJECTS_ITEMS } from './consts'
+import { formatProjectIndex } from './helpers'
+import { useProjectsSection } from './hooks/useProjectsSection'
 import {
   MissionSelectorRow,
   MissionTabButton,
@@ -42,32 +43,16 @@ import {
   ProjectVisualTitle,
 } from './styles'
 
-const formatProjectIndex = (value: number) => String(value + 1).padStart(2, '0')
-
-const PROJECT_BURSTS: Array<{ text: string; variant: ComicBurstVariant }> = [
-  { text: 'SHIELD!', variant: 'cyan' },
-  { text: 'POWER!', variant: 'yellow' },
-  { text: 'DONE!', variant: 'red' },
-]
-
 export const ProjectsSection = () => {
   const { t } = useTranslation()
-  const { currentLang } = useLanguageContext()
-
-  const lang = currentLang as 'en' | 'pt'
-
-  const [currentProjectIndex, setCurrentProjectIndex] = useState(0)
-
-  const handleProjectShift = (direction: number) => {
-    setCurrentProjectIndex(
-      (prev) =>
-        (prev + direction + PROJECTS_ITEMS.length) % PROJECTS_ITEMS.length,
-    )
-  }
-
-  const displayedProject = PROJECTS_ITEMS[currentProjectIndex]
-  const currentBurst =
-    PROJECT_BURSTS[currentProjectIndex % PROJECT_BURSTS.length]
+  const {
+    lang,
+    currentProjectIndex,
+    displayedProject,
+    currentBurst,
+    setCurrentProjectIndex,
+    handleProjectShift,
+  } = useProjectsSection()
 
   return (
     <ProjectsContainer id='projects'>

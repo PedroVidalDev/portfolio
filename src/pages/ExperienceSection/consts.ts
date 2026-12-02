@@ -24,6 +24,15 @@ export const EXPERIENCE_RESUME_LABEL: LocalizedString = {
   pt: 'Baixar CV',
 }
 
+export const EXPERIENCE_TAB_TONES = ['yellow', 'cyan', 'purple'] as const
+
+export const EXPERIENCE_BURST_WORDS = [
+  'LEVEL UP!',
+  'XP +999!',
+  'STACK!',
+  'PRO!',
+] as const
+
 export const EXPERIENCE_SECTIONS: ExperienceSectionDefinition[] = [
   {
     value: 'experience',

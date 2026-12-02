@@ -1,73 +1,101 @@
-# React + TypeScript + Vite
+# Pedro Vidal — Portfólio em Quadrinhos (HQ)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Portfólio pessoal interativo desenvolvido em **React + TypeScript + Vite**, projetado com estética de **revista em quadrinhos (Comic Book / Pop-Art)**, ilustrações temáticas, onomatopeias clicáveis e navegação entre páginas com **animação real de folha dobrando (corner-peel page fold)**.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Destaques
 
-## React Compiler
+- **Experiência de revista em quadrinhos (4 páginas):**
+  - **Página 01 — Início (Capa):** apresentação, balão de fala, download de CV, links sociais, contadores animados (`XP`, `ARC`, `PWR`) e painel artístico com onomatopeias interativas ao clique.
+  - **Página 02 — Experiência, Habilidades & Formação:** abas em quadrinhos para trajetória profissional, stack técnica em cards colecionáveis e formação acadêmica/certificados.
+  - **Página 03 — Projetos:** vitrine interativa de projetos com seletor rápido, tags de tecnologias, links de código e deploy.
+  - **Página 04 — Contato:** sinal de chamada em HQ, links diretos (desktop) e formulário integrado ao **EmailJS** com máscara de telefone e validação.
+- **Virada de página com dobra real em 60fps:** recorte geométrico dinâmico (`clip-path`) + aba dobrada do verso da folha em SVG com gradiente cilíndrico, halftone e sombras projetadas, acionável pelo header, rodapé, **orelha dobrada no canto inferior direito** ou teclas **`←` / `→`**.
+- **Internacionalização (i18n):** suporte completo a **Português (PT-BR)** e **Inglês (EN-US)** com persistência no `localStorage`.
+- **Responsivo para desktop e mobile:** layout adaptado para caber na viewport no desktop e simplificado para leitura confortável em telas menores.
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+---
 
-## Expanding the ESLint configuration
+## Stack Tecnológica
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- **React 19** + **TypeScript 5.9**
+- **Vite 7** (`@vitejs/plugin-react-swc`)
+- **styled-components 6**
+- **i18next** + **react-i18next**
+- **EmailJS** (`@emailjs/browser`) + **react-toastify**
+- **react-icons** (`fa6` / `di`)
+- **ESLint** + **Prettier**
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+---
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Estrutura do Projeto
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+O projeto segue o padrão modular descrito em [`AGENTS.md`](./AGENTS.md), isolando JSX (`index.tsx`), tipagens (`types.ts`), constantes (`consts.ts`), funções puras (`helpers.ts`), estilos (`styles.ts`) e hooks (`hooks/`) dentro de cada componente ou página:
+
+```text
+src/
+├── assets/                   # Ilustrações HQ, stickers, CV em PDF, ícones e projetos
+├── components/
+│   ├── ComicBookShell/       # Casca da revista, barra de páginas e navegação por teclado
+│   ├── ComicBurst/           # Onomatopeias SVG interativas
+│   ├── ComicPageFlip/        # Física de dobra de folha (geometry helpers + hook rAF)
+│   ├── FloatingSpiderWeb/    # Teias flutuantes de fundo
+│   ├── HeaderSection/        # Cabeçalho HQ + seletor de idioma + menu mobile
+│   ├── Icon/                 # Wrapper tipado para react-icons
+│   ├── SpiderSticker/        # Stickers recortados com animação sutil
+│   └── SpiderWebDecor/       # Teias vetoriais de canto
+├── constants/                # Links sociais globais
+├── contexts/LanguageContext/ # Contexto de idioma (PT-BR / EN-US)
+├── hooks/useCountUp/         # Hook de contagem animada
+├── pages/
+│   ├── HomeSection/          # Página 01 — Capa / Apresentação
+│   ├── ExperienceSection/    # Página 02 — Experiência, Habilidades e Formação
+│   ├── ProjectsSection/      # Página 03 — Projetos
+│   └── ContactSection/       # Página 04 — Contato (EmailJS)
+├── themes/                   # Tokens de tema HQ e GlobalStyle
+├── translations/             # Dicionários pt-BR.json e en-US.json
+└── utils/                    # Utilitário de notificações (toast)
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Como Executar Localmente
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Pré-requisitos
+
+- Node.js 18+ e npm
+
+### 1. Instalar dependências
+
+```bash
+npm install
 ```
+
+### 2. Configurar variáveis de ambiente (opcional para envio de e-mail)
+
+Crie um arquivo `.env` na raiz do projeto com suas credenciais do [EmailJS](https://www.emailjs.com/):
+
+```env
+VITE_EMAILJS_SERVICE_ID=seu_service_id
+VITE_EMAILJS_TEMPLATE_ID=seu_template_id
+VITE_EMAILJS_PUBLIC_KEY=sua_public_key
+```
+
+### 3. Rodar em desenvolvimento
+
+```bash
+npm run dev
+```
+
+---
+
+## Scripts Disponíveis
+
+| Comando | Descrição |
+| --- | --- |
+| `npm run dev` | Inicia o servidor de desenvolvimento Vite |
+| `npm run build` | Executa checagem de tipos (`tsc -b`) e gera build de produção |
+| `npm run preview` | Visualiza localmente o build de produção |
+| `npm run lint` | Executa o ESLint em todo o repositório |
+| `npx tsc --noEmit` | Valida tipagem TypeScript sem emitir arquivos |

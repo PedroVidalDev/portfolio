@@ -1,5 +1,5 @@
 import styled, { css, keyframes } from 'styled-components'
-import type { HeaderItemTone } from '.'
+import type { HeaderItemTone } from './types'
 
 import BrazilFlag from 'assets/languages/brazil.png'
 import USFlag from 'assets/languages/eua.png'

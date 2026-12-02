@@ -1,0 +1,314 @@
+import styled, { css, keyframes } from 'styled-components'
+
+import { FLIP_DURATION_MS } from './consts'
+
+const burstFlash = keyframes`
+  0% {
+    opacity: 0;
+    transform: scale(0.45) rotate(-14deg);
+  }
+  24% {
+    opacity: 1;
+    transform: scale(1.12) rotate(6deg);
+  }
+  72% {
+    opacity: 1;
+    transform: scale(1) rotate(2deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.82) rotate(10deg);
+  }
+`
+
+export const PortfolioShell = styled.main`
+  position: relative;
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+
+  overflow: hidden;
+  background: #171422;
+`
+
+export const BookStage = styled.div`
+  position: relative;
+  flex: 1;
+  width: 100%;
+  margin-top: 64px;
+  height: calc(100dvh - 64px);
+  overflow: hidden;
+  background: ${({ theme }) => theme.COLORS.COMIC_PAPER};
+`
+
+export const SpineShadow = styled.div`
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 24px;
+  z-index: 25;
+  pointer-events: none;
+
+  background: linear-gradient(
+    90deg,
+    rgba(17, 17, 17, 0.24) 0%,
+    rgba(17, 17, 17, 0.08) 10px,
+    transparent 24px
+  );
+`
+
+export const BasePageSheet = styled.div`
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+
+  background: ${({ theme }) => theme.COLORS.COMIC_PAPER};
+`
+
+export const PageBody = styled.div`
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+`
+
+export const CornerPeelButton = styled.button`
+  position: absolute;
+  right: 0;
+  bottom: 62px;
+  z-index: 22;
+
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+
+  transition:
+    width 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      135deg,
+      rgba(17, 17, 17, 0.45) 48%,
+      rgba(17, 17, 17, 0.16) 62%,
+      #ffd43b 100%
+    );
+    clip-path: polygon(0 100%, 100% 0, 100% 100%);
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      135deg,
+      #dfd0ae 0%,
+      #f6ebd0 35%,
+      #fffef8 68%,
+      #bfa982 95%,
+      #111111 100%
+    );
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+    border-top: 2.5px solid #111111;
+    border-left: 2.5px solid #111111;
+    filter: drop-shadow(-3px -2px 4px rgba(17, 17, 17, 0.28));
+  }
+
+  &:hover {
+    width: 84px;
+    height: 84px;
+  }
+
+  @media (max-width: 720px) {
+    display: none;
+  }
+`
+
+export const PageTurnBar = styled.nav`
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  width: 100%;
+  padding: 10px clamp(16px, 5vw, 64px);
+
+  background: ${({ theme }) => theme.COLORS.COMIC_PAPER_ALT};
+  background-image: radial-gradient(
+    rgba(17, 17, 17, 0.08) 1px,
+    transparent 1px
+  );
+  background-size: 10px 10px;
+  border-top: 4px solid ${({ theme }) => theme.COLORS.COMIC_INK};
+
+  @media (max-width: 720px) {
+    padding: 8px 12px;
+    gap: 8px;
+  }
+`
+
+export const TurnButton = styled.button<{ $primary?: boolean }>`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 8px 16px;
+
+  ${({ theme, $primary }) => css`
+    background: ${$primary
+      ? theme.COLORS.COMIC_YELLOW
+      : theme.COLORS.COMIC_PANEL};
+    color: ${theme.COLORS.COMIC_INK};
+
+    font-family: ${theme.FONTS.COMIC_DISPLAY};
+    font-size: 18px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1;
+
+    border: 3px solid ${theme.COLORS.COMIC_INK};
+    box-shadow: 3px 3px 0 ${theme.COLORS.COMIC_INK};
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      background: ${$primary
+        ? theme.COLORS.COMIC_RED
+        : theme.COLORS.COMIC_CYAN};
+      color: ${$primary ? theme.COLORS.GRAY_0 : theme.COLORS.COMIC_INK};
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0 ${theme.COLORS.COMIC_INK};
+
+      svg {
+        color: ${$primary
+          ? theme.COLORS.GRAY_0
+          : theme.COLORS.COMIC_INK} !important;
+      }
+    }
+
+    &:active:not(:disabled) {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 ${theme.COLORS.COMIC_INK};
+    }
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      box-shadow: 2px 2px 0 ${theme.COLORS.COMIC_INK};
+    }
+
+    @media (max-width: 640px) {
+      padding: 7px 10px;
+      font-size: 15px;
+    }
+  `}
+
+  transition:
+    transform 0.14s ease,
+    box-shadow 0.14s ease,
+    background-color 0.14s ease,
+    color 0.14s ease;
+`
+
+export const PageCenterMeta = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  @media (max-width: 900px) {
+    gap: 8px;
+  }
+
+  @media (max-width: 720px) {
+    display: none;
+  }
+`
+
+export const PageDotsRow = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 6px;
+`
+
+export const PageNumberButton = styled.button<{ $active: boolean }>`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 30px;
+  height: 28px;
+  padding: 0 6px;
+
+  ${({ theme, $active }) => css`
+    background: ${$active
+      ? theme.COLORS.COMIC_PURPLE
+      : theme.COLORS.COMIC_PANEL};
+    color: ${$active ? theme.COLORS.COMIC_YELLOW : theme.COLORS.COMIC_INK};
+
+    font-family: ${theme.FONTS.COMIC_DISPLAY};
+    font-size: 15px;
+    letter-spacing: 0.06em;
+
+    border: 2.5px solid ${theme.COLORS.COMIC_INK};
+    box-shadow: ${$active
+      ? `3px 3px 0 ${theme.COLORS.COMIC_INK}`
+      : `2px 2px 0 ${theme.COLORS.COMIC_INK}`};
+    transform: ${$active ? 'translate(-1px, -1px) rotate(-3deg)' : 'none'};
+    cursor: pointer;
+
+    &:hover {
+      background: ${theme.COLORS.COMIC_YELLOW};
+      color: ${theme.COLORS.COMIC_INK};
+    }
+  `}
+
+  transition:
+    transform 0.12s ease,
+    background-color 0.12s ease;
+`
+
+export const FlipHint = styled.span`
+  font-family: ${({ theme }) => theme.FONTS.COMIC_BODY};
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: ${({ theme }) => theme.COLORS.COMIC_INK};
+  opacity: 0.8;
+
+  @media (max-width: 1024px) {
+    display: none;
+  }
+`
+
+export const FlipBurstOverlay = styled.div`
+  position: absolute;
+  top: 20px;
+  right: clamp(20px, 5vw, 64px);
+  z-index: 30;
+  pointer-events: none;
+
+  animation: ${burstFlash} ${FLIP_DURATION_MS}ms ease-out forwards;
+`
