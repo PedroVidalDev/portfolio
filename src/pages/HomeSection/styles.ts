@@ -36,7 +36,7 @@ export const HomeSectionContainer = styled.section`
 
   @media (max-width: 1024px) {
     align-items: flex-start;
-    padding: 16px 14px 28px;
+    padding: 10px 12px;
   }
 `
 
@@ -73,9 +73,8 @@ export const ComicMastheadStrip = styled.div`
   border: 4px solid ${({ theme }) => theme.COLORS.COMIC_INK};
   box-shadow: 5px 5px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
 
-  @media (max-width: 640px) {
-    padding: 7px 10px;
-    gap: 8px;
+  @media (max-width: 1024px) {
+    display: none;
   }
 `
 
@@ -179,7 +178,8 @@ export const StoryPanel = styled.div`
   box-shadow: 8px 8px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
 
   @media (max-width: 1024px) {
-    padding: 20px 16px;
+    gap: 10px;
+    padding: 14px 14px;
   }
 `
 
@@ -353,7 +353,7 @@ export const ActionsRow = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
   flex-wrap: wrap;
 `
 
@@ -393,12 +393,19 @@ export const ComicCtaButton = styled.button`
     transform: translate(3px, 3px);
     box-shadow: 2px 2px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
   }
+
+  @media (max-width: 520px) {
+    padding: 10px 16px;
+    font-size: 19px;
+    gap: 8px;
+    box-shadow: 4px 4px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+  }
 `
 
 export const SocialsRow = styled.div`
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 `
 
 export const SocialComicButton = styled.button<{ $tone: SocialTone }>`
@@ -428,5 +435,10 @@ export const SocialComicButton = styled.button<{ $tone: SocialTone }>`
   &:active {
     transform: translate(2px, 2px);
     box-shadow: 1px 1px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+  }
+
+  @media (max-width: 520px) {
+    width: 42px;
+    height: 42px;
   }
 `
