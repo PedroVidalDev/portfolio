@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import File from 'assets/docs/Pedro Vidal.pdf'
@@ -59,6 +59,20 @@ export const ExperienceSection = () => {
   const [selectedExperienceItem, setSelectedExperienceItem] =
     useState<ExperienceSectionValue>('experience')
   const [burstWordIndex, setBurstWordIndex] = useState(0)
+  const contentPanelRef = useRef<HTMLDivElement | null>(null)
+
+  const handleSelectSection = (value: ExperienceSectionValue) => {
+    setSelectedExperienceItem(value)
+
+    if (window.matchMedia('(max-width: 1024px)').matches) {
+      window.requestAnimationFrame(() => {
+        contentPanelRef.current?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start',
+        })
+      })
+    }
+  }
 
   const burstWords = ['LEVEL UP!', 'XP +999!', 'STACK!', 'PRO!']
 
@@ -149,7 +163,7 @@ export const ExperienceSection = () => {
                 type='button'
                 $selected={isSelected}
                 $tone={tone}
-                onClick={() => setSelectedExperienceItem(section.value)}
+                onClick={() => handleSelectSection(section.value)}
               >
                 <ExperienceNavigationTop>
                   <ExperienceNavigationMeta>
@@ -193,7 +207,7 @@ export const ExperienceSection = () => {
           })}
         </ExperienceNavigationGrid>
 
-        <ExperienceContentPanel>
+        <ExperienceContentPanel ref={contentPanelRef}>
           <ExperienceContentHeader>
             <div>
               <ExperiencePanelEyebrow>

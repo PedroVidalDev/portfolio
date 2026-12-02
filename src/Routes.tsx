@@ -267,6 +267,10 @@ const PageCenterMeta = styled.div`
   @media (max-width: 900px) {
     gap: 8px;
   }
+
+  @media (max-width: 720px) {
+    display: none;
+  }
 `
 
 const PageDotsRow = styled.div`

@@ -48,6 +48,8 @@ export const ContactSpiderAccent = styled(SpiderSticker)`
 `
 
 export const ContactPageSheet = styled.div`
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -252,6 +254,10 @@ export const ContactInfoPanel = styled.div`
   background: ${({ theme }) => theme.COLORS.COMIC_PANEL};
   border: 4px solid ${({ theme }) => theme.COLORS.COMIC_INK};
   box-shadow: 7px 7px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+
+  @media (max-width: 980px) {
+    display: none;
+  }
 `
 
 export const ContactEyebrow = styled.span`
@@ -290,6 +296,10 @@ export const ContactLinksList = styled.div`
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
+
+  > a:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
 
   @media (max-width: 540px) {
     grid-template-columns: 1fr;

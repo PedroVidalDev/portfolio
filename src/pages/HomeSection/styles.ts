@@ -35,6 +35,7 @@ export const HomeSectionContainer = styled.section`
   overflow-x: clip;
 
   @media (max-width: 1024px) {
+    align-items: flex-start;
     padding: 16px 14px 28px;
   }
 `
@@ -50,6 +51,7 @@ export const SpiderHangingAccent = styled(SpiderSticker)`
 
 export const ComicPageSheet = styled.div`
   position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   gap: 14px;

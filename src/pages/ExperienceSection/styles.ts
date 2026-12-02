@@ -49,6 +49,8 @@ export const ExperienceSpiderAccent = styled(SpiderSticker)`
 `
 
 export const ExperiencePageSheet = styled.div`
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   gap: 12px;

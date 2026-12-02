@@ -81,16 +81,6 @@ export const CONTACT_LINKS: ContactLink[] = [
     tone: 'ACCENT_COOL',
   },
   {
-    label: 'Instagram',
-    description: {
-      en: 'A more casual channel if that is your style.',
-      pt: 'Um canal mais casual, se essa for a ideia.',
-    },
-    href: socialById.instagram.url,
-    iconName: socialById.instagram.iconName,
-    tone: 'ACCENT_WARM',
-  },
-  {
     label: 'CV',
     description: {
       en: 'PDF version with experience, education, and stack.',
@@ -98,6 +88,6 @@ export const CONTACT_LINKS: ContactLink[] = [
     },
     href: File,
     iconName: 'FaFile',
-    tone: 'PRIMARY',
+    tone: 'ACCENT_WARM',
   },
 ]

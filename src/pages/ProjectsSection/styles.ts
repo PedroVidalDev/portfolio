@@ -52,6 +52,8 @@ export const ProjectSpiderAccent = styled(SpiderSticker)`
 `
 
 export const ProjectPageSheet = styled.div`
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   gap: 14px;

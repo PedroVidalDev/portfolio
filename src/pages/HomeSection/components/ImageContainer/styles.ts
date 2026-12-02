@@ -30,8 +30,7 @@ export const ComicArtStage = styled.div`
   padding: 10px 16px 26px 10px;
 
   @media (max-width: 1024px) {
-    align-items: center;
-    padding: 14px 8px 34px;
+    display: none;
   }
 `
 

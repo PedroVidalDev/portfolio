@@ -1,6 +1,6 @@
 import * as IoIcons from 'react-icons/fa6'
 
-export type SocialId = 'github' | 'linkedin' | 'instagram'
+export type SocialId = 'github' | 'linkedin'
 
 export type SocialLink = {
   id: SocialId
@@ -18,10 +18,5 @@ export const SOCIALS: SocialLink[] = [
     id: 'linkedin',
     iconName: 'FaLinkedinIn',
     url: 'https://www.linkedin.com/in/pedrovidaldev/',
-  },
-  {
-    id: 'instagram',
-    iconName: 'FaInstagram',
-    url: 'https://www.instagram.com/vidal_pdr?igsh=MXh1c2t3ZTFta2lmdg==',
   },
 ]
