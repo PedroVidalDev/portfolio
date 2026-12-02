@@ -3,9 +3,9 @@ import { useTranslation } from 'react-i18next'
 import styled, { css, keyframes } from 'styled-components'
 
 import { ComicBurst } from 'components/ComicBurst'
+import { ComicPageFlip, type FoldDirection } from 'components/ComicPageFlip'
 import { HeaderSection, type HeaderSectionId } from 'components/HeaderSection'
 import { Icon } from 'components/Icon'
-import { SpiderWebDecor } from 'components/SpiderWebDecor'
 import { ContactSection } from 'pages/ContactSection'
 import { ExperienceSection } from 'pages/ExperienceSection'
 import { HomeSection } from 'pages/HomeSection'
@@ -25,109 +25,7 @@ const PAGE_LABEL_KEYS: Record<HeaderSectionId, string> = {
   contact: 'header.option5',
 }
 
-const FLIP_DURATION_MS = 860
-
-type FlipDirection = 'forward' | 'backward'
-
-const foldForward = keyframes`
-  0% {
-    transform: rotateY(0deg) skewY(0deg) translateZ(0px);
-  }
-  24% {
-    transform: rotateY(-34deg) skewY(-2.4deg) translateZ(18px);
-  }
-  50% {
-    transform: rotateY(-92deg) skewY(-3.4deg) translateZ(26px);
-  }
-  78% {
-    transform: rotateY(-148deg) skewY(-1.8deg) translateZ(12px);
-  }
-  100% {
-    transform: rotateY(-180deg) skewY(0deg) translateZ(0px);
-  }
-`
-
-const foldBackward = keyframes`
-  0% {
-    transform: rotateY(-180deg) skewY(0deg) translateZ(0px);
-  }
-  22% {
-    transform: rotateY(-146deg) skewY(1.8deg) translateZ(12px);
-  }
-  50% {
-    transform: rotateY(-88deg) skewY(3.4deg) translateZ(26px);
-  }
-  78% {
-    transform: rotateY(-30deg) skewY(2.1deg) translateZ(14px);
-  }
-  100% {
-    transform: rotateY(0deg) skewY(0deg) translateZ(0px);
-  }
-`
-
-const frontCreaseForward = keyframes`
-  0% {
-    opacity: 0;
-    background-position: 100% 0%;
-  }
-  25% {
-    opacity: 0.78;
-    background-position: 60% 0%;
-  }
-  50% {
-    opacity: 1;
-    background-position: 25% 0%;
-  }
-  100% {
-    opacity: 0.9;
-    background-position: 0% 0%;
-  }
-`
-
-const frontCreaseBackward = keyframes`
-  0% {
-    opacity: 0.95;
-    background-position: 0% 0%;
-  }
-  50% {
-    opacity: 0.85;
-    background-position: 45% 0%;
-  }
-  100% {
-    opacity: 0;
-    background-position: 100% 0%;
-  }
-`
-
-const underShadowForward = keyframes`
-  0% {
-    opacity: 0.72;
-    transform: translateX(0%);
-  }
-  48% {
-    opacity: 0.56;
-    transform: translateX(-18%);
-  }
-  100% {
-    opacity: 0;
-    transform: translateX(-65%);
-  }
-`
-
-const underShadowBackward = keyframes`
-  0% {
-    opacity: 0;
-    transform: translateX(-55%);
-  }
-  45% {
-    opacity: 0.55;
-    transform: translateX(-12%);
-  }
-  100% {
-    opacity: 0;
-    transform: translateX(15%);
-  }
-`
+const FLIP_DURATION_MS = 780
 
 const burstFlash = keyframes`
   0% {
@@ -167,17 +65,8 @@ const BookStage = styled.div`
   width: 100%;
   margin-top: 64px;
   height: calc(100dvh - 64px);
-
-  perspective: 1650px;
-  perspective-origin: 48% 50%;
   overflow: hidden;
-
-  background-color: #1c1829;
-  background-image: radial-gradient(
-    rgba(255, 212, 59, 0.08) 1px,
-    transparent 1px
-  );
-  background-size: 16px 16px;
+  background: ${({ theme }) => theme.COLORS.COMIC_PAPER};
 `
 
 const SpineShadow = styled.div`
@@ -185,15 +74,15 @@ const SpineShadow = styled.div`
   top: 0;
   left: 0;
   bottom: 0;
-  width: 28px;
+  width: 24px;
   z-index: 25;
   pointer-events: none;
 
   background: linear-gradient(
     90deg,
-    rgba(17, 17, 17, 0.28) 0%,
-    rgba(17, 17, 17, 0.1) 11px,
-    transparent 28px
+    rgba(17, 17, 17, 0.24) 0%,
+    rgba(17, 17, 17, 0.08) 10px,
+    transparent 24px
   );
 `
 
@@ -212,118 +101,6 @@ const BasePageSheet = styled.div`
   background: ${({ theme }) => theme.COLORS.COMIC_PAPER};
 `
 
-const UnderPageShadow = styled.div<{ $direction: FlipDirection }>`
-  position: absolute;
-  inset: 0;
-  z-index: 9;
-  pointer-events: none;
-
-  background: linear-gradient(
-    90deg,
-    rgba(17, 17, 17, 0.52) 0%,
-    rgba(17, 17, 17, 0.24) 36%,
-    rgba(17, 17, 17, 0.05) 68%,
-    transparent 100%
-  );
-
-  animation: ${({ $direction }) =>
-      $direction === 'forward' ? underShadowForward : underShadowBackward}
-    ${FLIP_DURATION_MS}ms cubic-bezier(0.38, 0.06, 0.22, 1) forwards;
-`
-
-const FlipLeaf3D = styled.div<{ $direction: FlipDirection }>`
-  position: absolute;
-  inset: 0;
-  z-index: 15;
-  pointer-events: none;
-
-  transform-origin: 0% 50%;
-  transform-style: preserve-3d;
-  will-change: transform;
-
-  animation: ${({ $direction }) =>
-      $direction === 'forward' ? foldForward : foldBackward}
-    ${FLIP_DURATION_MS}ms cubic-bezier(0.38, 0.06, 0.22, 1) forwards;
-
-  @media (prefers-reduced-motion: reduce) {
-    animation-duration: 200ms;
-  }
-`
-
-const LeafFace = styled.div`
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-`
-
-const LeafFront = styled(LeafFace)`
-  background: ${({ theme }) => theme.COLORS.COMIC_PAPER};
-  border-right: 5px solid ${({ theme }) => theme.COLORS.COMIC_INK};
-  box-shadow: 14px 0 36px rgba(17, 17, 17, 0.34);
-`
-
-const FrontFoldLighting = styled.div<{ $direction: FlipDirection }>`
-  position: absolute;
-  inset: 0;
-  z-index: 20;
-  pointer-events: none;
-
-  background: linear-gradient(
-    90deg,
-    rgba(17, 17, 17, 0.28) 0%,
-    rgba(17, 17, 17, 0.05) 14%,
-    rgba(255, 255, 255, 0.36) 44%,
-    rgba(17, 17, 17, 0.14) 72%,
-    rgba(17, 17, 17, 0.36) 100%
-  );
-  background-size: 200% 100%;
-
-  animation: ${({ $direction }) =>
-      $direction === 'forward' ? frontCreaseForward : frontCreaseBackward}
-    ${FLIP_DURATION_MS}ms ease-in-out forwards;
-`
-
-const LeafBack = styled(LeafFace)`
-  transform: rotateY(180deg);
-  align-items: center;
-  justify-content: center;
-
-  background-color: #f4ead2;
-  background-image:
-    radial-gradient(rgba(17, 17, 17, 0.1) 1.25px, transparent 1.25px),
-    linear-gradient(
-      90deg,
-      rgba(17, 17, 17, 0.24) 0%,
-      rgba(255, 255, 255, 0.26) 28%,
-      rgba(17, 17, 17, 0.06) 66%,
-      rgba(17, 17, 17, 0.28) 100%
-    );
-  background-size:
-    12px 12px,
-    100% 100%;
-
-  border-left: 5px solid ${({ theme }) => theme.COLORS.COMIC_INK};
-  box-shadow: -14px 0 36px rgba(17, 17, 17, 0.32);
-`
-
-const LeafBackWatermark = styled.div`
-  padding: 14px 28px;
-  border: 5px solid rgba(17, 17, 17, 0.22);
-  transform: rotate(-8deg);
-
-  font-family: ${({ theme }) => theme.FONTS.COMIC_DISPLAY};
-  font-size: clamp(36px, 5vw, 72px);
-  letter-spacing: 0.1em;
-  color: rgba(17, 17, 17, 0.18);
-  text-transform: uppercase;
-`
-
 const PageBody = styled.div`
   flex: 1;
   min-height: 0;
@@ -333,6 +110,66 @@ const PageBody = styled.div`
   overflow-y: auto;
   overflow-x: hidden;
   overscroll-behavior-y: contain;
+`
+
+const CornerPeelButton = styled.button`
+  position: absolute;
+  right: 0;
+  bottom: 62px;
+  z-index: 22;
+
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+
+  transition:
+    width 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Revealed next-page corner underneath */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      135deg,
+      rgba(17, 17, 17, 0.45) 48%,
+      rgba(17, 17, 17, 0.16) 62%,
+      #ffd43b 100%
+    );
+    clip-path: polygon(0 100%, 100% 0, 100% 100%);
+  }
+
+  /* Folded paper ear on top */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      135deg,
+      #dfd0ae 0%,
+      #f6ebd0 35%,
+      #fffef8 68%,
+      #bfa982 95%,
+      #111111 100%
+    );
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+    border-top: 2.5px solid #111111;
+    border-left: 2.5px solid #111111;
+    filter: drop-shadow(-3px -2px 4px rgba(17, 17, 17, 0.28));
+  }
+
+  &:hover {
+    width: 84px;
+    height: 84px;
+  }
+
+  @media (max-width: 720px) {
+    display: none;
+  }
 `
 
 const PageTurnBar = styled.nav`
@@ -524,14 +361,18 @@ export const AppRoutes = () => {
     useState<HeaderSectionId>(getInitialSection)
   const [previousSection, setPreviousSection] =
     useState<HeaderSectionId | null>(null)
-  const [flipDirection, setFlipDirection] = useState<FlipDirection | null>(null)
+  const [flipDirection, setFlipDirection] = useState<FoldDirection | null>(null)
   const [flipId, setFlipId] = useState(0)
 
-  const flipTimerRef = useRef<number | null>(null)
   const activeBodyRef = useRef<HTMLDivElement | null>(null)
 
+  const handleFlipComplete = useCallback(() => {
+    setPreviousSection(null)
+    setFlipDirection(null)
+  }, [])
+
   const navigateToSection = useCallback(
-    (targetSection: HeaderSectionId, forcedDirection?: FlipDirection) => {
+    (targetSection: HeaderSectionId, forcedDirection?: FoldDirection) => {
       if (targetSection === currentSection) {
         activeBodyRef.current?.scrollTo({ top: 0, behavior: 'smooth' })
         return
@@ -539,12 +380,8 @@ export const AppRoutes = () => {
 
       const fromIndex = PAGE_ORDER.indexOf(currentSection)
       const toIndex = PAGE_ORDER.indexOf(targetSection)
-      const direction: FlipDirection =
+      const direction: FoldDirection =
         forcedDirection ?? (toIndex > fromIndex ? 'forward' : 'backward')
-
-      if (flipTimerRef.current) {
-        window.clearTimeout(flipTimerRef.current)
-      }
 
       setPreviousSection(currentSection)
       setCurrentSection(targetSection)
@@ -555,23 +392,9 @@ export const AppRoutes = () => {
       if (activeBodyRef.current) {
         activeBodyRef.current.scrollTop = 0
       }
-
-      flipTimerRef.current = window.setTimeout(() => {
-        setPreviousSection(null)
-        setFlipDirection(null)
-        flipTimerRef.current = null
-      }, FLIP_DURATION_MS)
     },
     [currentSection],
   )
-
-  useEffect(() => {
-    return () => {
-      if (flipTimerRef.current) {
-        window.clearTimeout(flipTimerRef.current)
-      }
-    }
-  }, [])
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -683,10 +506,10 @@ export const AppRoutes = () => {
     )
   }
 
-  const isFlippingForward =
-    flipDirection === 'forward' && previousSection !== null
-  const isFlippingBackward =
-    flipDirection === 'backward' && previousSection !== null
+  const isFlipping = flipDirection !== null && previousSection !== null
+  const currentIdx = PAGE_ORDER.indexOf(currentSection)
+  const nextSection =
+    currentIdx < PAGE_ORDER.length - 1 ? PAGE_ORDER[currentIdx + 1] : null
 
   return (
     <PortfolioShell>
@@ -698,60 +521,34 @@ export const AppRoutes = () => {
       <BookStage>
         <SpineShadow />
 
-        {isFlippingBackward && previousSection ? (
-          <>
-            <BasePageSheet key={`under-${previousSection}-${flipId}`}>
-              {renderPageContent(previousSection, false)}
-            </BasePageSheet>
-            <UnderPageShadow key={`shadow-${flipId}`} $direction='backward' />
-            <FlipLeaf3D key={`leaf-${flipId}`} $direction='backward'>
-              <LeafFront>
-                {renderPageContent(currentSection, false)}
-                <FrontFoldLighting $direction='backward' />
-              </LeafFront>
-              <LeafBack>
-                <SpiderWebDecor corner='top-left' size={150} opacity={0.18} />
-                <SpiderWebDecor
-                  corner='bottom-right'
-                  size={150}
-                  opacity={0.18}
-                />
-                <LeafBackWatermark>PEDRO VIDAL #01</LeafBackWatermark>
-              </LeafBack>
-            </FlipLeaf3D>
-          </>
+        {isFlipping ? (
+          <ComicPageFlip
+            key={`fold-${flipId}`}
+            direction={flipDirection}
+            durationMs={FLIP_DURATION_MS}
+            topPage={renderPageContent(
+              flipDirection === 'forward' ? previousSection : currentSection,
+              false,
+            )}
+            bottomPage={renderPageContent(
+              flipDirection === 'forward' ? currentSection : previousSection,
+              false,
+            )}
+            onComplete={handleFlipComplete}
+          />
         ) : (
           <>
             <BasePageSheet key={`active-${currentSection}`}>
               {renderPageContent(currentSection, true)}
             </BasePageSheet>
 
-            {isFlippingForward && previousSection && (
-              <>
-                <UnderPageShadow
-                  key={`shadow-${flipId}`}
-                  $direction='forward'
-                />
-                <FlipLeaf3D key={`leaf-${flipId}`} $direction='forward'>
-                  <LeafFront>
-                    {renderPageContent(previousSection, false)}
-                    <FrontFoldLighting $direction='forward' />
-                  </LeafFront>
-                  <LeafBack>
-                    <SpiderWebDecor
-                      corner='top-right'
-                      size={150}
-                      opacity={0.18}
-                    />
-                    <SpiderWebDecor
-                      corner='bottom-left'
-                      size={150}
-                      opacity={0.18}
-                    />
-                    <LeafBackWatermark>PEDRO VIDAL #01</LeafBackWatermark>
-                  </LeafBack>
-                </FlipLeaf3D>
-              </>
+            {nextSection && (
+              <CornerPeelButton
+                type='button'
+                aria-label={t('comicNav.nextPage')}
+                title={t('comicNav.nextPage')}
+                onClick={() => navigateToSection(nextSection, 'forward')}
+              />
             )}
           </>
         )}
