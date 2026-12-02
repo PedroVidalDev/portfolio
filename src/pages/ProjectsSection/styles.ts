@@ -47,7 +47,14 @@ export const ProjectSpiderAccent = styled(SpiderSticker)`
   left: 14px;
 
   @media (max-width: 1360px) {
-    display: none;
+    left: auto;
+    right: 10px;
+    width: 66px;
+  }
+
+  @media (max-width: 640px) {
+    right: 8px;
+    width: 52px;
   }
 `
 

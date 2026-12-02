@@ -45,7 +45,15 @@ export const SpiderHangingAccent = styled(SpiderSticker)`
   left: 14px;
 
   @media (max-width: 1360px) {
-    display: none;
+    left: auto;
+    right: 10px;
+    width: 68px;
+  }
+
+  @media (max-width: 640px) {
+    right: 18px;
+    top: 4px;
+    width: 54px;
   }
 `
 

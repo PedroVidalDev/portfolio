@@ -44,7 +44,15 @@ export const ExperienceSpiderAccent = styled(SpiderSticker)`
   right: 12px;
 
   @media (max-width: 1380px) {
-    display: none;
+    top: 8px;
+    right: 8px;
+    width: 84px;
+  }
+
+  @media (max-width: 640px) {
+    top: 6px;
+    right: 4px;
+    width: 66px;
   }
 `
 

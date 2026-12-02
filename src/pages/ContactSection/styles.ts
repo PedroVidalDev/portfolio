@@ -43,7 +43,16 @@ export const ContactSpiderAccent = styled(SpiderSticker)`
   right: 12px;
 
   @media (max-width: 1380px) {
-    display: none;
+    bottom: auto;
+    top: 6px;
+    right: 8px;
+    width: 82px;
+  }
+
+  @media (max-width: 640px) {
+    top: 4px;
+    right: 4px;
+    width: 64px;
   }
 `
 
