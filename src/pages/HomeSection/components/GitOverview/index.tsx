@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
-import { GitOverviewContainer, GitOverviewItem } from './styles'
 import { useCountUp } from 'hooks/useCountUp'
+import { GitOverviewContainer, GitOverviewItem, StatTag } from './styles'
 
 export const GitOverview = () => {
   const { t } = useTranslation()
@@ -11,15 +11,20 @@ export const GitOverview = () => {
 
   return (
     <GitOverviewContainer>
-      <GitOverviewItem>
+      <GitOverviewItem $tone='yellow' $rotate={-1.2}>
+        <StatTag>XP</StatTag>
         <strong>{experienceYears}</strong>
         <span>{t('home.gitOverview.experienceYears')}</span>
       </GitOverviewItem>
-      <GitOverviewItem>
+
+      <GitOverviewItem $tone='cyan' $rotate={0.9}>
+        <StatTag>ARC</StatTag>
         <strong>{projects}+</strong>
         <span>{t('home.gitOverview.projects')}</span>
       </GitOverviewItem>
-      <GitOverviewItem>
+
+      <GitOverviewItem $tone='purple' $rotate={-0.8}>
+        <StatTag>PWR</StatTag>
         <strong>{commits}+</strong>
         <span>{t('home.gitOverview.commits')}</span>
       </GitOverviewItem>

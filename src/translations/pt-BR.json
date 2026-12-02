@@ -22,12 +22,28 @@
             "projects": "Projetos",
             "experienceYears": "Anos de Experiência",
             "commits": "Commits"
+        },
+        "comic": {
+            "issueNumber": "EDIÇÃO #01",
+            "seriesTag": "AS AVENTURAS FULLSTACK",
+            "approvedTop": "APROVADO PELO",
+            "approvedBottom": "CÓDIGO LIMPO",
+            "downloadCv": "Baixar CV",
+            "actionCaption": "CLACK! CLACK! DEPLOY EM PRODUÇÃO!",
+            "panelNote": "CLIQUE NO QUADRO PARA ONOMATOPEIAS!",
+            "originTag": "CAPÍTULO 01 • A ORIGEM"
         }
     },
     "experience": {
         "experienceTitle": {
             "part1": "Minha",
             "part2": " Experiência"
+        },
+        "comic": {
+            "pageBadge": "PÁGINA 02",
+            "chapterTag": "CAPÍTULO 02 • ARSENAL & TRAJETÓRIA",
+            "stampTop": "NÍVEL",
+            "stampBottom": "FULLSTACK"
         }
     },
     "skill": {
@@ -46,7 +62,14 @@
         "codeCta": "Ver código",
         "projectCta": "Abrir projeto",
         "prevProject": "Projeto anterior",
-        "nextProject": "Próximo projeto"
+        "nextProject": "Próximo projeto",
+        "comic": {
+            "pageBadge": "PÁGINA 03",
+            "chapterTag": "CAPÍTULO 03 • MISSÕES CONCLUÍDAS",
+            "stampTop": "EDIÇÃO",
+            "stampBottom": "COLECIONADOR",
+            "missionPrefix": "MISSÃO"
+        }
     },
     "contact": {
         "contactTitle": {
@@ -66,7 +89,21 @@
         "successMessage": "Mensagem enviada com sucesso!",
         "errorMessage": "Falha ao enviar a mensagem, por favor tente novamente.",
         "invalidEmail": "Por favor, insira um endereço de e-mail válido.",
-        "requiredFields": "Por favor, preencha todos os campos obrigatórios."
+        "requiredFields": "Por favor, preencha todos os campos obrigatórios.",
+        "comic": {
+            "pageBadge": "PÁGINA 04",
+            "chapterTag": "CAPÍTULO FINAL • SINAL DE CHAMADA",
+            "stampTop": "TRANSMISSÃO",
+            "stampBottom": "AO VIVO",
+            "signalCaption": "SINAL ATIVO! PRONTO PARA A PRÓXIMA MISSÃO!"
+        }
+    },
+    "comicNav": {
+        "page": "PÁGINA",
+        "prevPage": "PÁGINA ANTERIOR",
+        "nextPage": "PRÓXIMA PÁGINA",
+        "backToCover": "VOLTAR À CAPA",
+        "flipHint": "USE AS SETAS ← → OU CLIQUE PARA VIRAR A PÁGINA"
     },
     "footer": {
         "footerText": "Todos os direitos reservados."

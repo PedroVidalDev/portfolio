@@ -1,141 +1,121 @@
-import styled, { css } from 'styled-components'
+import styled from 'styled-components'
 
 export const SkillsItemsContainer = styled.div`
   display: flex;
   flex-direction: column;
-
+  gap: 28px;
   width: 100%;
-
-  gap: 32px;
-
-  animation: fadeIn 0.5s ease-in-out;
 `
 
 export const SkillsTopicContainer = styled.div`
   display: flex;
   flex-direction: column;
-
-  width: 100%;
-
   gap: 16px;
 `
 
-export const SkillTitle = styled.h3`
-  ${({ theme }) => css`
-    font-size: ${theme.FONT_SIZE.LARGE};
-    color: ${theme.COLORS.GRAY_0};
+export const SkillTitle = styled.h4`
+  width: fit-content;
+  padding: 5px 14px;
 
-    @media (max-width: 1500px) {
-      font-size: ${theme.FONT_SIZE.MEDIUM};
-    }
-  `}
+  background: ${({ theme }) => theme.COLORS.COMIC_INK};
+  color: ${({ theme }) => theme.COLORS.COMIC_YELLOW};
+
+  font-family: ${({ theme }) => theme.FONTS.COMIC_DISPLAY};
+  font-size: 22px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  line-height: 1.1;
+
+  border: 3px solid ${({ theme }) => theme.COLORS.COMIC_INK};
+  box-shadow: 4px 4px 0 ${({ theme }) => theme.COLORS.COMIC_PURPLE};
+  transform: rotate(-0.8deg);
 `
 
 export const SkillsTopicItems = styled.div`
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
   gap: 14px;
 `
 
 export const SkillItem = styled.div`
   display: flex;
-  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
 
-  min-height: 210px;
-  padding: 18px;
-  gap: 16px;
+  padding: 14px;
 
-  border-radius: 22px;
-  border: 1px solid ${({ theme }) => theme.COLORS.PRIMARY_SURFACE};
-  background:
-    radial-gradient(
-      circle at top right,
-      rgba(51, 209, 220, 0.08) 0%,
-      transparent 36%
-    ),
-    linear-gradient(
-      160deg,
-      rgba(21, 16, 41, 0.88) 0%,
-      rgba(12, 9, 27, 0.94) 100%
-    );
-
-  img {
-    width: 36px;
-    height: 36px;
-    object-fit: contain;
-  }
-
-  svg {
-    width: 36px !important;
-    height: 36px !important;
-  }
+  background: ${({ theme }) => theme.COLORS.COMIC_PAPER};
+  border: 3.5px solid ${({ theme }) => theme.COLORS.COMIC_INK};
+  box-shadow: 4px 4px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
 
   transition:
-    transform 0.2s ease-in-out,
-    border-color 0.2s ease-in-out,
-    box-shadow 0.2s ease-in-out;
+    transform 0.14s ease,
+    box-shadow 0.14s ease,
+    background-color 0.14s ease;
 
   &:hover {
-    transform: translateY(-3px);
-    border-color: ${({ theme }) => theme.COLORS.ACCENT_WARM_SURFACE};
-    box-shadow: 0 16px 32px rgba(255, 122, 26, 0.12);
-  }
-
-  @media (max-width: 925px) {
-    min-height: unset;
+    background: ${({ theme }) => theme.COLORS.COMIC_YELLOW_BRIGHT};
+    transform: translate(-2px, -2px) rotate(-0.8deg);
+    box-shadow: 6px 6px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
   }
 `
 
 export const SkillIconFrame = styled.div`
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 
-  width: 64px;
-  height: 64px;
+  width: 52px;
+  height: 52px;
+  padding: 8px;
 
-  border-radius: 18px;
-  border: 1px solid ${({ theme }) => theme.COLORS.ACCENT_COOL_SURFACE};
-  background: rgba(51, 209, 220, 0.08);
+  background: ${({ theme }) => theme.COLORS.COMIC_INK};
+  border: 3px solid ${({ theme }) => theme.COLORS.COMIC_INK};
+  box-shadow: 3px 3px 0 ${({ theme }) => theme.COLORS.COMIC_PURPLE};
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
 `
 
 export const SkillMeta = styled.div`
   display: flex;
   flex-direction: column;
-
-  gap: 8px;
+  gap: 3px;
+  min-width: 0;
 `
 
 export const SkillType = styled.span`
-  ${({ theme }) => css`
-    font-family: ${theme.FONTS.PRIMARY};
-    font-size: ${theme.FONT_SIZE.XSMALL};
-    color: ${theme.COLORS.ACCENT_COOL_SOFT};
-    font-weight: ${theme.FONT_WEIGHT.BOLD};
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-  `}
+  width: fit-content;
+  padding: 1px 6px;
+
+  background: ${({ theme }) => theme.COLORS.COMIC_CYAN};
+  color: ${({ theme }) => theme.COLORS.COMIC_INK};
+
+  font-family: ${({ theme }) => theme.FONTS.COMIC_BODY};
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+
+  border: 2px solid ${({ theme }) => theme.COLORS.COMIC_INK};
 `
 
-export const SkillName = styled.h4`
-  ${({ theme }) => css`
-    font-family: ${theme.FONTS.PRIMARY};
-    font-size: ${theme.FONT_SIZE.LARGE};
-    color: ${theme.COLORS.GRAY_0};
-    font-weight: ${theme.FONT_WEIGHT.MEDIUM};
-  `}
+export const SkillName = styled.strong`
+  font-family: ${({ theme }) => theme.FONTS.COMIC_DISPLAY};
+  font-size: 22px;
+  letter-spacing: 0.04em;
+  line-height: 1.05;
+  color: ${({ theme }) => theme.COLORS.COMIC_INK};
+  text-transform: uppercase;
 `
 
 export const SkillDescription = styled.p`
-  ${({ theme }) => css`
-    font-family: ${theme.FONTS.PRIMARY};
-    font-size: ${theme.FONT_SIZE.SMALL};
-    color: ${theme.COLORS.GRAY_350};
-    line-height: 1.75;
-
-    @media (max-width: 1333px) {
-      font-size: ${theme.FONT_SIZE.XSMALL};
-    }
-  `}
+  font-family: ${({ theme }) => theme.FONTS.COMIC_BODY};
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: ${({ theme }) => theme.COLORS.COMIC_INK};
 `

@@ -2,13 +2,13 @@ import emailjs from '@emailjs/browser'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { Button } from 'components/Button'
+import ContactSignalPanel from 'assets/comic/contact-signal-panel.png'
+import { ComicBurst } from 'components/ComicBurst'
 import { Icon } from 'components/Icon'
-import { Title } from 'components/Title/styles'
 import { useLanguageContext } from 'contexts/LanguageContext'
+import { toastEmmiter } from 'utils/toast'
 
 import {
-  CONTACT_ALTERNATIVE_DESCRIPTION,
   CONTACT_ALTERNATIVE_EYEBROW,
   CONTACT_ALTERNATIVE_TITLE,
   CONTACT_FORM_DESCRIPTION,
@@ -19,21 +19,24 @@ import {
   CONTACT_MESSAGE_HINT,
 } from './consts'
 import {
-  ContactForm,
-  ContactFieldsGrid,
+  ContactBurstAnchor,
+  ContactChapterTag,
+  ContactComicTitle,
+  ContactContentGrid,
+  ContactEyebrow,
   ContactField,
   ContactFieldLabel,
+  ContactFieldsGrid,
+  ContactForm,
   ContactFormFooter,
   ContactFormHeader,
   ContactFormNote,
   ContactFormPanel,
-  ContactContentGrid,
-  ContactEyebrow,
-  ContactHero,
-  ContactInfoHeader,
+  ContactHeaderRow,
   ContactInfoPanel,
   ContactInput,
-  ContactIntro,
+  ContactIntroBubble,
+  ContactLeftColumn,
   ContactLinkArrow,
   ContactLinkCard,
   ContactLinkCopy,
@@ -42,17 +45,29 @@ import {
   ContactLinkLabel,
   ContactLinkMeta,
   ContactLinksList,
+  ContactMastheadLeft,
+  ContactMastheadStrip,
+  ContactPageBadge,
+  ContactPageSheet,
   ContactPanelDescription,
   ContactPanelTitle,
   ContactSectionContainer,
+  ContactSignalCaption,
+  ContactSignalCard,
+  ContactSignalImage,
+  ContactStamp,
+  ContactSubmitButton,
   ContactTextarea,
 } from './styles'
-import { toastEmmiter } from 'utils/toast'
+
+const SIGNAL_WORDS = ['PING!', 'SEND!', 'RING!', 'BEEP!']
 
 export const ContactSection = () => {
   const { t } = useTranslation()
   const { currentLang } = useLanguageContext()
   const lang = currentLang as 'en' | 'pt'
+
+  const [signalIndex, setSignalIndex] = useState(0)
   const [formData, setFormData] = useState({
     name: '',
     subject: '',
@@ -114,7 +129,7 @@ export const ContactSection = () => {
         publicKey: PUBLIC_KEY,
       })
       .then(
-        (_response) => {
+        () => {
           toastEmmiter(t('contact.successMessage'), 'success')
           setFormData({
             name: '',
@@ -124,7 +139,7 @@ export const ContactSection = () => {
             message: '',
           })
         },
-        (_err) => {
+        () => {
           toastEmmiter(t('contact.errorMessage'), 'error')
         },
       )
@@ -132,154 +147,191 @@ export const ContactSection = () => {
 
   return (
     <ContactSectionContainer id='contact'>
-      <ContactHero>
-        <Title>
-          <span>{t('contact.contactTitle.part1')}</span>
-          {t('contact.contactTitle.part2')}
-          {t('contact.contactTitle.part3')}
-        </Title>
-        <ContactIntro>{t('contact.contactText')}</ContactIntro>
-      </ContactHero>
+      <ContactPageSheet>
+        <ContactMastheadStrip>
+          <ContactMastheadLeft>
+            <ContactPageBadge>{t('contact.comic.pageBadge')}</ContactPageBadge>
+            <ContactChapterTag>
+              {t('contact.comic.chapterTag')}
+            </ContactChapterTag>
+          </ContactMastheadLeft>
 
-      <ContactContentGrid>
-        <ContactInfoPanel>
-          <ContactInfoHeader>
-            <ContactEyebrow>{CONTACT_ALTERNATIVE_EYEBROW[lang]}</ContactEyebrow>
-            <ContactPanelTitle>
-              {CONTACT_ALTERNATIVE_TITLE[lang]}
-            </ContactPanelTitle>
-            <ContactPanelDescription>
-              {CONTACT_ALTERNATIVE_DESCRIPTION[lang]}
-            </ContactPanelDescription>
-          </ContactInfoHeader>
+          <ContactStamp>
+            <span>{t('contact.comic.stampTop')}</span>
+            <strong>{t('contact.comic.stampBottom')}</strong>
+          </ContactStamp>
+        </ContactMastheadStrip>
 
-          <ContactLinksList>
-            {CONTACT_LINKS.map((link) => (
-              <ContactLinkCard
-                key={link.label}
-                href={link.href}
-                target='_blank'
-                rel='noreferrer'
-                $tone={link.tone}
-              >
-                <ContactLinkMeta>
-                  <ContactLinkIcon $tone={link.tone}>
-                    <Icon name={link.iconName} size={20} color={link.tone} />
-                  </ContactLinkIcon>
+        <ContactHeaderRow>
+          <ContactComicTitle>
+            <span>{t('contact.contactTitle.part1')}</span>
+            {t('contact.contactTitle.part2')}
+            {t('contact.contactTitle.part3')}!
+          </ContactComicTitle>
+          <ContactIntroBubble>{t('contact.contactText')}</ContactIntroBubble>
+        </ContactHeaderRow>
 
-                  <ContactLinkCopy>
-                    <ContactLinkLabel>{link.label}</ContactLinkLabel>
-                    <ContactLinkDescription>
-                      {link.description[lang]}
-                    </ContactLinkDescription>
-                  </ContactLinkCopy>
-                </ContactLinkMeta>
-
-                <ContactLinkArrow $tone={link.tone}>
-                  <Icon name='FaArrowRight' size={14} color={link.tone} />
-                </ContactLinkArrow>
-              </ContactLinkCard>
-            ))}
-          </ContactLinksList>
-        </ContactInfoPanel>
-
-        <ContactFormPanel>
-          <ContactFormHeader>
-            <ContactEyebrow>{CONTACT_FORM_EYEBROW[lang]}</ContactEyebrow>
-            <ContactPanelTitle>{CONTACT_FORM_TITLE[lang]}</ContactPanelTitle>
-            <ContactPanelDescription>
-              {CONTACT_FORM_DESCRIPTION[lang]}
-            </ContactPanelDescription>
-          </ContactFormHeader>
-
-          <ContactForm onSubmit={handleSubmit}>
-            <ContactFieldsGrid>
-              <ContactField>
-                <ContactFieldLabel htmlFor='contact-name'>
-                  {t('contact.inputs.name')}
-                </ContactFieldLabel>
-                <ContactInput
-                  id='contact-name'
-                  type='text'
-                  name='name'
-                  autoComplete='name'
-                  value={formData.name}
-                  onChange={handleInputChange}
-                />
-              </ContactField>
-
-              <ContactField>
-                <ContactFieldLabel htmlFor='contact-subject'>
-                  {t('contact.inputs.subject')}
-                </ContactFieldLabel>
-                <ContactInput
-                  id='contact-subject'
-                  type='text'
-                  name='subject'
-                  autoComplete='off'
-                  value={formData.subject}
-                  onChange={handleInputChange}
-                />
-              </ContactField>
-            </ContactFieldsGrid>
-
-            <ContactFieldsGrid>
-              <ContactField>
-                <ContactFieldLabel htmlFor='contact-email'>
-                  {t('contact.inputs.email')}
-                </ContactFieldLabel>
-                <ContactInput
-                  id='contact-email'
-                  type='email'
-                  name='email'
-                  autoComplete='email'
-                  value={formData.email}
-                  onChange={handleInputChange}
-                />
-              </ContactField>
-
-              <ContactField>
-                <ContactFieldLabel htmlFor='contact-phone'>
-                  {t('contact.inputs.phone')}
-                </ContactFieldLabel>
-                <ContactInput
-                  id='contact-phone'
-                  type='text'
-                  name='phone'
-                  autoComplete='tel'
-                  value={formData.phone}
-                  onChange={handleInputChange}
-                />
-              </ContactField>
-            </ContactFieldsGrid>
-
-            <ContactField>
-              <ContactFieldLabel htmlFor='contact-message'>
-                {t('contact.inputs.message')}
-              </ContactFieldLabel>
-              <ContactTextarea
-                id='contact-message'
-                name='message'
-                rows={8}
-                placeholder={CONTACT_MESSAGE_HINT[lang]}
-                value={formData.message}
-                onChange={handleInputChange}
+        <ContactContentGrid>
+          <ContactLeftColumn>
+            <ContactSignalCard>
+              <ContactSignalCaption>
+                {t('contact.comic.signalCaption')}
+              </ContactSignalCaption>
+              <ContactSignalImage
+                src={ContactSignalPanel}
+                alt='Comic signal beacon calling Pedro Vidal'
               />
-            </ContactField>
+              <ContactBurstAnchor>
+                <ComicBurst
+                  text={SIGNAL_WORDS[signalIndex % SIGNAL_WORDS.length]}
+                  variant='yellow'
+                  rotation={10}
+                  size='sm'
+                  onClick={() => setSignalIndex((prev) => prev + 1)}
+                />
+              </ContactBurstAnchor>
+            </ContactSignalCard>
 
-            <ContactFormFooter>
-              <ContactFormNote>{CONTACT_FORM_NOTE[lang]}</ContactFormNote>
-              <Button
-                label={t('contact.contactButton')}
-                type='primary'
-                color='ACCENT_WARM'
-                icon='FaPaperPlane'
-                onClick={() => handleSubmit()}
-              />
-            </ContactFormFooter>
-          </ContactForm>
-        </ContactFormPanel>
-      </ContactContentGrid>
+            <ContactInfoPanel>
+              <div>
+                <ContactEyebrow>
+                  {CONTACT_ALTERNATIVE_EYEBROW[lang]}
+                </ContactEyebrow>
+                <ContactPanelTitle>
+                  {CONTACT_ALTERNATIVE_TITLE[lang]}
+                </ContactPanelTitle>
+              </div>
+
+              <ContactLinksList>
+                {CONTACT_LINKS.map((link) => (
+                  <ContactLinkCard
+                    key={link.label}
+                    href={link.href}
+                    target='_blank'
+                    rel='noreferrer'
+                    $tone={link.tone}
+                  >
+                    <ContactLinkMeta>
+                      <ContactLinkIcon $tone={link.tone}>
+                        <Icon
+                          name={link.iconName}
+                          size={18}
+                          color='COMIC_INK'
+                        />
+                      </ContactLinkIcon>
+
+                      <ContactLinkCopy>
+                        <ContactLinkLabel>{link.label}</ContactLinkLabel>
+                        <ContactLinkDescription>
+                          {link.description[lang]}
+                        </ContactLinkDescription>
+                      </ContactLinkCopy>
+                    </ContactLinkMeta>
+
+                    <ContactLinkArrow>
+                      <Icon name='FaArrowRight' size={14} color='COMIC_INK' />
+                    </ContactLinkArrow>
+                  </ContactLinkCard>
+                ))}
+              </ContactLinksList>
+            </ContactInfoPanel>
+          </ContactLeftColumn>
+
+          <ContactFormPanel>
+            <ContactFormHeader>
+              <ContactEyebrow>{CONTACT_FORM_EYEBROW[lang]}</ContactEyebrow>
+              <ContactPanelTitle>{CONTACT_FORM_TITLE[lang]}</ContactPanelTitle>
+              <ContactPanelDescription>
+                {CONTACT_FORM_DESCRIPTION[lang]}
+              </ContactPanelDescription>
+            </ContactFormHeader>
+
+            <ContactForm onSubmit={handleSubmit}>
+              <ContactFieldsGrid>
+                <ContactField>
+                  <ContactFieldLabel htmlFor='contact-name'>
+                    {t('contact.inputs.name')}
+                  </ContactFieldLabel>
+                  <ContactInput
+                    id='contact-name'
+                    type='text'
+                    name='name'
+                    autoComplete='name'
+                    value={formData.name}
+                    onChange={handleInputChange}
+                  />
+                </ContactField>
+
+                <ContactField>
+                  <ContactFieldLabel htmlFor='contact-subject'>
+                    {t('contact.inputs.subject')}
+                  </ContactFieldLabel>
+                  <ContactInput
+                    id='contact-subject'
+                    type='text'
+                    name='subject'
+                    autoComplete='off'
+                    value={formData.subject}
+                    onChange={handleInputChange}
+                  />
+                </ContactField>
+              </ContactFieldsGrid>
+
+              <ContactFieldsGrid>
+                <ContactField>
+                  <ContactFieldLabel htmlFor='contact-email'>
+                    {t('contact.inputs.email')}
+                  </ContactFieldLabel>
+                  <ContactInput
+                    id='contact-email'
+                    type='email'
+                    name='email'
+                    autoComplete='email'
+                    value={formData.email}
+                    onChange={handleInputChange}
+                  />
+                </ContactField>
+
+                <ContactField>
+                  <ContactFieldLabel htmlFor='contact-phone'>
+                    {t('contact.inputs.phone')}
+                  </ContactFieldLabel>
+                  <ContactInput
+                    id='contact-phone'
+                    type='text'
+                    name='phone'
+                    autoComplete='tel'
+                    value={formData.phone}
+                    onChange={handleInputChange}
+                  />
+                </ContactField>
+              </ContactFieldsGrid>
+
+              <ContactField>
+                <ContactFieldLabel htmlFor='contact-message'>
+                  {t('contact.inputs.message')}
+                </ContactFieldLabel>
+                <ContactTextarea
+                  id='contact-message'
+                  name='message'
+                  rows={3}
+                  placeholder={CONTACT_MESSAGE_HINT[lang]}
+                  value={formData.message}
+                  onChange={handleInputChange}
+                />
+              </ContactField>
+
+              <ContactFormFooter>
+                <ContactFormNote>{CONTACT_FORM_NOTE[lang]}</ContactFormNote>
+                <ContactSubmitButton type='submit'>
+                  <Icon name='FaPaperPlane' color='GRAY_0' size={16} />
+                  <span>{t('contact.contactButton')}</span>
+                </ContactSubmitButton>
+              </ContactFormFooter>
+            </ContactForm>
+          </ContactFormPanel>
+        </ContactContentGrid>
+      </ContactPageSheet>
     </ContactSectionContainer>
   )
 }

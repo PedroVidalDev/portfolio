@@ -1,37 +1,40 @@
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { FaBars, FaXmark } from 'react-icons/fa6'
+
+import { useLanguageContext } from 'contexts/LanguageContext'
 
 import {
   HeaderSectionContainer,
+  IssueTag,
   LanguageSelector,
+  LogoButton,
   MobileMenuIcon,
   Option,
   Options,
   TitleHeader,
 } from './styles'
-import { useLanguageContext } from 'contexts/LanguageContext'
-import { FaBars } from 'react-icons/fa6'
-import { useState } from 'react'
 
 const HEADER_ITEMS = [
   {
     id: 'home',
     labelKey: 'header.option1',
-    tone: 'PRIMARY',
+    tone: 'COMIC_YELLOW',
   },
   {
     id: 'experience',
     labelKey: 'header.option2',
-    tone: 'PRIMARY',
+    tone: 'COMIC_CYAN',
   },
   {
     id: 'projects',
     labelKey: 'header.option4',
-    tone: 'PRIMARY',
+    tone: 'COMIC_RED',
   },
   {
     id: 'contact',
     labelKey: 'header.option5',
-    tone: 'PRIMARY',
+    tone: 'COMIC_PURPLE',
   },
 ] as const
 
@@ -63,17 +66,30 @@ export const HeaderSection = (props: HeaderSectionProps) => {
 
   return (
     <HeaderSectionContainer>
-      <TitleHeader>
-        <span>{t('header.headerTitle.part1')}</span>
-        {t('header.headerTitle.part2')}
-      </TitleHeader>
+      <LogoButton
+        type='button'
+        aria-label='Pedro Vidal Home'
+        onClick={() => handleMenu('home')}
+      >
+        <IssueTag>#01</IssueTag>
+        <TitleHeader>
+          <span>{t('header.headerTitle.part1')}</span>
+          {t('header.headerTitle.part2')}
+        </TitleHeader>
+      </LogoButton>
+
       <MobileMenuIcon
         type='button'
         aria-label='Toggle navigation menu'
         onClick={() => setMenuExpanded(!menuExpanded)}
       >
-        <FaBars size={24} color='#FFFFFF' />
+        {menuExpanded ? (
+          <FaXmark size={20} color='#111111' />
+        ) : (
+          <FaBars size={20} color='#111111' />
+        )}
       </MobileMenuIcon>
+
       <Options $expanded={menuExpanded}>
         {HEADER_ITEMS.map((item) => (
           <Option
@@ -86,7 +102,9 @@ export const HeaderSection = (props: HeaderSectionProps) => {
             {t(item.labelKey)}
           </Option>
         ))}
+
         <LanguageSelector
+          type='button'
           aria-label='Change language'
           $language={currentLang}
           onClick={() => {

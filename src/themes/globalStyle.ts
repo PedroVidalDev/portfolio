@@ -32,13 +32,8 @@ export const GlobalStyle = createGlobalStyle`
         width: 100%;
         min-height: 100vh;
         overflow: hidden;
-        color-scheme: dark;
-        background:
-            radial-gradient(circle at 14% 12%, rgba(123, 77, 255, 0.24), transparent 32%),
-            radial-gradient(circle at 84% 14%, rgba(255, 122, 26, 0.2), transparent 26%),
-            radial-gradient(circle at 55% 52%, rgba(123, 77, 255, 0.08), transparent 42%),
-            linear-gradient(140deg, rgba(255, 122, 26, 0.05) 0%, transparent 38%, rgba(123, 77, 255, 0.08) 100%),
-            linear-gradient(180deg, var(--color-bg-end) 0%, var(--color-bg-start) 100%);
+        color-scheme: light;
+        background: #171422;
     }
 
     #root{
@@ -47,7 +42,8 @@ export const GlobalStyle = createGlobalStyle`
         align-items: stretch;
         justify-content: flex-start;
         width: 100%;
-        min-height: 100vh;
+        height: 100vh;
+        height: 100dvh;
         background: transparent;
         overflow: hidden;
         isolation: isolate;

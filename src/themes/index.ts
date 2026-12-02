@@ -38,9 +38,22 @@ export const themes = {
     GRAY_850: '#7d7d7d',
     GRAY_900: '#12111f',
     GRAY_1000: '#000000',
+
+    COMIC_PAPER: '#fff8e7',
+    COMIC_PAPER_ALT: '#fdf0d5',
+    COMIC_PANEL: '#ffffff',
+    COMIC_INK: '#111111',
+    COMIC_YELLOW: '#ffd43b',
+    COMIC_YELLOW_BRIGHT: '#ffe45e',
+    COMIC_RED: '#ff3b30',
+    COMIC_CYAN: '#00c2ff',
+    COMIC_PURPLE: '#7b4dff',
+    COMIC_GREEN: '#2ee67b',
   },
   FONTS: {
     PRIMARY: "'Poppins', sans-serif",
+    COMIC_DISPLAY: "'Bangers', cursive",
+    COMIC_BODY: "'Comic Neue', 'Poppins', sans-serif",
   },
   FONT_SIZE: {
     XXSMALL: '8px',

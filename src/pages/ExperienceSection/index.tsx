@@ -2,9 +2,8 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import File from 'assets/docs/Pedro Vidal.pdf'
-import { Button } from 'components/Button'
+import { ComicBurst } from 'components/ComicBurst'
 import { Icon } from 'components/Icon'
-import { Title } from 'components/Title/styles'
 import { useLanguageContext } from 'contexts/LanguageContext'
 
 import { RightSection } from './components/RightSection'
@@ -16,12 +15,17 @@ import {
 } from './consts'
 import {
   ExperienceActions,
+  ExperienceBurstAnchor,
+  ExperienceChapterTag,
+  ExperienceComicTitle,
   ExperienceContainer,
   ExperienceContentHeader,
   ExperienceContentPanel,
   ExperienceHero,
   ExperienceHeroCopy,
-  ExperienceIntro,
+  ExperienceIntroBubble,
+  ExperienceMastheadLeft,
+  ExperienceMastheadStrip,
   ExperienceNavigationArrow,
   ExperienceNavigationCard,
   ExperienceNavigationContent,
@@ -32,10 +36,17 @@ import {
   ExperienceNavigationMeta,
   ExperienceNavigationTitle,
   ExperienceNavigationTop,
+  ExperiencePageBadge,
+  ExperiencePageSheet,
   ExperiencePanelDescription,
   ExperiencePanelEyebrow,
   ExperiencePanelTitle,
+  ExperienceResumeButton,
+  ExperienceScrollBody,
+  ExperienceStamp,
 } from './styles'
+
+const TAB_TONES = ['yellow', 'cyan', 'purple'] as const
 
 export const ExperienceSection = () => {
   const { t } = useTranslation()
@@ -45,6 +56,9 @@ export const ExperienceSection = () => {
 
   const [selectedExperienceItem, setSelectedExperienceItem] =
     useState<ExperienceSectionValue>('experience')
+  const [burstWordIndex, setBurstWordIndex] = useState(0)
+
+  const burstWords = ['LEVEL UP!', 'XP +999!', 'STACK!', 'PRO!']
 
   const currentSection =
     EXPERIENCE_SECTIONS.find(
@@ -53,88 +67,130 @@ export const ExperienceSection = () => {
 
   return (
     <ExperienceContainer id='experience'>
-      <ExperienceHero>
-        <ExperienceHeroCopy>
-          <Title>
-            {t('experience.experienceTitle.part1')}{' '}
-            <span>{t('experience.experienceTitle.part2')}</span>
-          </Title>
-          <ExperienceIntro>{EXPERIENCE_SECTION_INTRO[lang]}</ExperienceIntro>
-        </ExperienceHeroCopy>
+      <ExperiencePageSheet>
+        <ExperienceMastheadStrip>
+          <ExperienceMastheadLeft>
+            <ExperiencePageBadge>
+              {t('experience.comic.pageBadge')}
+            </ExperiencePageBadge>
+            <ExperienceChapterTag>
+              {t('experience.comic.chapterTag')}
+            </ExperienceChapterTag>
+          </ExperienceMastheadLeft>
 
-        <ExperienceActions>
-          <Button
-            icon='FaFile'
-            type='primary'
-            label={EXPERIENCE_RESUME_LABEL[lang]}
-            color='ACCENT_WARM'
-            onClick={() => window.open(File, '_blank')}
-          />
-        </ExperienceActions>
-      </ExperienceHero>
+          <ExperienceStamp>
+            <span>{t('experience.comic.stampTop')}</span>
+            <strong>{t('experience.comic.stampBottom')}</strong>
+          </ExperienceStamp>
+        </ExperienceMastheadStrip>
 
-      <ExperienceNavigationGrid>
-        {EXPERIENCE_SECTIONS.map((section, index) => {
-          const isSelected = selectedExperienceItem === section.value
+        <ExperienceHero>
+          <ExperienceHeroCopy>
+            <ExperienceComicTitle>
+              <span>{t('experience.experienceTitle.part1')}</span>{' '}
+              {t('experience.experienceTitle.part2')}!
+            </ExperienceComicTitle>
+            <ExperienceIntroBubble>
+              {EXPERIENCE_SECTION_INTRO[lang]}
+            </ExperienceIntroBubble>
+          </ExperienceHeroCopy>
 
-          return (
-            <ExperienceNavigationCard
-              key={section.value}
+          <ExperienceActions>
+            <ExperienceResumeButton
               type='button'
-              $selected={isSelected}
-              onClick={() => setSelectedExperienceItem(section.value)}
+              onClick={() => window.open(File, '_blank')}
             >
-              <ExperienceNavigationTop>
-                <ExperienceNavigationMeta>
-                  <ExperienceNavigationIndex>
-                    {String(index + 1).padStart(2, '0')}
-                  </ExperienceNavigationIndex>
-                  <ExperienceNavigationIcon $selected={isSelected}>
+              <Icon name='FaFile' color='GRAY_0' size={18} />
+              <span>{EXPERIENCE_RESUME_LABEL[lang]}</span>
+            </ExperienceResumeButton>
+
+            <ExperienceBurstAnchor>
+              <ComicBurst
+                text={burstWords[burstWordIndex % burstWords.length]}
+                variant='yellow'
+                rotation={9}
+                size='md'
+                onClick={() => setBurstWordIndex((prev) => prev + 1)}
+              />
+            </ExperienceBurstAnchor>
+          </ExperienceActions>
+        </ExperienceHero>
+
+        <ExperienceNavigationGrid>
+          {EXPERIENCE_SECTIONS.map((section, index) => {
+            const isSelected = selectedExperienceItem === section.value
+            const tone = TAB_TONES[index % TAB_TONES.length]
+
+            return (
+              <ExperienceNavigationCard
+                key={section.value}
+                type='button'
+                $selected={isSelected}
+                $tone={tone}
+                onClick={() => setSelectedExperienceItem(section.value)}
+              >
+                <ExperienceNavigationTop>
+                  <ExperienceNavigationMeta>
+                    <ExperienceNavigationIndex $selected={isSelected}>
+                      {String(index + 1).padStart(2, '0')}
+                    </ExperienceNavigationIndex>
+                    <ExperienceNavigationIcon $selected={isSelected}>
+                      <Icon
+                        name={section.icon}
+                        size={20}
+                        color={isSelected ? 'COMIC_YELLOW' : 'COMIC_INK'}
+                      />
+                    </ExperienceNavigationIcon>
+                  </ExperienceNavigationMeta>
+
+                  <ExperienceNavigationArrow $selected={isSelected}>
                     <Icon
-                      name={section.icon}
-                      size={22}
-                      color={isSelected ? 'ACCENT_WARM' : 'GRAY_0'}
+                      name='FaArrowRight'
+                      size={14}
+                      color={isSelected ? 'COMIC_INK' : 'COMIC_INK'}
                     />
-                  </ExperienceNavigationIcon>
-                </ExperienceNavigationMeta>
+                  </ExperienceNavigationArrow>
+                </ExperienceNavigationTop>
 
-                <ExperienceNavigationArrow $selected={isSelected}>
-                  <Icon
-                    name='FaArrowRight'
-                    size={14}
-                    color={isSelected ? 'ACCENT_WARM' : 'GRAY_500'}
-                  />
-                </ExperienceNavigationArrow>
-              </ExperienceNavigationTop>
+                <ExperienceNavigationContent>
+                  <ExperienceNavigationTitle
+                    $selected={isSelected}
+                    $tone={tone}
+                  >
+                    {section.title[lang]}
+                  </ExperienceNavigationTitle>
+                  <ExperienceNavigationDescription
+                    $selected={isSelected}
+                    $tone={tone}
+                  >
+                    {section.description[lang]}
+                  </ExperienceNavigationDescription>
+                </ExperienceNavigationContent>
+              </ExperienceNavigationCard>
+            )
+          })}
+        </ExperienceNavigationGrid>
 
-              <ExperienceNavigationContent>
-                <ExperienceNavigationTitle>
-                  {section.title[lang]}
-                </ExperienceNavigationTitle>
-                <ExperienceNavigationDescription>
-                  {section.description[lang]}
-                </ExperienceNavigationDescription>
-              </ExperienceNavigationContent>
-            </ExperienceNavigationCard>
-          )
-        })}
-      </ExperienceNavigationGrid>
+        <ExperienceContentPanel>
+          <ExperienceContentHeader>
+            <div>
+              <ExperiencePanelEyebrow>
+                {currentSection.panelLabel[lang]}
+              </ExperiencePanelEyebrow>
+              <ExperiencePanelTitle>
+                {currentSection.title[lang]}
+              </ExperiencePanelTitle>
+            </div>
+            <ExperiencePanelDescription>
+              {currentSection.panelDescription[lang]}
+            </ExperiencePanelDescription>
+          </ExperienceContentHeader>
 
-      <ExperienceContentPanel>
-        <ExperienceContentHeader>
-          <ExperiencePanelEyebrow>
-            {currentSection.panelLabel[lang]}
-          </ExperiencePanelEyebrow>
-          <ExperiencePanelTitle>
-            {currentSection.title[lang]}
-          </ExperiencePanelTitle>
-          <ExperiencePanelDescription>
-            {currentSection.panelDescription[lang]}
-          </ExperiencePanelDescription>
-        </ExperienceContentHeader>
-
-        <RightSection selectedExperienceItem={selectedExperienceItem} />
-      </ExperienceContentPanel>
+          <ExperienceScrollBody>
+            <RightSection selectedExperienceItem={selectedExperienceItem} />
+          </ExperienceScrollBody>
+        </ExperienceContentPanel>
+      </ExperiencePageSheet>
     </ExperienceContainer>
   )
 }

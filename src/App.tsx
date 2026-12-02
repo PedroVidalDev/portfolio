@@ -19,7 +19,7 @@ function App() {
           newestOnTop={false}
           closeOnClick={false}
           rtl={false}
-          theme='dark'
+          theme='light'
           transition={Bounce}
         />
         <AppRoutes />

@@ -22,12 +22,28 @@
             "projects": "Projects",
             "experienceYears": "Experience Years",
             "commits": "Commits"
+        },
+        "comic": {
+            "issueNumber": "ISSUE #01",
+            "seriesTag": "FULLSTACK ADVENTURES",
+            "approvedTop": "APPROVED BY",
+            "approvedBottom": "CLEAN CODE",
+            "downloadCv": "Download CV",
+            "actionCaption": "CLACK! CLACK! SHIPPED TO PROD!",
+            "panelNote": "CLICK THE PANEL FOR SOUND FX!",
+            "originTag": "CHAPTER 01 • THE ORIGIN"
         }
     },
     "experience": {
         "experienceTitle": {
             "part1": "My",
             "part2": " Experience"
+        },
+        "comic": {
+            "pageBadge": "PAGE 02",
+            "chapterTag": "CHAPTER 02 • ARSENAL & JOURNEY",
+            "stampTop": "CLASS",
+            "stampBottom": "FULLSTACK"
         }
     },
     "skill": {
@@ -46,7 +62,14 @@
         "codeCta": "View code",
         "projectCta": "Open project",
         "prevProject": "Previous project",
-        "nextProject": "Next project"
+        "nextProject": "Next project",
+        "comic": {
+            "pageBadge": "PAGE 03",
+            "chapterTag": "CHAPTER 03 • COMPLETED MISSIONS",
+            "stampTop": "COLLECTOR",
+            "stampBottom": "EDITION",
+            "missionPrefix": "MISSION"
+        }
     },
     "contact": {
         "contactTitle": {
@@ -66,7 +89,21 @@
         "successMessage": "Message sent successfully!",
         "errorMessage": "Failed to send the message, please try again.",
         "invalidEmail": "Please enter a valid email address.",
-        "requiredFields": "Please fill in all required fields."
+        "requiredFields": "Please fill in all required fields.",
+        "comic": {
+            "pageBadge": "PAGE 04",
+            "chapterTag": "FINAL CHAPTER • HERO SIGNAL",
+            "stampTop": "BROADCAST",
+            "stampBottom": "LIVE NOW",
+            "signalCaption": "SIGNAL LIVE! READY FOR THE NEXT MISSION!"
+        }
+    },
+    "comicNav": {
+        "page": "PAGE",
+        "prevPage": "PREVIOUS PAGE",
+        "nextPage": "NEXT PAGE",
+        "backToCover": "BACK TO COVER",
+        "flipHint": "USE ← → KEYS OR CLICK TO FLIP THE PAGE"
     },
     "footer": {
         "footerText": "All rights reserved."

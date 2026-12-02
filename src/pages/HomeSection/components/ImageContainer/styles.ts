@@ -1,116 +1,202 @@
-import styled from 'styled-components'
+import styled, { keyframes } from 'styled-components'
 
-type SocialTone = 'PRIMARY' | 'ACCENT_COOL' | 'ACCENT_WARM'
-
-interface ImageContainerProps {
-  $backgroundImage: string
-}
-
-export const ImageContainerScrap = styled.div`
-  display: flex;
-  align-items: center;
-
-  gap: 24px;
-
-  height: 100%;
-  width: fit-content;
-
-  @media (max-width: 1084px) {
-    height: fit-content;
-    width: 100%;
-
-    flex-direction: column-reverse;
+const popBurst = keyframes`
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.35) rotate(-12deg);
+  }
+  25% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.12) rotate(4deg);
+  }
+  75% {
+    opacity: 1;
+    transform: translate(-50%, -58%) scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -74%) scale(0.88) rotate(6deg);
   }
 `
 
-export const ImageContainer = styled.div<ImageContainerProps>`
-  min-width: clamp(320px, 30vw, 520px);
-  width: clamp(320px, 30vw, 520px);
-  height: clamp(420px, 70vh, 640px);
-
-  border-radius: 24px;
-  border: 1px solid ${({ theme }) => theme.COLORS.PRIMARY_SURFACE};
-  box-shadow:
-    0 24px 60px rgba(0, 0, 0, 0.32),
-    0 0 0 1px rgba(255, 122, 26, 0.08);
-
-  background-image: url(${(props) => props.$backgroundImage});
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
-
-  @media (max-width: 1333px) {
-    width: clamp(360px, 34vw, 440px);
-    min-width: 360px;
-    height: clamp(360px, 58vh, 520px);
-  }
-
-  @media (max-width: 1084px) {
-    width: min(100%, 420px);
-    min-width: min(100%, 420px);
-    height: 420px;
-  }
-
-  @media (max-width: 512px) {
-    height: 340px;
-    min-width: 100%;
-  }
-`
-
-export const ButtonsContainer = styled.div`
+export const ComicArtStage = styled.div`
+  position: relative;
   display: flex;
   flex-direction: column;
-
-  gap: 16px;
-
-  height: 100%;
-
+  align-items: flex-end;
   justify-content: center;
 
-  @media (max-width: 1084px) {
-    flex-direction: row;
+  width: 100%;
+  padding: 10px 16px 26px 10px;
 
-    height: fit-content;
-    max-width: fit-content;
+  @media (max-width: 1024px) {
+    align-items: center;
+    padding: 14px 8px 34px;
   }
 `
 
-export const Social = styled.div<{ $tone: SocialTone }>`
-  display: flex;
+export const HeroPanelFrame = styled.div`
+  position: relative;
+  width: min(100%, 440px, calc(58dvh * 0.8));
+  aspect-ratio: 4 / 5;
 
-  align-items: center;
-  justify-content: center;
+  overflow: hidden;
+  cursor: crosshair;
 
-  border: 2px solid ${({ theme, $tone }) => theme.COLORS[$tone]};
-  border-radius: 100%;
-  background: ${({ theme }) => theme.COLORS.SURFACE_1};
+  background: ${({ theme }) => theme.COLORS.COMIC_INK};
+  border: 5px solid ${({ theme }) => theme.COLORS.COMIC_INK};
+  box-shadow: 9px 9px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+  transform: rotate(1.1deg);
 
-  padding: 12px;
-
-  cursor: pointer;
-
-  transition: 0.35s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 
   &:hover {
-    transform: scale(1.08);
+    transform: rotate(0.4deg) translate(-2px, -2px);
+    box-shadow: 11px 11px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
   }
 
-  svg {
-    transition: 0.5s;
+  @media (max-width: 1024px) {
+    width: min(100%, 400px);
+  }
+`
+
+export const HeroArtImage = styled.img`
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  pointer-events: none;
+`
+
+export const PanelHalftoneOverlay = styled.div`
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(
+    rgba(17, 17, 17, 0.14) 1px,
+    transparent 1px
+  );
+  background-size: 7px 7px;
+  mix-blend-mode: multiply;
+  opacity: 0.45;
+`
+
+export const ClickHintTag = styled.div`
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 3;
+
+  padding: 5px 10px;
+  max-width: 68%;
+
+  background: ${({ theme }) => theme.COLORS.COMIC_YELLOW};
+  color: ${({ theme }) => theme.COLORS.COMIC_INK};
+
+  font-family: ${({ theme }) => theme.FONTS.COMIC_BODY};
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.1;
+
+  border: 3px solid ${({ theme }) => theme.COLORS.COMIC_INK};
+  box-shadow: 3px 3px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+  pointer-events: none;
+`
+
+export const TopBurstAnchor = styled.div`
+  position: absolute;
+  top: -18px;
+  right: -12px;
+  z-index: 6;
+
+  @media (max-width: 1024px) {
+    right: 4px;
+    top: -22px;
   }
 
-  &:hover svg {
-    filter: brightness(1.35)
-      drop-shadow(0px 0px 20px ${({ theme, $tone }) => theme.COLORS[$tone]})
-      drop-shadow(0px 0px 40px ${({ theme, $tone }) => theme.COLORS[$tone]});
+  @media (max-width: 520px) {
+    transform: scale(0.82);
+    transform-origin: top right;
+  }
+`
+
+export const ActionInsetFrame = styled.div`
+  position: absolute;
+  left: -10px;
+  bottom: 0;
+  z-index: 5;
+
+  width: clamp(190px, 48%, 255px);
+
+  background: ${({ theme }) => theme.COLORS.COMIC_PANEL};
+  border: 4px solid ${({ theme }) => theme.COLORS.COMIC_INK};
+  box-shadow: 7px 7px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+  transform: rotate(-3deg);
+
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+
+  &:hover {
+    transform: rotate(-1deg) translate(-2px, -3px);
+    box-shadow: 9px 9px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
   }
 
-  @media (max-width: 1333px) {
-    padding: 8px;
-
-    svg {
-      width: 16px;
-      height: 16px;
-    }
+  @media (max-width: 1024px) {
+    left: 6px;
+    bottom: -4px;
   }
+
+  @media (max-width: 520px) {
+    width: 78%;
+    left: 0;
+  }
+`
+
+export const ActionCaption = styled.div`
+  padding: 5px 10px;
+
+  background: ${({ theme }) => theme.COLORS.COMIC_YELLOW};
+  color: ${({ theme }) => theme.COLORS.COMIC_INK};
+
+  font-family: ${({ theme }) => theme.FONTS.COMIC_DISPLAY};
+  font-size: 16px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.1;
+
+  border-bottom: 3.5px solid ${({ theme }) => theme.COLORS.COMIC_INK};
+`
+
+export const ActionInsetImage = styled.img`
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  user-select: none;
+`
+
+export const BottomBurstAnchor = styled.div`
+  position: absolute;
+  right: -46px;
+  bottom: -30px;
+  z-index: 7;
+
+  @media (max-width: 520px) {
+    right: -28px;
+    bottom: -24px;
+    transform: scale(0.82);
+  }
+`
+
+export const ClickBurstPop = styled.div`
+  position: absolute;
+  z-index: 9;
+  pointer-events: none;
+  animation: ${popBurst} 0.92s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 `

@@ -1,23 +1,23 @@
-import styled, { css } from 'styled-components'
+import styled from 'styled-components'
 
 export const FooterSectionContainer = styled.footer`
   width: 100%;
 
-  background-color: ${({ theme }) => theme.COLORS.SURFACE_0};
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  background-color: ${({ theme }) => theme.COLORS.COMIC_INK};
+  border-top: 4px solid ${({ theme }) => theme.COLORS.COMIC_INK};
 
   display: flex;
   justify-content: center;
   align-items: center;
 
-  padding: 18px 0;
+  padding: 14px 16px;
 
   p {
-    ${({ theme }) => css`
-      font-family: ${theme.FONTS.PRIMARY};
-      font-size: ${theme.FONT_SIZE.SMALL};
-      color: ${theme.COLORS.GRAY_400};
-      font-weight: ${theme.FONT_WEIGHT.MEDIUM};
-    `};
+    font-family: ${({ theme }) => theme.FONTS.COMIC_BODY};
+    font-size: 13px;
+    color: ${({ theme }) => theme.COLORS.COMIC_YELLOW};
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-align: center;
   }
 `
