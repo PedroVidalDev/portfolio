@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 
 import File from 'assets/docs/Pedro Vidal.pdf'
 import { Icon } from 'components/Icon'
+import { FloatingSpiderWeb, SpiderWebDecor } from 'components/SpiderWebDecor'
 import { SOCIALS } from 'constants/socials'
 
 import { GitOverview } from './components/GitOverview'
@@ -29,6 +30,7 @@ import {
   SocialComicButton,
   SocialsRow,
   SpeechBubble,
+  SpiderHangingAccent,
   StoryPanel,
 } from './styles'
 
@@ -39,6 +41,26 @@ export const HomeSection = () => {
 
   return (
     <HomeSectionContainer id='home'>
+      <SpiderWebDecor corner='top-left' size={145} opacity={0.24} />
+      <SpiderWebDecor corner='top-right' size={135} opacity={0.2} />
+      <SpiderWebDecor corner='bottom-left' size={125} opacity={0.18} />
+      <SpiderWebDecor corner='bottom-right' size={140} opacity={0.22} />
+      <FloatingSpiderWeb
+        size={170}
+        opacity={0.13}
+        top='18%'
+        left='48%'
+        rotate={12}
+      />
+      <FloatingSpiderWeb
+        size={130}
+        opacity={0.12}
+        bottom='8%'
+        left='3%'
+        rotate={-18}
+      />
+      <SpiderHangingAccent variant='hanging' width={82} />
+
       <ComicPageSheet>
         <ComicMastheadStrip>
           <MastheadLeft>

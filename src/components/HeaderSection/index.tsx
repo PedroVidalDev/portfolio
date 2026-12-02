@@ -2,9 +2,11 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { FaBars, FaXmark } from 'react-icons/fa6'
 
+import BrandIcon from 'assets/icon.png'
 import { useLanguageContext } from 'contexts/LanguageContext'
 
 import {
+  BrandBadgeIcon,
   HeaderSectionContainer,
   IssueTag,
   LanguageSelector,
@@ -71,6 +73,7 @@ export const HeaderSection = (props: HeaderSectionProps) => {
         aria-label='Pedro Vidal Home'
         onClick={() => handleMenu('home')}
       >
+        <BrandBadgeIcon src={BrandIcon} alt='PV Comic Icon' />
         <IssueTag>#01</IssueTag>
         <TitleHeader>
           <span>{t('header.headerTitle.part1')}</span>

@@ -1,4 +1,5 @@
 import styled, { css } from 'styled-components'
+import { SpiderSticker } from 'components/SpiderSticker'
 
 type TabTone = 'yellow' | 'cyan' | 'purple'
 
@@ -35,6 +36,15 @@ export const ExperienceContainer = styled.section`
     height: auto;
     min-height: 100%;
     padding: 16px 14px 28px;
+  }
+`
+
+export const ExperienceSpiderAccent = styled(SpiderSticker)`
+  top: 52px;
+  right: 12px;
+
+  @media (max-width: 1380px) {
+    display: none;
   }
 `
 

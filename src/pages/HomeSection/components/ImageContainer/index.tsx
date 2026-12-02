@@ -29,12 +29,12 @@ interface FloatingBurst {
 }
 
 const SOUND_FX_POOL: Array<{ text: string; variant: ComicBurstVariant }> = [
+  { text: 'THWIP!', variant: 'red' },
   { text: 'POW!', variant: 'yellow' },
-  { text: 'CODE!', variant: 'red' },
+  { text: 'CODE!', variant: 'purple' },
   { text: 'ZAP!', variant: 'cyan' },
-  { text: 'SHIP IT!', variant: 'purple' },
-  { text: 'BAM!', variant: 'yellow' },
-  { text: 'BOOM!', variant: 'red' },
+  { text: 'SHIP IT!', variant: 'yellow' },
+  { text: 'BAM!', variant: 'red' },
 ]
 
 export const ImageContainer = () => {

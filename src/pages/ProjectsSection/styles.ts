@@ -1,4 +1,5 @@
 import styled, { css, keyframes } from 'styled-components'
+import { SpiderSticker } from 'components/SpiderSticker'
 
 const panelPopIn = keyframes`
   from {
@@ -38,6 +39,15 @@ export const ProjectsContainer = styled.section`
   @media (max-width: 1024px) {
     justify-content: flex-start;
     padding: 16px 14px 28px;
+  }
+`
+
+export const ProjectSpiderAccent = styled(SpiderSticker)`
+  top: 0;
+  left: 14px;
+
+  @media (max-width: 1360px) {
+    display: none;
   }
 `
 

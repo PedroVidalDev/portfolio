@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next'
 import ContactSignalPanel from 'assets/comic/contact-signal-panel.png'
 import { ComicBurst } from 'components/ComicBurst'
 import { Icon } from 'components/Icon'
+import { FloatingSpiderWeb, SpiderWebDecor } from 'components/SpiderWebDecor'
 import { useLanguageContext } from 'contexts/LanguageContext'
 import { toastEmmiter } from 'utils/toast'
 
@@ -55,6 +56,7 @@ import {
   ContactSignalCaption,
   ContactSignalCard,
   ContactSignalImage,
+  ContactSpiderAccent,
   ContactStamp,
   ContactSubmitButton,
   ContactTextarea,
@@ -147,6 +149,26 @@ export const ContactSection = () => {
 
   return (
     <ContactSectionContainer id='contact'>
+      <SpiderWebDecor corner='top-left' size={145} opacity={0.24} />
+      <SpiderWebDecor corner='top-right' size={135} opacity={0.2} />
+      <SpiderWebDecor corner='bottom-left' size={130} opacity={0.18} />
+      <SpiderWebDecor corner='bottom-right' size={145} opacity={0.22} />
+      <FloatingSpiderWeb
+        size={155}
+        opacity={0.13}
+        top='22%'
+        right='3%'
+        rotate={15}
+      />
+      <FloatingSpiderWeb
+        size={135}
+        opacity={0.12}
+        bottom='16%'
+        left='2%'
+        rotate={-12}
+      />
+      <ContactSpiderAccent variant='swing' width={114} flip />
+
       <ContactPageSheet>
         <ContactMastheadStrip>
           <ContactMastheadLeft>

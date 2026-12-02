@@ -48,6 +48,19 @@ export const LogoButton = styled.button`
   }
 `
 
+export const BrandBadgeIcon = styled.img`
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  filter: drop-shadow(2px 2px 0 ${({ theme }) => theme.COLORS.COMIC_INK});
+  transform: rotate(-4deg);
+  transition: transform 0.16s ease;
+
+  ${LogoButton}:hover & {
+    transform: rotate(6deg) scale(1.08);
+  }
+`
+
 export const IssueTag = styled.span`
   display: inline-flex;
   align-items: center;

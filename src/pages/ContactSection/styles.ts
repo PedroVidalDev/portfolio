@@ -1,4 +1,5 @@
 import styled, { css } from 'styled-components'
+import { SpiderSticker } from 'components/SpiderSticker'
 import type { ContactLinkTone } from './consts'
 
 const LINK_TONE_BG: Record<ContactLinkTone, string> = {
@@ -34,6 +35,15 @@ export const ContactSectionContainer = styled.section`
   @media (max-width: 1024px) {
     justify-content: flex-start;
     padding: 16px 14px 28px;
+  }
+`
+
+export const ContactSpiderAccent = styled(SpiderSticker)`
+  bottom: 14px;
+  right: 12px;
+
+  @media (max-width: 1380px) {
+    display: none;
   }
 `
 

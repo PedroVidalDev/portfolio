@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import File from 'assets/docs/Pedro Vidal.pdf'
 import { ComicBurst } from 'components/ComicBurst'
 import { Icon } from 'components/Icon'
+import { FloatingSpiderWeb, SpiderWebDecor } from 'components/SpiderWebDecor'
 import { useLanguageContext } from 'contexts/LanguageContext'
 
 import { RightSection } from './components/RightSection'
@@ -43,6 +44,7 @@ import {
   ExperiencePanelTitle,
   ExperienceResumeButton,
   ExperienceScrollBody,
+  ExperienceSpiderAccent,
   ExperienceStamp,
 } from './styles'
 
@@ -67,6 +69,26 @@ export const ExperienceSection = () => {
 
   return (
     <ExperienceContainer id='experience'>
+      <SpiderWebDecor corner='top-left' size={135} opacity={0.2} />
+      <SpiderWebDecor corner='top-right' size={145} opacity={0.24} />
+      <SpiderWebDecor corner='bottom-left' size={135} opacity={0.2} />
+      <SpiderWebDecor corner='bottom-right' size={130} opacity={0.18} />
+      <FloatingSpiderWeb
+        size={150}
+        opacity={0.12}
+        top='32%'
+        left='2%'
+        rotate={16}
+      />
+      <FloatingSpiderWeb
+        size={140}
+        opacity={0.12}
+        bottom='24%'
+        right='2%'
+        rotate={-14}
+      />
+      <ExperienceSpiderAccent variant='swing' width={118} />
+
       <ExperiencePageSheet>
         <ExperienceMastheadStrip>
           <ExperienceMastheadLeft>

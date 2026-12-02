@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 
 import { ComicBurst, type ComicBurstVariant } from 'components/ComicBurst'
 import { Icon } from 'components/Icon'
+import { FloatingSpiderWeb, SpiderWebDecor } from 'components/SpiderWebDecor'
 import { useLanguageContext } from 'contexts/LanguageContext'
 
 import { PROJECTS_ITEMS } from './consts'
@@ -28,6 +29,7 @@ import {
   ProjectPageSheet,
   ProjectsContainer,
   ProjectShowcase,
+  ProjectSpiderAccent,
   ProjectStamp,
   ProjectTechBadge,
   ProjectTechWrapper,
@@ -69,6 +71,26 @@ export const ProjectsSection = () => {
 
   return (
     <ProjectsContainer id='projects'>
+      <SpiderWebDecor corner='top-left' size={145} opacity={0.24} />
+      <SpiderWebDecor corner='top-right' size={135} opacity={0.2} />
+      <SpiderWebDecor corner='bottom-left' size={130} opacity={0.18} />
+      <SpiderWebDecor corner='bottom-right' size={140} opacity={0.22} />
+      <FloatingSpiderWeb
+        size={160}
+        opacity={0.13}
+        top='14%'
+        right='28%'
+        rotate={-10}
+      />
+      <FloatingSpiderWeb
+        size={135}
+        opacity={0.12}
+        bottom='12%'
+        left='2%'
+        rotate={20}
+      />
+      <ProjectSpiderAccent variant='hanging' width={82} />
+
       <ProjectPageSheet>
         <ProjectMastheadStrip>
           <ProjectMastheadLeft>

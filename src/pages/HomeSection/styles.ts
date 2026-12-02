@@ -1,4 +1,5 @@
 import styled, { css } from 'styled-components'
+import { SpiderSticker } from 'components/SpiderSticker'
 
 type SocialTone = 'yellow' | 'cyan' | 'purple'
 
@@ -35,6 +36,15 @@ export const HomeSectionContainer = styled.section`
 
   @media (max-width: 1024px) {
     padding: 16px 14px 28px;
+  }
+`
+
+export const SpiderHangingAccent = styled(SpiderSticker)`
+  top: 0;
+  left: 14px;
+
+  @media (max-width: 1360px) {
+    display: none;
   }
 `
 
