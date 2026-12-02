@@ -1,6 +1,14 @@
 import styled, { css, keyframes } from 'styled-components'
 
 import { FLIP_DURATION_MS } from './consts'
+import type { PageSlotRole } from './types'
+
+const PAGE_SLOT_Z_INDEX: Record<PageSlotRole, number> = {
+  hidden: 0,
+  active: 5,
+  bottom: 11,
+  top: 13,
+}
 
 const burstFlash = keyframes`
   0% {
@@ -102,10 +110,10 @@ export const SpineShadow = styled.div`
   );
 `
 
-export const BasePageSheet = styled.div`
+export const PageSheetSlot = styled.div<{ $role: PageSlotRole }>`
   position: absolute;
   inset: 0;
-  z-index: 5;
+  z-index: ${({ $role }) => PAGE_SLOT_Z_INDEX[$role]};
 
   display: flex;
   flex-direction: column;
@@ -115,6 +123,9 @@ export const BasePageSheet = styled.div`
   overflow: hidden;
 
   background: ${({ theme }) => theme.COLORS.COMIC_PAPER};
+  visibility: ${({ $role }) => ($role === 'hidden' ? 'hidden' : 'visible')};
+  pointer-events: ${({ $role }) => ($role === 'active' ? 'auto' : 'none')};
+  will-change: ${({ $role }) => ($role === 'top' ? 'clip-path' : 'auto')};
 `
 
 export const CornerPeelButton = styled.button`

@@ -1,9 +1,10 @@
 import {
   type DragEvent,
   type MouseEvent,
-  type PointerEvent,
+  type PointerEvent as ReactPointerEvent,
   type RefObject,
   useCallback,
+  useEffect,
   useRef,
   useState,
 } from 'react'
@@ -31,7 +32,10 @@ import {
   isInteractiveDragBlocker,
   shouldCommitPageDrag,
 } from '../helpers'
-import type { StartInteractiveDragParams } from '../types'
+import type {
+  SettleInteractiveDragParams,
+  StartInteractiveDragParams,
+} from '../types'
 
 interface UseComicBookDragParams {
   stageRef: RefObject<HTMLDivElement | null>
@@ -40,13 +44,7 @@ interface UseComicBookDragParams {
   isFlipping: boolean
   flipHandleRef: RefObject<ComicPageFlipHandle | null>
   startInteractiveDrag: (params: StartInteractiveDragParams) => number
-  commitInteractiveDrag: (
-    sessionId: number,
-    targetSection: HeaderSectionId,
-    direction: FoldDirection,
-  ) => void
-  cancelInteractiveDrag: (sessionId: number) => void
-  handleFlipComplete: (sessionId: number) => void
+  settleInteractiveDrag: (params: SettleInteractiveDragParams) => void
 }
 
 interface ActiveGestureState {
@@ -74,15 +72,14 @@ export const useComicBookDrag = ({
   isFlipping,
   flipHandleRef,
   startInteractiveDrag,
-  commitInteractiveDrag,
-  cancelInteractiveDrag,
-  handleFlipComplete,
+  settleInteractiveDrag,
 }: UseComicBookDragParams) => {
   const [isDragging, setIsDragging] = useState(false)
 
   const gestureRef = useRef<ActiveGestureState | null>(null)
   const liveFrameRef = useRef<FoldControlState | null>(null)
   const suppressNextClickRef = useRef(false)
+  const detachListenersRef = useRef<(() => void) | null>(null)
 
   const releasePointerCaptureSafe = useCallback(
     (pointerId: number) => {
@@ -101,56 +98,82 @@ export const useComicBookDrag = ({
     [stageRef],
   )
 
-  const onPointerDown = useCallback(
-    (event: PointerEvent<HTMLDivElement>) => {
-      if (isFlipping) {
-        return
-      }
-      if (event.pointerType === 'mouse' && event.button !== 0) {
-        return
-      }
-      if (!prevSection && !nextSection) {
-        return
-      }
-      if (isInteractiveDragBlocker(event.target)) {
+  const detachWindowListeners = useCallback(() => {
+    detachListenersRef.current?.()
+    detachListenersRef.current = null
+  }, [])
+
+  const finishGesture = useCallback(
+    (cancelled: boolean) => {
+      const gesture = gestureRef.current
+      if (!gesture) {
         return
       }
 
-      const stage = stageRef.current
-      if (!stage) {
+      gestureRef.current = null
+      detachWindowListeners()
+      releasePointerCaptureSafe(gesture.pointerId)
+
+      if (!gesture.locked || !gesture.direction || !gesture.targetSection) {
         return
       }
 
-      const stageRect = stage.getBoundingClientRect()
-      const startedFromCorner = isCornerPeelHandle(event.target)
+      setIsDragging(false)
+      window.setTimeout(() => {
+        suppressNextClickRef.current = false
+      }, 0)
 
-      gestureRef.current = {
-        pointerId: event.pointerId,
-        startX: event.clientX,
-        startY: event.clientY,
-        lastX: event.clientX,
-        lastTime: performance.now(),
-        velocityX: 0,
-        startedFromCorner,
-        stageRect,
-        dragSpan: computeDragSpan(stageRect.width),
-        smoothedAnchorY: startedFromCorner
-          ? 0.9
-          : computeNormalizedAnchorY(event.clientY, stageRect),
-        locked: false,
-        direction: null,
-        targetSection: null,
-        sessionId: null,
-        dragProgress: 0,
+      const { direction, targetSection, sessionId, dragProgress } = gesture
+      if (sessionId === null) {
+        return
       }
+
+      const isStaleVelocity =
+        performance.now() - gesture.lastTime > DRAG_VELOCITY_STALE_MS
+      const directionalVelocity = isStaleVelocity
+        ? 0
+        : direction === 'forward'
+          ? -gesture.velocityX
+          : gesture.velocityX
+
+      const shouldCommit =
+        !cancelled && shouldCommitPageDrag(dragProgress, directionalVelocity)
+      const currentFoldProgress =
+        direction === 'forward' ? dragProgress : 1 - dragProgress
+      const targetFoldProgress = shouldCommit
+        ? direction === 'forward'
+          ? 1
+          : 0
+        : direction === 'forward'
+          ? 0
+          : 1
+      const remaining = Math.abs(targetFoldProgress - currentFoldProgress)
+      const settleDurationMs = computeSettleDurationMs(
+        remaining,
+        shouldCommit ? directionalVelocity : -directionalVelocity,
+      )
+
+      settleInteractiveDrag({
+        sessionId,
+        targetSection,
+        direction,
+        targetFoldProgress,
+        durationMs: settleDurationMs,
+        committed: shouldCommit,
+      })
     },
-    [isFlipping, nextSection, prevSection, stageRef],
+    [detachWindowListeners, releasePointerCaptureSafe, settleInteractiveDrag],
   )
 
-  const onPointerMove = useCallback(
-    (event: PointerEvent<HTMLDivElement>) => {
+  const handleWindowPointerMove = useCallback(
+    (event: PointerEvent) => {
       const gesture = gestureRef.current
       if (!gesture || gesture.pointerId !== event.pointerId) {
+        return
+      }
+
+      if (event.pointerType === 'mouse' && (event.buttons & 1) === 0) {
+        finishGesture(false)
         return
       }
 
@@ -167,6 +190,7 @@ export const useComicBookDrag = ({
           absDy >= absDx * DRAG_VERTICAL_ABORT_RATIO
         ) {
           gestureRef.current = null
+          detachWindowListeners()
           return
         }
 
@@ -183,6 +207,7 @@ export const useComicBookDrag = ({
 
         if (!targetSection) {
           gestureRef.current = null
+          detachWindowListeners()
           return
         }
 
@@ -197,6 +222,8 @@ export const useComicBookDrag = ({
         const anchorY = gesture.startedFromCorner
           ? 0.9
           : computeNormalizedAnchorY(event.clientY, gesture.stageRect)
+        const initialDt = Math.max(1, now - gesture.lastTime)
+        const initialVelocity = initialDt < 120 ? dx / initialDt : 0
 
         gesture.locked = true
         gesture.direction = direction
@@ -205,7 +232,7 @@ export const useComicBookDrag = ({
         gesture.smoothedAnchorY = anchorY
         gesture.lastX = event.clientX
         gesture.lastTime = now
-        gesture.velocityX = 0
+        gesture.velocityX = initialVelocity
 
         suppressNextClickRef.current = true
         liveFrameRef.current = { foldProgress, anchorY }
@@ -267,108 +294,119 @@ export const useComicBookDrag = ({
       }
       flipHandleRef.current?.setDragFrame(foldProgress, gesture.smoothedAnchorY)
     },
-    [flipHandleRef, nextSection, prevSection, stageRef, startInteractiveDrag],
+    [
+      detachWindowListeners,
+      finishGesture,
+      flipHandleRef,
+      nextSection,
+      prevSection,
+      stageRef,
+      startInteractiveDrag,
+    ],
   )
 
-  const finishDrag = useCallback(
-    (event: PointerEvent<HTMLDivElement>, cancelled: boolean) => {
+  const handleWindowPointerUp = useCallback(
+    (event: PointerEvent) => {
       const gesture = gestureRef.current
       if (!gesture || gesture.pointerId !== event.pointerId) {
         return
       }
+      finishGesture(false)
+    },
+    [finishGesture],
+  )
 
-      gestureRef.current = null
-      releasePointerCaptureSafe(event.pointerId)
+  const handleWindowPointerCancel = useCallback(
+    (event: PointerEvent) => {
+      const gesture = gestureRef.current
+      if (!gesture || gesture.pointerId !== event.pointerId) {
+        return
+      }
+      finishGesture(true)
+    },
+    [finishGesture],
+  )
 
-      if (!gesture.locked || !gesture.direction || !gesture.targetSection) {
+  const handleWindowBlur = useCallback(() => {
+    if (gestureRef.current) {
+      finishGesture(true)
+    }
+  }, [finishGesture])
+
+  useEffect(() => {
+    return () => {
+      detachWindowListeners()
+    }
+  }, [detachWindowListeners])
+
+  const onPointerDown = useCallback(
+    (event: ReactPointerEvent<HTMLDivElement>) => {
+      if (isFlipping) {
+        return
+      }
+      if (event.pointerType === 'mouse' && event.button !== 0) {
+        return
+      }
+      if (!prevSection && !nextSection) {
+        return
+      }
+      if (isInteractiveDragBlocker(event.target)) {
         return
       }
 
-      setIsDragging(false)
-      window.setTimeout(() => {
-        suppressNextClickRef.current = false
-      }, 0)
-
-      const { direction, targetSection, sessionId, dragProgress } = gesture
-      if (sessionId === null) {
+      const stage = stageRef.current
+      if (!stage) {
         return
       }
 
-      const isStaleVelocity =
-        performance.now() - gesture.lastTime > DRAG_VELOCITY_STALE_MS
-      const directionalVelocity = isStaleVelocity
-        ? 0
-        : direction === 'forward'
-          ? -gesture.velocityX
-          : gesture.velocityX
+      detachWindowListeners()
 
-      const shouldCommit =
-        !cancelled && shouldCommitPageDrag(dragProgress, directionalVelocity)
-      const currentFoldProgress =
-        direction === 'forward' ? dragProgress : 1 - dragProgress
-      const targetFoldProgress = shouldCommit
-        ? direction === 'forward'
-          ? 1
-          : 0
-        : direction === 'forward'
-          ? 0
-          : 1
-      const remaining = Math.abs(targetFoldProgress - currentFoldProgress)
-      const settleDurationMs = computeSettleDurationMs(
-        remaining,
-        shouldCommit ? directionalVelocity : -directionalVelocity,
-      )
+      const stageRect = stage.getBoundingClientRect()
+      const startedFromCorner = isCornerPeelHandle(event.target)
 
-      const handle = flipHandleRef.current
+      gestureRef.current = {
+        pointerId: event.pointerId,
+        startX: event.clientX,
+        startY: event.clientY,
+        lastX: event.clientX,
+        lastTime: performance.now(),
+        velocityX: 0,
+        startedFromCorner,
+        stageRect,
+        dragSpan: computeDragSpan(stageRect.width),
+        smoothedAnchorY: startedFromCorner
+          ? 0.9
+          : computeNormalizedAnchorY(event.clientY, stageRect),
+        locked: false,
+        direction: null,
+        targetSection: null,
+        sessionId: null,
+        dragProgress: 0,
+      }
 
-      if (shouldCommit) {
-        commitInteractiveDrag(sessionId, targetSection, direction)
-        if (handle) {
-          handle.animateTo(targetFoldProgress, {
-            durationMs: settleDurationMs,
-            onDone: () => {
-              liveFrameRef.current = null
-              handleFlipComplete(sessionId)
-            },
-          })
-        } else {
-          liveFrameRef.current = null
-          handleFlipComplete(sessionId)
-        }
-      } else if (handle) {
-        handle.animateTo(targetFoldProgress, {
-          durationMs: settleDurationMs,
-          onDone: () => {
-            liveFrameRef.current = null
-            cancelInteractiveDrag(sessionId)
-          },
-        })
-      } else {
-        liveFrameRef.current = null
-        cancelInteractiveDrag(sessionId)
+      window.addEventListener('pointermove', handleWindowPointerMove)
+      window.addEventListener('pointerup', handleWindowPointerUp)
+      window.addEventListener('pointercancel', handleWindowPointerCancel)
+      window.addEventListener('blur', handleWindowBlur)
+
+      detachListenersRef.current = () => {
+        window.removeEventListener('pointermove', handleWindowPointerMove)
+        window.removeEventListener('pointerup', handleWindowPointerUp)
+        window.removeEventListener('pointercancel', handleWindowPointerCancel)
+        window.removeEventListener('blur', handleWindowBlur)
       }
     },
     [
-      cancelInteractiveDrag,
-      commitInteractiveDrag,
-      flipHandleRef,
-      handleFlipComplete,
-      releasePointerCaptureSafe,
+      detachWindowListeners,
+      handleWindowBlur,
+      handleWindowPointerCancel,
+      handleWindowPointerMove,
+      handleWindowPointerUp,
+      isFlipping,
+      nextSection,
+      prevSection,
+      stageRef,
     ],
-  )
-
-  const onPointerUp = useCallback(
-    (event: PointerEvent<HTMLDivElement>) => {
-      finishDrag(event, false)
-    },
-    [finishDrag],
-  )
-
-  const onPointerCancel = useCallback(
-    (event: PointerEvent<HTMLDivElement>) => {
-      finishDrag(event, true)
-    },
-    [finishDrag],
   )
 
   const onClickCapture = useCallback((event: MouseEvent<HTMLDivElement>) => {
@@ -388,9 +426,6 @@ export const useComicBookDrag = ({
     liveFrameRef,
     dragHandlers: {
       onPointerDown,
-      onPointerMove,
-      onPointerUp,
-      onPointerCancel,
       onClickCapture,
       onDragStart,
     },

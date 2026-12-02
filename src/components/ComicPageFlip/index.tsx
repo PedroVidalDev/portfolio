@@ -1,15 +1,11 @@
 import { useComicPageFlip } from './hooks/useComicPageFlip'
-import {
-  BottomPageSlot,
-  FlipLayer,
-  FoldSvgOverlay,
-  TopPageSlot,
-} from './styles'
+import { FlipLayer, FoldSvgOverlay } from './styles'
 import type { ComicPageFlipProps } from './types'
 
 export type {
   ComicPageFlipHandle,
   ComicPageFlipProps,
+  FlipSettleConfig,
   FoldControlState,
   FoldDirection,
 } from './types'
@@ -21,14 +17,13 @@ export const ComicPageFlip = ({
   initialAnchorY,
   liveFrameRef,
   handleRef,
+  settle = null,
   durationMs = 780,
-  topPage,
-  bottomPage,
+  getTopSlot,
   onComplete,
 }: ComicPageFlipProps) => {
   const {
     containerRef,
-    topSlotRef,
     svgRef,
     underPolyRef,
     flapPolyRef,
@@ -47,15 +42,14 @@ export const ComicPageFlip = ({
     initialAnchorY,
     liveFrameRef,
     handleRef,
+    settle,
     durationMs,
+    getTopSlot,
     onComplete,
   })
 
   return (
     <FlipLayer ref={containerRef}>
-      <BottomPageSlot>{bottomPage}</BottomPageSlot>
-      <TopPageSlot ref={topSlotRef}>{topPage}</TopPageSlot>
-
       <FoldSvgOverlay ref={svgRef} aria-hidden='true'>
         <defs>
           <linearGradient

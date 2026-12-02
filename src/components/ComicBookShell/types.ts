@@ -1,5 +1,7 @@
-import type { FoldDirection } from 'components/ComicPageFlip'
+import type { FlipSettleConfig, FoldDirection } from 'components/ComicPageFlip'
 import type { HeaderSectionId } from 'components/HeaderSection'
+
+export type PageSlotRole = 'active' | 'top' | 'bottom' | 'hidden'
 
 export interface FlipSession {
   id: number
@@ -9,7 +11,7 @@ export interface FlipSession {
   mode: 'auto' | 'interactive'
   initialFoldProgress: number
   initialAnchorY: number
-  fromScrollTop: number
+  settle: FlipSettleConfig | null
 }
 
 export interface FlipBurstState {
@@ -22,4 +24,13 @@ export interface StartInteractiveDragParams {
   targetSection: HeaderSectionId
   initialFoldProgress: number
   initialAnchorY: number
+}
+
+export interface SettleInteractiveDragParams {
+  sessionId: number
+  targetSection: HeaderSectionId
+  direction: FoldDirection
+  targetFoldProgress: number
+  durationMs: number
+  committed: boolean
 }

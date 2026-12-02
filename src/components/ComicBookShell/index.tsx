@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useCallback, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { ComicBurst } from 'components/ComicBurst'
@@ -11,10 +11,10 @@ import { HomeSection } from 'pages/HomeSection'
 import { ProjectsSection } from 'pages/ProjectsSection'
 
 import { FLIP_DURATION_MS, PAGE_LABEL_KEYS, PAGE_ORDER } from './consts'
+import { getPageSlotRole } from './helpers'
 import { useComicBookDrag } from './hooks/useComicBookDrag'
 import { useComicBookNavigation } from './hooks/useComicBookNavigation'
 import {
-  BasePageSheet,
   BookStage,
   CornerPeelButton,
   FlipBurstOverlay,
@@ -23,6 +23,7 @@ import {
   PageCenterMeta,
   PageDotsRow,
   PageNumberButton,
+  PageSheetSlot,
   PageTurnBar,
   PortfolioShell,
   SpineShadow,
@@ -45,6 +46,13 @@ const renderSection = (sectionId: HeaderSectionId) => {
 export const ComicBookShell = () => {
   const { t } = useTranslation()
   const stageRef = useRef<HTMLDivElement | null>(null)
+  const pageSlotRefs = useRef<Record<HeaderSectionId, HTMLDivElement | null>>({
+    home: null,
+    experience: null,
+    projects: null,
+    contact: null,
+  })
+
   const {
     currentSection,
     prevSection,
@@ -52,13 +60,11 @@ export const ComicBookShell = () => {
     flipSession,
     burstState,
     isFlipping,
-    activeBodyRef,
-    pendingRestoreScrollRef,
+    pageBodyRefs,
     flipHandleRef,
     navigateToSection,
     startInteractiveDrag,
-    commitInteractiveDrag,
-    cancelInteractiveDrag,
+    settleInteractiveDrag,
     handleFlipComplete,
     clearBurst,
   } = useComicBookNavigation()
@@ -70,15 +76,29 @@ export const ComicBookShell = () => {
     isFlipping,
     flipHandleRef,
     startInteractiveDrag,
-    commitInteractiveDrag,
-    cancelInteractiveDrag,
-    handleFlipComplete,
+    settleInteractiveDrag,
   })
+
+  const topSection = flipSession
+    ? flipSession.direction === 'forward'
+      ? flipSession.fromSection
+      : flipSession.toSection
+    : null
+
+  const bottomSection = flipSession
+    ? flipSession.direction === 'forward'
+      ? flipSession.toSection
+      : flipSession.fromSection
+    : null
+
+  const getTopSlot = useCallback(
+    () => (topSection ? pageSlotRefs.current[topSection] : null),
+    [topSection],
+  )
 
   const renderPageContent = (
     sectionId: HeaderSectionId,
     interactive: boolean,
-    initialScrollTop?: number,
   ) => {
     const pageIndex = PAGE_ORDER.indexOf(sectionId)
     const prevId = pageIndex > 0 ? PAGE_ORDER[pageIndex - 1] : null
@@ -89,21 +109,7 @@ export const ComicBookShell = () => {
       <>
         <PageBody
           ref={(node) => {
-            if (interactive) {
-              activeBodyRef.current = node
-              if (node && pendingRestoreScrollRef.current !== null) {
-                node.scrollTo({
-                  top: pendingRestoreScrollRef.current,
-                  behavior: 'instant',
-                })
-                pendingRestoreScrollRef.current = null
-              }
-            } else if (node && initialScrollTop) {
-              node.scrollTo({
-                top: initialScrollTop,
-                behavior: 'instant',
-              })
-            }
+            pageBodyRefs.current[sectionId] = node
           }}
         >
           {renderSection(sectionId)}
@@ -177,27 +183,6 @@ export const ComicBookShell = () => {
     )
   }
 
-  const topSection = flipSession
-    ? flipSession.direction === 'forward'
-      ? flipSession.fromSection
-      : flipSession.toSection
-    : null
-
-  const bottomSection = flipSession
-    ? flipSession.direction === 'forward'
-      ? flipSession.toSection
-      : flipSession.fromSection
-    : null
-
-  const topScrollTop =
-    flipSession && flipSession.direction === 'forward'
-      ? flipSession.fromScrollTop
-      : 0
-  const bottomScrollTop =
-    flipSession && flipSession.direction === 'backward'
-      ? flipSession.fromScrollTop
-      : 0
-
   return (
     <PortfolioShell>
       <HeaderSection
@@ -213,6 +198,28 @@ export const ComicBookShell = () => {
       >
         <SpineShadow />
 
+        {PAGE_ORDER.map((sectionId) => {
+          const role = getPageSlotRole(
+            sectionId,
+            currentSection,
+            topSection,
+            bottomSection,
+          )
+          return (
+            <PageSheetSlot
+              key={sectionId}
+              ref={(node) => {
+                pageSlotRefs.current[sectionId] = node
+              }}
+              $role={role}
+              aria-hidden={role === 'hidden'}
+              inert={role !== 'active'}
+            >
+              {renderPageContent(sectionId, role === 'active')}
+            </PageSheetSlot>
+          )
+        })}
+
         {flipSession && topSection && bottomSection ? (
           <ComicPageFlip
             key={`fold-${flipSession.id}`}
@@ -222,31 +229,24 @@ export const ComicBookShell = () => {
             initialAnchorY={flipSession.initialAnchorY}
             liveFrameRef={liveFrameRef}
             handleRef={flipHandleRef}
+            settle={flipSession.settle}
             durationMs={FLIP_DURATION_MS}
-            topPage={renderPageContent(topSection, false, topScrollTop)}
-            bottomPage={renderPageContent(
-              bottomSection,
-              false,
-              bottomScrollTop,
-            )}
-            onComplete={() => handleFlipComplete(flipSession.id)}
+            getTopSlot={getTopSlot}
+            onComplete={() => {
+              liveFrameRef.current = null
+              handleFlipComplete(flipSession.id)
+            }}
           />
         ) : (
-          <>
-            <BasePageSheet key={`active-${currentSection}`}>
-              {renderPageContent(currentSection, true)}
-            </BasePageSheet>
-
-            {nextSection && (
-              <CornerPeelButton
-                type='button'
-                data-book-drag-handle='corner'
-                aria-label={t('comicNav.nextPage')}
-                title={t('comicNav.nextPage')}
-                onClick={() => navigateToSection(nextSection, 'forward')}
-              />
-            )}
-          </>
+          nextSection && (
+            <CornerPeelButton
+              type='button'
+              data-book-drag-handle='corner'
+              aria-label={t('comicNav.nextPage')}
+              title={t('comicNav.nextPage')}
+              onClick={() => navigateToSection(nextSection, 'forward')}
+            />
+          )
         )}
 
         {burstState && (

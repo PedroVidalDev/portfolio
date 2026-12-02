@@ -1,4 +1,4 @@
-import type { ReactNode, RefObject } from 'react'
+import type { RefObject } from 'react'
 
 export interface Point2D {
   x: number
@@ -25,15 +25,14 @@ export interface FoldControlState {
   anchorY: number
 }
 
-export interface AnimateToOptions {
-  durationMs?: number
+export interface FlipSettleConfig {
+  targetFoldProgress: number
+  durationMs: number
   targetAnchorY?: number
-  onDone?: () => void
 }
 
 export interface ComicPageFlipHandle {
   setDragFrame: (foldProgress: number, anchorY: number) => void
-  animateTo: (targetFoldProgress: number, options?: AnimateToOptions) => void
 }
 
 export interface ComicPageFlipProps {
@@ -43,8 +42,8 @@ export interface ComicPageFlipProps {
   initialAnchorY?: number
   liveFrameRef?: RefObject<FoldControlState | null>
   handleRef?: RefObject<ComicPageFlipHandle | null>
+  settle?: FlipSettleConfig | null
   durationMs?: number
-  topPage: ReactNode
-  bottomPage: ReactNode
+  getTopSlot: () => HTMLDivElement | null
   onComplete: () => void
 }

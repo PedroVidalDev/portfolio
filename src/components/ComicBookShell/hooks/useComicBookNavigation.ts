@@ -11,6 +11,7 @@ import { getInitialSection } from '../helpers'
 import type {
   FlipBurstState,
   FlipSession,
+  SettleInteractiveDragParams,
   StartInteractiveDragParams,
 } from '../types'
 
@@ -23,8 +24,12 @@ export const useComicBookNavigation = () => {
   const [burstState, setBurstState] = useState<FlipBurstState | null>(null)
 
   const flipIdRef = useRef(0)
-  const activeBodyRef = useRef<HTMLDivElement | null>(null)
-  const pendingRestoreScrollRef = useRef<number | null>(null)
+  const pageBodyRefs = useRef<Record<HeaderSectionId, HTMLDivElement | null>>({
+    home: null,
+    experience: null,
+    projects: null,
+    contact: null,
+  })
   const flipHandleRef = useRef<ComicPageFlipHandle | null>(null)
 
   const clearBurst = useCallback((burstId: number) => {
@@ -48,7 +53,10 @@ export const useComicBookNavigation = () => {
   const navigateToSection = useCallback(
     (targetSection: HeaderSectionId, forcedDirection?: FoldDirection) => {
       if (targetSection === currentSection) {
-        activeBodyRef.current?.scrollTo({ top: 0, behavior: 'smooth' })
+        pageBodyRefs.current[currentSection]?.scrollTo({
+          top: 0,
+          behavior: 'smooth',
+        })
         return
       }
 
@@ -59,8 +67,6 @@ export const useComicBookNavigation = () => {
 
       const nextId = flipIdRef.current + 1
       flipIdRef.current = nextId
-      const fromScrollTop = activeBodyRef.current?.scrollTop ?? 0
-      pendingRestoreScrollRef.current = null
 
       setCurrentSection(targetSection)
       setBurstState({ id: nextId, direction })
@@ -72,7 +78,7 @@ export const useComicBookNavigation = () => {
         mode: 'auto',
         initialFoldProgress: direction === 'forward' ? 0.015 : 0.985,
         initialAnchorY: DEFAULT_AUTO_ANCHOR_Y,
-        fromScrollTop,
+        settle: null,
       })
       window.history.replaceState(null, '', `#${targetSection}`)
     },
@@ -88,8 +94,6 @@ export const useComicBookNavigation = () => {
     }: StartInteractiveDragParams): number => {
       const nextId = flipIdRef.current + 1
       flipIdRef.current = nextId
-      const fromScrollTop = activeBodyRef.current?.scrollTop ?? 0
-      pendingRestoreScrollRef.current = null
 
       setFlipSession({
         id: nextId,
@@ -99,7 +103,7 @@ export const useComicBookNavigation = () => {
         mode: 'interactive',
         initialFoldProgress,
         initialAnchorY,
-        fromScrollTop,
+        settle: null,
       })
 
       return nextId
@@ -107,29 +111,36 @@ export const useComicBookNavigation = () => {
     [currentSection],
   )
 
-  const commitInteractiveDrag = useCallback(
-    (
-      sessionId: number,
-      targetSection: HeaderSectionId,
-      direction: FoldDirection,
-    ) => {
-      pendingRestoreScrollRef.current = null
-      setCurrentSection(targetSection)
-      setBurstState({ id: sessionId, direction })
-      window.history.replaceState(null, '', `#${targetSection}`)
+  const settleInteractiveDrag = useCallback(
+    ({
+      sessionId,
+      targetSection,
+      direction,
+      targetFoldProgress,
+      durationMs,
+      committed,
+    }: SettleInteractiveDragParams) => {
+      if (committed) {
+        setCurrentSection(targetSection)
+        setBurstState({ id: sessionId, direction })
+        window.history.replaceState(null, '', `#${targetSection}`)
+      }
+
+      setFlipSession((current) => {
+        if (!current || current.id !== sessionId) {
+          return current
+        }
+        return {
+          ...current,
+          settle: {
+            targetFoldProgress,
+            durationMs,
+          },
+        }
+      })
     },
     [],
   )
-
-  const cancelInteractiveDrag = useCallback((sessionId: number) => {
-    setFlipSession((current) => {
-      if (!current || current.id !== sessionId) {
-        return current
-      }
-      pendingRestoreScrollRef.current = current.fromScrollTop
-      return null
-    })
-  }, [])
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -170,13 +181,11 @@ export const useComicBookNavigation = () => {
     flipSession,
     burstState,
     isFlipping: flipSession !== null,
-    activeBodyRef,
-    pendingRestoreScrollRef,
+    pageBodyRefs,
     flipHandleRef,
     navigateToSection,
     startInteractiveDrag,
-    commitInteractiveDrag,
-    cancelInteractiveDrag,
+    settleInteractiveDrag,
     handleFlipComplete,
     clearBurst,
   }

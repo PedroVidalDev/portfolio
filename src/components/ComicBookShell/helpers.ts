@@ -12,6 +12,7 @@ import {
   DRAG_WIDTH_RATIO,
   PAGE_ORDER,
 } from './consts'
+import type { PageSlotRole } from './types'
 
 const DRAG_BLOCKER_SELECTOR =
   'input, textarea, select, option, button, a, label, [role="button"], [contenteditable="true"]'
@@ -19,6 +20,25 @@ const DRAG_BLOCKER_SELECTOR =
 export const getInitialSection = (): HeaderSectionId => {
   const hash = window.location.hash.replace('#', '') as HeaderSectionId
   return PAGE_ORDER.includes(hash) ? hash : 'home'
+}
+
+export const getPageSlotRole = (
+  sectionId: HeaderSectionId,
+  currentSection: HeaderSectionId,
+  topSection: HeaderSectionId | null,
+  bottomSection: HeaderSectionId | null,
+): PageSlotRole => {
+  if (topSection && bottomSection) {
+    if (sectionId === topSection) {
+      return 'top'
+    }
+    if (sectionId === bottomSection) {
+      return 'bottom'
+    }
+    return 'hidden'
+  }
+
+  return sectionId === currentSection ? 'active' : 'hidden'
 }
 
 export const isCornerPeelHandle = (target: EventTarget | null): boolean => {
