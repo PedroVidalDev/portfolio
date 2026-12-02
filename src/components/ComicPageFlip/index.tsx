@@ -7,10 +7,20 @@ import {
 } from './styles'
 import type { ComicPageFlipProps } from './types'
 
-export type { ComicPageFlipProps, FoldDirection } from './types'
+export type {
+  ComicPageFlipHandle,
+  ComicPageFlipProps,
+  FoldControlState,
+  FoldDirection,
+} from './types'
 
 export const ComicPageFlip = ({
   direction,
+  mode = 'auto',
+  initialFoldProgress,
+  initialAnchorY,
+  liveFrameRef,
+  handleRef,
   durationMs = 780,
   topPage,
   bottomPage,
@@ -30,7 +40,16 @@ export const ComicPageFlip = ({
     underGradId,
     halftoneId,
     shadowFilterId,
-  } = useComicPageFlip({ direction, durationMs, onComplete })
+  } = useComicPageFlip({
+    direction,
+    mode,
+    initialFoldProgress,
+    initialAnchorY,
+    liveFrameRef,
+    handleRef,
+    durationMs,
+    onComplete,
+  })
 
   return (
     <FlipLayer ref={containerRef}>
@@ -81,7 +100,7 @@ export const ComicPageFlip = ({
           >
             <feDropShadow
               dx='-8'
-              dy='-5'
+              dy='-2'
               stdDeviation='11'
               floodColor='#111111'
               floodOpacity='0.34'

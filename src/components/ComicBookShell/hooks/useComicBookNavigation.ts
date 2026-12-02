@@ -1,24 +1,48 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-import type { FoldDirection } from 'components/ComicPageFlip'
+import type {
+  ComicPageFlipHandle,
+  FoldDirection,
+} from 'components/ComicPageFlip'
 import type { HeaderSectionId } from 'components/HeaderSection'
 
 import { PAGE_ORDER } from '../consts'
 import { getInitialSection } from '../helpers'
+import type {
+  FlipBurstState,
+  FlipSession,
+  StartInteractiveDragParams,
+} from '../types'
+
+const DEFAULT_AUTO_ANCHOR_Y = 0.85
 
 export const useComicBookNavigation = () => {
   const [currentSection, setCurrentSection] =
     useState<HeaderSectionId>(getInitialSection)
-  const [previousSection, setPreviousSection] =
-    useState<HeaderSectionId | null>(null)
-  const [flipDirection, setFlipDirection] = useState<FoldDirection | null>(null)
-  const [flipId, setFlipId] = useState(0)
+  const [flipSession, setFlipSession] = useState<FlipSession | null>(null)
+  const [burstState, setBurstState] = useState<FlipBurstState | null>(null)
 
+  const flipIdRef = useRef(0)
   const activeBodyRef = useRef<HTMLDivElement | null>(null)
+  const pendingRestoreScrollRef = useRef<number | null>(null)
+  const flipHandleRef = useRef<ComicPageFlipHandle | null>(null)
 
-  const handleFlipComplete = useCallback(() => {
-    setPreviousSection(null)
-    setFlipDirection(null)
+  const clearBurst = useCallback((burstId: number) => {
+    setBurstState((current) =>
+      current && current.id === burstId ? null : current,
+    )
+  }, [])
+
+  const handleFlipComplete = useCallback((sessionId?: number) => {
+    setFlipSession((current) => {
+      if (!current) {
+        return null
+      }
+      if (sessionId !== undefined && current.id !== sessionId) {
+        return current
+      }
+      return null
+    })
   }, [])
 
   const navigateToSection = useCallback(
@@ -33,18 +57,79 @@ export const useComicBookNavigation = () => {
       const direction: FoldDirection =
         forcedDirection ?? (toIndex > fromIndex ? 'forward' : 'backward')
 
-      setPreviousSection(currentSection)
-      setCurrentSection(targetSection)
-      setFlipDirection(direction)
-      setFlipId((prev) => prev + 1)
-      window.history.replaceState(null, '', `#${targetSection}`)
+      const nextId = flipIdRef.current + 1
+      flipIdRef.current = nextId
+      const fromScrollTop = activeBodyRef.current?.scrollTop ?? 0
+      pendingRestoreScrollRef.current = null
 
-      if (activeBodyRef.current) {
-        activeBodyRef.current.scrollTop = 0
-      }
+      setCurrentSection(targetSection)
+      setBurstState({ id: nextId, direction })
+      setFlipSession({
+        id: nextId,
+        fromSection: currentSection,
+        toSection: targetSection,
+        direction,
+        mode: 'auto',
+        initialFoldProgress: direction === 'forward' ? 0.015 : 0.985,
+        initialAnchorY: DEFAULT_AUTO_ANCHOR_Y,
+        fromScrollTop,
+      })
+      window.history.replaceState(null, '', `#${targetSection}`)
     },
     [currentSection],
   )
+
+  const startInteractiveDrag = useCallback(
+    ({
+      direction,
+      targetSection,
+      initialFoldProgress,
+      initialAnchorY,
+    }: StartInteractiveDragParams): number => {
+      const nextId = flipIdRef.current + 1
+      flipIdRef.current = nextId
+      const fromScrollTop = activeBodyRef.current?.scrollTop ?? 0
+      pendingRestoreScrollRef.current = null
+
+      setFlipSession({
+        id: nextId,
+        fromSection: currentSection,
+        toSection: targetSection,
+        direction,
+        mode: 'interactive',
+        initialFoldProgress,
+        initialAnchorY,
+        fromScrollTop,
+      })
+
+      return nextId
+    },
+    [currentSection],
+  )
+
+  const commitInteractiveDrag = useCallback(
+    (
+      sessionId: number,
+      targetSection: HeaderSectionId,
+      direction: FoldDirection,
+    ) => {
+      pendingRestoreScrollRef.current = null
+      setCurrentSection(targetSection)
+      setBurstState({ id: sessionId, direction })
+      window.history.replaceState(null, '', `#${targetSection}`)
+    },
+    [],
+  )
+
+  const cancelInteractiveDrag = useCallback((sessionId: number) => {
+    setFlipSession((current) => {
+      if (!current || current.id !== sessionId) {
+        return current
+      }
+      pendingRestoreScrollRef.current = current.fromScrollTop
+      return null
+    })
+  }, [])
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -56,7 +141,7 @@ export const useComicBookNavigation = () => {
           target.tagName === 'SELECT' ||
           target.isContentEditable)
 
-      if (isEditable) {
+      if (isEditable || flipSession?.mode === 'interactive') {
         return
       }
 
@@ -71,20 +156,28 @@ export const useComicBookNavigation = () => {
 
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [currentSection, navigateToSection])
+  }, [currentSection, flipSession?.mode, navigateToSection])
 
   const currentIdx = PAGE_ORDER.indexOf(currentSection)
+  const prevSection = currentIdx > 0 ? PAGE_ORDER[currentIdx - 1] : null
   const nextSection =
     currentIdx < PAGE_ORDER.length - 1 ? PAGE_ORDER[currentIdx + 1] : null
 
   return {
     currentSection,
-    previousSection,
-    flipDirection,
-    flipId,
+    prevSection,
     nextSection,
+    flipSession,
+    burstState,
+    isFlipping: flipSession !== null,
     activeBodyRef,
+    pendingRestoreScrollRef,
+    flipHandleRef,
     navigateToSection,
+    startInteractiveDrag,
+    commitInteractiveDrag,
+    cancelInteractiveDrag,
     handleFlipComplete,
+    clearBurst,
   }
 }

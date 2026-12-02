@@ -1,16 +1,34 @@
-import { useEffect, useId, useRef } from 'react'
+import { type RefObject, useId, useLayoutEffect, useRef } from 'react'
 
-import { computePageFoldFrame, easeInOutCubic } from '../helpers'
-import type { FoldDirection } from '../types'
+import { computePageFoldFrame, easeInOutCubic, easeOutCubic } from '../helpers'
+import type {
+  AnimateToOptions,
+  ComicPageFlipHandle,
+  FlipMode,
+  FoldControlState,
+  FoldDirection,
+} from '../types'
 
 interface UseComicPageFlipParams {
   direction: FoldDirection
+  mode: FlipMode
+  initialFoldProgress?: number
+  initialAnchorY?: number
+  liveFrameRef?: RefObject<FoldControlState | null>
+  handleRef?: RefObject<ComicPageFlipHandle | null>
   durationMs: number
   onComplete: () => void
 }
 
+const DEFAULT_ANCHOR_Y = 0.85
+
 export const useComicPageFlip = ({
   direction,
+  mode,
+  initialFoldProgress,
+  initialAnchorY = DEFAULT_ANCHOR_Y,
+  liveFrameRef,
+  handleRef,
   durationMs,
   onComplete,
 }: UseComicPageFlipParams) => {
@@ -28,7 +46,13 @@ export const useComicPageFlip = ({
   const onCompleteRef = useRef(onComplete)
   onCompleteRef.current = onComplete
 
-  useEffect(() => {
+  const initialFrameRef = useRef<FoldControlState>({
+    foldProgress:
+      initialFoldProgress ?? (direction === 'forward' ? 0.015 : 0.985),
+    anchorY: initialAnchorY,
+  })
+
+  useLayoutEffect(() => {
     const container = containerRef.current
     const topSlot = topSlotRef.current
     const svg = svgRef.current
@@ -40,17 +64,27 @@ export const useComicPageFlip = ({
     const prefersReducedMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)',
     ).matches
-    const totalMs = prefersReducedMotion ? 180 : durationMs
 
-    const rect = container.getBoundingClientRect()
-    const width = Math.max(1, rect.width)
-    const height = Math.max(1, rect.height)
-    svg.setAttribute('viewBox', `0 0 ${width} ${height}`)
+    let width = 1
+    let height = 1
 
-    const applyProgress = (rawProgress: number) => {
-      const eased = easeInOutCubic(rawProgress)
-      const foldProgress = direction === 'forward' ? eased : 1 - eased
-      const frame = computePageFoldFrame(width, height, foldProgress)
+    const syncDimensions = () => {
+      const rect = container.getBoundingClientRect()
+      width = Math.max(1, rect.width)
+      height = Math.max(1, rect.height)
+      svg.setAttribute('viewBox', `0 0 ${width} ${height}`)
+    }
+
+    syncDimensions()
+
+    let currentState: FoldControlState =
+      mode === 'interactive' && liveFrameRef?.current
+        ? { ...liveFrameRef.current }
+        : { ...initialFrameRef.current }
+
+    const applyFoldFrame = (foldProgress: number, anchorY: number) => {
+      currentState = { foldProgress, anchorY }
+      const frame = computePageFoldFrame(width, height, foldProgress, anchorY)
 
       topSlot.style.clipPath = frame.keepClipPath
 
@@ -79,7 +113,10 @@ export const useComicPageFlip = ({
         creaseLineRef.current.setAttribute('y1', frame.creaseLine.y1.toFixed(1))
         creaseLineRef.current.setAttribute('x2', frame.creaseLine.x2.toFixed(1))
         creaseLineRef.current.setAttribute('y2', frame.creaseLine.y2.toFixed(1))
-        creaseLineRef.current.setAttribute('opacity', '0.85')
+        creaseLineRef.current.setAttribute(
+          'opacity',
+          frame.creaseOpacity.toFixed(3),
+        )
       }
       if (flapGradRef.current) {
         flapGradRef.current.setAttribute('x1', frame.flapGrad.x1.toFixed(1))
@@ -95,29 +132,104 @@ export const useComicPageFlip = ({
       }
     }
 
-    applyProgress(0.015)
-
     let rafId = 0
-    const startTime = performance.now()
 
-    const tick = (now: number) => {
-      const elapsed = now - startTime
-      const raw = Math.min(1, elapsed / totalMs)
-      applyProgress(raw)
-
-      if (raw < 1) {
-        rafId = window.requestAnimationFrame(tick)
-      } else {
-        onCompleteRef.current()
+    const cancelActiveRaf = () => {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId)
+        rafId = 0
       }
     }
 
-    rafId = window.requestAnimationFrame(tick)
+    const animateTo = (
+      targetFoldProgress: number,
+      options?: AnimateToOptions,
+    ) => {
+      cancelActiveRaf()
+
+      const fromProgress = currentState.foldProgress
+      const fromAnchorY = currentState.anchorY
+      const toAnchorY = options?.targetAnchorY ?? fromAnchorY
+      const requestedDuration = options?.durationMs ?? 360
+      const totalMs = prefersReducedMotion
+        ? Math.min(160, requestedDuration)
+        : Math.max(16, requestedDuration)
+      const startTime = performance.now()
+
+      const tick = (now: number) => {
+        const raw = Math.min(1, (now - startTime) / totalMs)
+        const eased = easeOutCubic(raw)
+        const nextProgress =
+          fromProgress + (targetFoldProgress - fromProgress) * eased
+        const nextAnchorY = fromAnchorY + (toAnchorY - fromAnchorY) * eased
+
+        applyFoldFrame(nextProgress, nextAnchorY)
+
+        if (raw < 1) {
+          rafId = window.requestAnimationFrame(tick)
+        } else {
+          rafId = 0
+          if (options?.onDone) {
+            options.onDone()
+          } else {
+            onCompleteRef.current()
+          }
+        }
+      }
+
+      rafId = window.requestAnimationFrame(tick)
+    }
+
+    if (handleRef) {
+      handleRef.current = {
+        setDragFrame: (foldProgress: number, anchorY: number) => {
+          cancelActiveRaf()
+          applyFoldFrame(foldProgress, anchorY)
+        },
+        animateTo,
+      }
+    }
+
+    const resizeObserver = new ResizeObserver(() => {
+      syncDimensions()
+      applyFoldFrame(currentState.foldProgress, currentState.anchorY)
+    })
+    resizeObserver.observe(container)
+
+    if (mode === 'interactive') {
+      applyFoldFrame(currentState.foldProgress, currentState.anchorY)
+    } else {
+      const totalMs = prefersReducedMotion ? 180 : durationMs
+      const startProgress = direction === 'forward' ? 0.015 : 0.985
+      applyFoldFrame(startProgress, DEFAULT_ANCHOR_Y)
+
+      const startTime = performance.now()
+
+      const tick = (now: number) => {
+        const raw = Math.min(1, (now - startTime) / totalMs)
+        const eased = easeInOutCubic(raw)
+        const foldProgress = direction === 'forward' ? eased : 1 - eased
+        applyFoldFrame(foldProgress, DEFAULT_ANCHOR_Y)
+
+        if (raw < 1) {
+          rafId = window.requestAnimationFrame(tick)
+        } else {
+          rafId = 0
+          onCompleteRef.current()
+        }
+      }
+
+      rafId = window.requestAnimationFrame(tick)
+    }
 
     return () => {
-      window.cancelAnimationFrame(rafId)
+      cancelActiveRaf()
+      resizeObserver.disconnect()
+      if (handleRef) {
+        handleRef.current = null
+      }
     }
-  }, [direction, durationMs])
+  }, [direction, durationMs, handleRef, liveFrameRef, mode])
 
   return {
     containerRef,

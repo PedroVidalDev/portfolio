@@ -3,6 +3,8 @@ import type { FoldFrameGeometry, Point2D } from './types'
 export const easeInOutCubic = (t: number) =>
   t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
 
+export const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3)
+
 const clipPolygonAgainstHalfPlane = (
   poly: Point2D[],
   nx: number,
@@ -65,8 +67,11 @@ export const computePageFoldFrame = (
   width: number,
   height: number,
   progress: number,
+  anchorY = 0.85,
 ): FoldFrameGeometry => {
   const u = Math.max(0, Math.min(1, progress))
+  const clampedAnchorY = Math.max(0, Math.min(1, anchorY))
+  const yBias = (clampedAnchorY - 0.5) * 2
 
   const rect: Point2D[] = [
     { x: 0, y: 0 },
@@ -75,16 +80,17 @@ export const computePageFoldFrame = (
     { x: 0, y: height },
   ]
 
-  const alphaStart = 0.66
-  const alphaEnd = 0.15
+  const alphaStart = yBias * 0.68
+  const alphaEnd = yBias * 0.14
   const alpha = alphaStart + (alphaEnd - alphaStart) * Math.pow(u, 0.82)
 
   const nx = Math.cos(alpha)
   const ny = Math.sin(alpha)
 
-  const dStart = width * nx + height * ny
-  const dEnd = -0.02 * width
-  const d = dStart + (dEnd - dStart) * u
+  const dMax = Math.max(0, width * nx) + Math.max(0, height * ny)
+  const dMin = Math.min(0, width * nx) + Math.min(0, height * ny)
+  const dEnd = dMin - 0.02 * width
+  const d = dMax + (dEnd - dMax) * u
 
   const keptPoly = clipPolygonAgainstHalfPlane(rect, nx, ny, d, true)
   const peeledPoly = clipPolygonAgainstHalfPlane(rect, nx, ny, d, false)
@@ -97,6 +103,7 @@ export const computePageFoldFrame = (
       creaseLine: { x1: 0, y1: 0, x2: 0, y2: 0 },
       flapGrad: { x1: 0, y1: 0, x2: 1, y2: 0 },
       underGrad: { x1: 0, y1: 0, x2: 1, y2: 0 },
+      creaseOpacity: 0,
       hasFlap: false,
     }
   }
@@ -125,6 +132,20 @@ export const computePageFoldFrame = (
     }
   })
 
+  const flapFullyOffLeft = flapPoly.every((pt) => pt.x <= -2)
+  if (keptPoly.length < 3 && flapFullyOffLeft) {
+    return {
+      keepClipPath: 'polygon(0px 0px, 0px 0px, 0px 0px)',
+      flapPoints: '',
+      shadowStripPoints: '',
+      creaseLine: { x1: 0, y1: 0, x2: 0, y2: 0 },
+      flapGrad: { x1: 0, y1: 0, x2: 1, y2: 0 },
+      underGrad: { x1: 0, y1: 0, x2: 1, y2: 0 },
+      creaseOpacity: 0,
+      hasFlap: false,
+    }
+  }
+
   const c1 = creaseEndpoints[0] ?? peeledPoly[0]
   const c2 =
     creaseEndpoints[creaseEndpoints.length - 1] ??
@@ -143,6 +164,9 @@ export const computePageFoldFrame = (
     d + underShadowDepth,
     true,
   )
+
+  const edgeFade = Math.min(1, Math.min(u, 1 - u) * 18)
+  const creaseOpacity = creaseEndpoints.length >= 2 ? 0.85 * edgeFade : 0
 
   return {
     keepClipPath: toCssPolygon(keptPoly),
@@ -166,6 +190,7 @@ export const computePageFoldFrame = (
       x2: midX + underShadowDepth * nx,
       y2: midY + underShadowDepth * ny,
     },
+    creaseOpacity,
     hasFlap: true,
   }
 }

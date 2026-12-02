@@ -1,3 +1,4 @@
+import { useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { ComicBurst } from 'components/ComicBurst'
@@ -10,6 +11,7 @@ import { HomeSection } from 'pages/HomeSection'
 import { ProjectsSection } from 'pages/ProjectsSection'
 
 import { FLIP_DURATION_MS, PAGE_LABEL_KEYS, PAGE_ORDER } from './consts'
+import { useComicBookDrag } from './hooks/useComicBookDrag'
 import { useComicBookNavigation } from './hooks/useComicBookNavigation'
 import {
   BasePageSheet,
@@ -42,20 +44,41 @@ const renderSection = (sectionId: HeaderSectionId) => {
 
 export const ComicBookShell = () => {
   const { t } = useTranslation()
+  const stageRef = useRef<HTMLDivElement | null>(null)
   const {
     currentSection,
-    previousSection,
-    flipDirection,
-    flipId,
+    prevSection,
     nextSection,
+    flipSession,
+    burstState,
+    isFlipping,
     activeBodyRef,
+    pendingRestoreScrollRef,
+    flipHandleRef,
     navigateToSection,
+    startInteractiveDrag,
+    commitInteractiveDrag,
+    cancelInteractiveDrag,
     handleFlipComplete,
+    clearBurst,
   } = useComicBookNavigation()
+
+  const { isDragging, liveFrameRef, dragHandlers } = useComicBookDrag({
+    stageRef,
+    prevSection,
+    nextSection,
+    isFlipping,
+    flipHandleRef,
+    startInteractiveDrag,
+    commitInteractiveDrag,
+    cancelInteractiveDrag,
+    handleFlipComplete,
+  })
 
   const renderPageContent = (
     sectionId: HeaderSectionId,
     interactive: boolean,
+    initialScrollTop?: number,
   ) => {
     const pageIndex = PAGE_ORDER.indexOf(sectionId)
     const prevId = pageIndex > 0 ? PAGE_ORDER[pageIndex - 1] : null
@@ -64,7 +87,25 @@ export const ComicBookShell = () => {
 
     return (
       <>
-        <PageBody ref={interactive ? activeBodyRef : undefined}>
+        <PageBody
+          ref={(node) => {
+            if (interactive) {
+              activeBodyRef.current = node
+              if (node && pendingRestoreScrollRef.current !== null) {
+                node.scrollTo({
+                  top: pendingRestoreScrollRef.current,
+                  behavior: 'instant',
+                })
+                pendingRestoreScrollRef.current = null
+              }
+            } else if (node && initialScrollTop) {
+              node.scrollTo({
+                top: initialScrollTop,
+                behavior: 'instant',
+              })
+            }
+          }}
+        >
           {renderSection(sectionId)}
         </PageBody>
 
@@ -136,7 +177,26 @@ export const ComicBookShell = () => {
     )
   }
 
-  const isFlipping = flipDirection !== null && previousSection !== null
+  const topSection = flipSession
+    ? flipSession.direction === 'forward'
+      ? flipSession.fromSection
+      : flipSession.toSection
+    : null
+
+  const bottomSection = flipSession
+    ? flipSession.direction === 'forward'
+      ? flipSession.toSection
+      : flipSession.fromSection
+    : null
+
+  const topScrollTop =
+    flipSession && flipSession.direction === 'forward'
+      ? flipSession.fromScrollTop
+      : 0
+  const bottomScrollTop =
+    flipSession && flipSession.direction === 'backward'
+      ? flipSession.fromScrollTop
+      : 0
 
   return (
     <PortfolioShell>
@@ -145,23 +205,31 @@ export const ComicBookShell = () => {
         onNavigate={(sectionId) => navigateToSection(sectionId)}
       />
 
-      <BookStage>
+      <BookStage
+        ref={stageRef}
+        $canDrag={Boolean(prevSection || nextSection)}
+        $isDragging={isDragging}
+        {...dragHandlers}
+      >
         <SpineShadow />
 
-        {isFlipping ? (
+        {flipSession && topSection && bottomSection ? (
           <ComicPageFlip
-            key={`fold-${flipId}`}
-            direction={flipDirection}
+            key={`fold-${flipSession.id}`}
+            direction={flipSession.direction}
+            mode={flipSession.mode}
+            initialFoldProgress={flipSession.initialFoldProgress}
+            initialAnchorY={flipSession.initialAnchorY}
+            liveFrameRef={liveFrameRef}
+            handleRef={flipHandleRef}
             durationMs={FLIP_DURATION_MS}
-            topPage={renderPageContent(
-              flipDirection === 'forward' ? previousSection : currentSection,
-              false,
-            )}
+            topPage={renderPageContent(topSection, false, topScrollTop)}
             bottomPage={renderPageContent(
-              flipDirection === 'forward' ? currentSection : previousSection,
+              bottomSection,
               false,
+              bottomScrollTop,
             )}
-            onComplete={handleFlipComplete}
+            onComplete={() => handleFlipComplete(flipSession.id)}
           />
         ) : (
           <>
@@ -172,6 +240,7 @@ export const ComicBookShell = () => {
             {nextSection && (
               <CornerPeelButton
                 type='button'
+                data-book-drag-handle='corner'
                 aria-label={t('comicNav.nextPage')}
                 title={t('comicNav.nextPage')}
                 onClick={() => navigateToSection(nextSection, 'forward')}
@@ -180,12 +249,15 @@ export const ComicBookShell = () => {
           </>
         )}
 
-        {flipDirection && (
-          <FlipBurstOverlay key={`burst-${flipId}`}>
+        {burstState && (
+          <FlipBurstOverlay
+            key={`burst-${burstState.id}`}
+            onAnimationEnd={() => clearBurst(burstState.id)}
+          >
             <ComicBurst
-              text={flipDirection === 'forward' ? 'THWIP!' : 'WHOOSH!'}
-              variant={flipDirection === 'forward' ? 'red' : 'cyan'}
-              rotation={flipDirection === 'forward' ? 8 : -10}
+              text={burstState.direction === 'forward' ? 'THWIP!' : 'WHOOSH!'}
+              variant={burstState.direction === 'forward' ? 'red' : 'cyan'}
+              rotation={burstState.direction === 'forward' ? 8 : -10}
               size='sm'
             />
           </FlipBurstOverlay>

@@ -34,7 +34,10 @@ export const PortfolioShell = styled.main`
   background: #171422;
 `
 
-export const BookStage = styled.div`
+export const BookStage = styled.div<{
+  $canDrag: boolean
+  $isDragging: boolean
+}>`
   position: relative;
   flex: 1;
   width: 100%;
@@ -42,6 +45,20 @@ export const BookStage = styled.div`
   height: calc(100dvh - 64px);
   overflow: hidden;
   background: ${({ theme }) => theme.COLORS.COMIC_PAPER};
+  touch-action: pan-y;
+  cursor: ${({ $canDrag, $isDragging }) =>
+    $isDragging ? 'grabbing' : $canDrag ? 'grab' : 'default'};
+
+  ${({ $isDragging }) =>
+    $isDragging &&
+    css`
+      user-select: none;
+
+      * {
+        cursor: grabbing !important;
+        user-select: none !important;
+      }
+    `}
 `
 
 export const SpineShadow = styled.div`
@@ -98,7 +115,11 @@ export const CornerPeelButton = styled.button`
   padding: 0;
   border: 0;
   background: transparent;
-  cursor: pointer;
+  cursor: grab;
+
+  &:active {
+    cursor: grabbing;
+  }
 
   transition:
     width 0.22s cubic-bezier(0.22, 1, 0.36, 1),

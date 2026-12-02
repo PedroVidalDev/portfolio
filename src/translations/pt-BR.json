@@ -103,7 +103,7 @@
         "prevPage": "PÁGINA ANTERIOR",
         "nextPage": "PRÓXIMA PÁGINA",
         "backToCover": "VOLTAR À CAPA",
-        "flipHint": "USE AS SETAS ← → OU CLIQUE PARA VIRAR A PÁGINA"
+        "flipHint": "ARRASTE A PÁGINA, USE AS SETAS ← → OU CLIQUE PARA VIRAR"
     },
     "footer": {
         "footerText": "Todos os direitos reservados."

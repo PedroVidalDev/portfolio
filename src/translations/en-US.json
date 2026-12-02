@@ -103,7 +103,7 @@
         "prevPage": "PREVIOUS PAGE",
         "nextPage": "NEXT PAGE",
         "backToCover": "BACK TO COVER",
-        "flipHint": "USE ← → KEYS OR CLICK TO FLIP THE PAGE"
+        "flipHint": "DRAG THE PAGE, USE ← → KEYS OR CLICK TO FLIP"
     },
     "footer": {
         "footerText": "All rights reserved."
