@@ -8,6 +8,7 @@ export interface ThemeContextDataProps {
 export interface ThemeContextDataProvider {
   themeMode: ThemeMode
   isDarkMode: boolean
+  isTransitioning: boolean
   toggleTheme: () => void
   setThemeMode: (mode: ThemeMode) => void
 }
