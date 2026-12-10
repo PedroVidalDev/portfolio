@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 
 import SpiderCoffeeInset from 'assets/comic/spider-coffee-inset.jpg'
 import SpiderCoffeeInsetSymbiote from 'assets/comic/spider-coffee-inset-symbiote.jpg'
-import ProfilePhoto from 'assets/profile-suit.png'
+import ProfilePhoto from 'assets/profile.jpeg'
 import { ComicBurst } from 'components/ComicBurst'
 import { useThemeContext } from 'contexts/ThemeContext'
 
