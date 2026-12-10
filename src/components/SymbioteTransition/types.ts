@@ -14,6 +14,9 @@ export interface TendrilBranch {
   lengthRatio: number
   thicknessRatio: number
   wavePhase: number
+  hasSubBranch: boolean
+  subAttachAt: number
+  subSide: -1 | 1
 }
 
 export interface SymbioteTendril {
@@ -25,6 +28,7 @@ export interface SymbioteTendril {
   waveAmp: number
   waveFreq: number
   wavePhase: number
+  pulseFreq: number
   delay: number
   speed: number
   branches: TendrilBranch[]
@@ -37,4 +41,15 @@ export interface SymbioteDroplet {
   appearAt: number
   driftX: number
   driftY: number
+  isSplatter: boolean
+}
+
+export interface SymbioteBridge {
+  fromIndex: number
+  toIndex: number
+  fromU: number
+  toU: number
+  sag: number
+  thickness: number
+  appearAt: number
 }

@@ -62,7 +62,7 @@ export const useSymbioteTransition = ({
     }
 
     const outImageData = outCtx.createImageData(SIM_WIDTH, SIM_HEIGHT)
-    const { tendrils, droplets } = createSymbioteField(Date.now())
+    const { tendrils, droplets, bridges } = createSymbioteField(Date.now())
 
     const syncDisplaySize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
@@ -92,6 +92,7 @@ export const useSymbioteTransition = ({
         outImageData,
         tendrils,
         droplets,
+        bridges,
         timeline,
       )
 
