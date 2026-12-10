@@ -4,9 +4,9 @@ import { STICKER_TONE_CONFIG } from './consts'
 import type { StickerSlot, StickerTone } from './types'
 
 const SLOT_POSITIONS: Record<StickerSlot, ReturnType<typeof css>> = {
-  'mid-left': css`
-    top: 45%;
-    left: -32px;
+  'top-left': css`
+    top: 14px;
+    left: -28px;
   `,
   'lower-right': css`
     top: 56%;
@@ -62,32 +62,13 @@ export const ComicTapeStrip = styled.span`
   transform: rotate(-4deg);
 `
 
-export const SpiderMaskButton = styled.button`
-  ${ART_STICKER_BASE}
-
-  top: -24px;
-  left: -26px;
-  width: 74px;
-  height: 82px;
-
-  transform: rotate(-12deg);
-
-  &:hover {
-    transform: rotate(-5deg) scale(1.1) translateY(-2px);
-  }
-
-  &:active {
-    transform: rotate(-12deg) scale(0.94);
-  }
-`
-
 export const SpiderSenseButton = styled.button`
   ${ART_STICKER_BASE}
 
-  top: 23%;
+  top: 32%;
   left: -24px;
-  width: 60px;
-  height: 60px;
+  width: 62px;
+  height: 62px;
 
   transform: rotate(-14deg);
 

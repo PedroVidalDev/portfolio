@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 
-import HeroActionInset from 'assets/comic/hero-action-inset.png'
+import SpiderCoffeeInset from 'assets/comic/spider-coffee-inset.jpg'
 import ProfilePhoto from 'assets/profile.jpeg'
 import { ComicBurst } from 'components/ComicBurst'
 
@@ -72,8 +72,8 @@ export const ImageContainer = () => {
       <ActionInsetFrame>
         <ActionCaption>{t('home.comic.actionCaption')}</ActionCaption>
         <ActionInsetImage
-          src={HeroActionInset}
-          alt='Typing fast with comic sparks and coffee'
+          src={SpiderCoffeeInset}
+          alt='Spider-Man holding a cup of coffee and giving a thumbs up'
         />
         <BottomBurstAnchor>
           <ComicBurst

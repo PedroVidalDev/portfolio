@@ -196,8 +196,9 @@ export const ActionCaption = styled.div`
 export const ActionInsetImage = styled.img`
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 2 / 1;
   object-fit: cover;
+  object-position: center;
   user-select: none;
 `
 

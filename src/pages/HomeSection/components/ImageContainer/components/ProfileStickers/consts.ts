@@ -32,9 +32,9 @@ export const PROFILE_STICKERS: ProfileStickerItem[] = [
     label: 'WEB-DEV',
     iconName: 'FaCode',
     tone: 'cyan',
-    slot: 'mid-left',
-    rotation: -8,
-    burstPoint: { x: 96, y: 215 },
+    slot: 'top-left',
+    rotation: -9,
+    burstPoint: { x: 96, y: 92 },
   },
   {
     id: 'fullstack-badge',
@@ -57,7 +57,6 @@ export const PROFILE_STICKERS: ProfileStickerItem[] = [
 ]
 
 export const SPIDER_ART_BURST_POINTS = {
-  mask: { x: 86, y: 76 },
-  sense: { x: 84, y: 158 },
+  sense: { x: 84, y: 175 },
   emblem: { x: 274, y: 162 },
 }
