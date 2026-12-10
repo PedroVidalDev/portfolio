@@ -13,7 +13,7 @@ export const ContactSectionContainer = styled.section`
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
 
   width: 100%;
   min-height: 100%;
@@ -65,6 +65,7 @@ export const ContactPageSheet = styled.div`
 
   width: 100%;
   max-width: 1240px;
+  margin: auto 0;
 `
 
 export const ContactMastheadStrip = styled.div`
@@ -240,9 +241,9 @@ export const ContactSignalCaption = styled.div`
 export const ContactSignalImage = styled.img`
   display: block;
   width: 100%;
-  height: clamp(165px, 23dvh, 215px);
+  height: clamp(205px, 27dvh, 255px);
   object-fit: cover;
-  object-position: 50% 35%;
+  object-position: 50% 45.5%;
 `
 
 export const ContactBurstAnchor = styled.div`
