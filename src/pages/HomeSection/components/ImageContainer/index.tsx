@@ -1,9 +1,10 @@
 import { useTranslation } from 'react-i18next'
 
 import HeroActionInset from 'assets/comic/hero-action-inset.png'
-import HeroDevPanel from 'assets/comic/hero-dev-panel.png'
+import ProfilePhoto from 'assets/profile.jpeg'
 import { ComicBurst } from 'components/ComicBurst'
 
+import { ProfileStickers } from './components/ProfileStickers'
 import { useImageContainer } from './hooks/useImageContainer'
 import {
   ActionCaption,
@@ -14,8 +15,10 @@ import {
   ClickHintTag,
   ComicArtStage,
   HeroArtImage,
+  HeroFrameWrap,
   HeroPanelFrame,
   PanelHalftoneOverlay,
+  PhotoViewport,
   TopBurstAnchor,
 } from './styles'
 
@@ -25,38 +28,44 @@ export const ImageContainer = () => {
 
   return (
     <ComicArtStage>
-      <HeroPanelFrame onClick={handlePanelClick}>
-        <HeroArtImage
-          src={HeroDevPanel}
-          alt='Pedro Vidal - Software Engineer Comic Illustration'
-        />
-        <PanelHalftoneOverlay />
-        <ClickHintTag>{t('home.comic.panelNote')}</ClickHintTag>
+      <HeroFrameWrap>
+        <ProfileStickers onStickerClick={spawnBurstAt} />
 
-        {bursts.map((burst) => (
-          <ClickBurstPop
-            key={burst.id}
-            style={{ left: `${burst.x}px`, top: `${burst.y}px` }}
-          >
-            <ComicBurst
-              text={burst.text}
-              variant={burst.variant}
-              rotation={burst.rotation}
-              size='sm'
+        <HeroPanelFrame onClick={handlePanelClick}>
+          <PhotoViewport>
+            <HeroArtImage
+              src={ProfilePhoto}
+              alt='Pedro Vidal - Software Engineer'
             />
-          </ClickBurstPop>
-        ))}
-      </HeroPanelFrame>
+            <PanelHalftoneOverlay />
+            <ClickHintTag>{t('home.comic.panelNote')}</ClickHintTag>
 
-      <TopBurstAnchor>
-        <ComicBurst
-          text='CODE!'
-          variant='yellow'
-          rotation={10}
-          size='lg'
-          onClick={() => spawnBurstAt(180, 140)}
-        />
-      </TopBurstAnchor>
+            {bursts.map((burst) => (
+              <ClickBurstPop
+                key={burst.id}
+                style={{ left: `${burst.x}px`, top: `${burst.y}px` }}
+              >
+                <ComicBurst
+                  text={burst.text}
+                  variant={burst.variant}
+                  rotation={burst.rotation}
+                  size='sm'
+                />
+              </ClickBurstPop>
+            ))}
+          </PhotoViewport>
+        </HeroPanelFrame>
+
+        <TopBurstAnchor>
+          <ComicBurst
+            text='CODE!'
+            variant='yellow'
+            rotation={10}
+            size='lg'
+            onClick={() => spawnBurstAt(180, 140)}
+          />
+        </TopBurstAnchor>
+      </HeroFrameWrap>
 
       <ActionInsetFrame>
         <ActionCaption>{t('home.comic.actionCaption')}</ActionCaption>
