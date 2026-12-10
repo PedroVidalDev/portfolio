@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 
-import ContactSignalPanel from 'assets/comic/contact-signal-panel.png'
+import ContactSpiderSwing from 'assets/comic/contact-spider-swing.jpg'
 import { ComicBurst } from 'components/ComicBurst'
 import { FloatingSpiderWeb } from 'components/FloatingSpiderWeb'
 import { Icon } from 'components/Icon'
@@ -124,8 +124,8 @@ export const ContactSection = () => {
                 {t('contact.comic.signalCaption')}
               </ContactSignalCaption>
               <ContactSignalImage
-                src={ContactSignalPanel}
-                alt='Comic signal beacon calling Pedro Vidal'
+                src={ContactSpiderSwing}
+                alt='Spider-Man swinging above the city skyline in front of the sun'
               />
               <ContactBurstAnchor>
                 <ComicBurst

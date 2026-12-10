@@ -240,8 +240,9 @@ export const ContactSignalCaption = styled.div`
 export const ContactSignalImage = styled.img`
   display: block;
   width: 100%;
-  height: clamp(145px, 21dvh, 195px);
+  height: clamp(165px, 23dvh, 215px);
   object-fit: cover;
+  object-position: 50% 35%;
 `
 
 export const ContactBurstAnchor = styled.div`
