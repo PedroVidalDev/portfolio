@@ -1,5 +1,7 @@
 import SpiderPeekingImg from 'assets/comic/spider-peeking.png'
+import SpiderPeekingSymbioteImg from 'assets/comic/spider-peeking-symbiote.png'
 import { Icon } from 'components/Icon'
+import { useThemeContext } from 'contexts/ThemeContext'
 
 import { SpiderEmblemArt } from './components/SpiderEmblemArt'
 import { SpiderSenseArt } from './components/SpiderSenseArt'
@@ -17,6 +19,8 @@ import {
 import type { ProfileStickersProps } from './types'
 
 export const ProfileStickers = ({ onStickerClick }: ProfileStickersProps) => {
+  const { isDarkMode } = useThemeContext()
+
   return (
     <>
       <SpiderPeekingButton
@@ -29,7 +33,11 @@ export const ProfileStickers = ({ onStickerClick }: ProfileStickersProps) => {
           )
         }
       >
-        <img src={SpiderPeekingImg} alt='' aria-hidden='true' />
+        <img
+          src={isDarkMode ? SpiderPeekingSymbioteImg : SpiderPeekingImg}
+          alt=''
+          aria-hidden='true'
+        />
       </SpiderPeekingButton>
 
       <SpiderSenseButton

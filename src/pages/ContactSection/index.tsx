@@ -1,10 +1,12 @@
 import { useTranslation } from 'react-i18next'
 
 import ContactSpiderSwing from 'assets/comic/contact-spider-swing.jpg'
+import ContactSpiderSwingSymbiote from 'assets/comic/contact-spider-swing-symbiote.jpg'
 import { ComicBurst } from 'components/ComicBurst'
 import { FloatingSpiderWeb } from 'components/FloatingSpiderWeb'
 import { Icon } from 'components/Icon'
 import { SpiderWebDecor } from 'components/SpiderWebDecor'
+import { useThemeContext } from 'contexts/ThemeContext'
 
 import {
   CONTACT_ALTERNATIVE_EYEBROW,
@@ -62,6 +64,7 @@ import {
 
 export const ContactSection = () => {
   const { t } = useTranslation()
+  const { isDarkMode } = useThemeContext()
   const {
     lang,
     formData,
@@ -124,8 +127,14 @@ export const ContactSection = () => {
                 {t('contact.comic.signalCaption')}
               </ContactSignalCaption>
               <ContactSignalImage
-                src={ContactSpiderSwing}
-                alt='Spider-Man swinging above the city skyline in front of the sun'
+                src={
+                  isDarkMode ? ContactSpiderSwingSymbiote : ContactSpiderSwing
+                }
+                alt={
+                  isDarkMode
+                    ? 'Symbiote Spider-Man swinging above the New York skyline in front of the full moon'
+                    : 'Spider-Man swinging above the city skyline in front of the sun'
+                }
               />
               <ContactBurstAnchor>
                 <ComicBurst
@@ -162,7 +171,7 @@ export const ContactSection = () => {
                         <Icon
                           name={link.iconName}
                           size={18}
-                          color='COMIC_INK'
+                          color='COMIC_ON_LIGHT'
                         />
                       </ContactLinkIcon>
 

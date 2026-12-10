@@ -1,3 +1,5 @@
+import { useTheme } from 'styled-components'
+
 import { useComicPageFlip } from './hooks/useComicPageFlip'
 import { FlipLayer, FoldSvgOverlay } from './styles'
 import type { ComicPageFlipProps } from './types'
@@ -22,6 +24,7 @@ export const ComicPageFlip = ({
   getTopSlot,
   onComplete,
 }: ComicPageFlipProps) => {
+  const theme = useTheme()
   const {
     containerRef,
     svgRef,
@@ -48,6 +51,8 @@ export const ComicPageFlip = ({
     onComplete,
   })
 
+  const foldStops = theme.PAGE_FLIP.FOLD_STOPS
+
   return (
     <FlipLayer ref={containerRef}>
       <FoldSvgOverlay ref={svgRef} aria-hidden='true'>
@@ -57,10 +62,10 @@ export const ComicPageFlip = ({
             ref={underGradRef}
             gradientUnits='userSpaceOnUse'
           >
-            <stop offset='0%' stopColor='#111111' stopOpacity='0.48' />
-            <stop offset='32%' stopColor='#111111' stopOpacity='0.2' />
-            <stop offset='72%' stopColor='#111111' stopOpacity='0.05' />
-            <stop offset='100%' stopColor='#111111' stopOpacity='0' />
+            <stop offset='0%' stopColor='#05060c' stopOpacity='0.52' />
+            <stop offset='32%' stopColor='#05060c' stopOpacity='0.24' />
+            <stop offset='72%' stopColor='#05060c' stopOpacity='0.06' />
+            <stop offset='100%' stopColor='#05060c' stopOpacity='0' />
           </linearGradient>
 
           <linearGradient
@@ -68,12 +73,12 @@ export const ComicPageFlip = ({
             ref={flapGradRef}
             gradientUnits='userSpaceOnUse'
           >
-            <stop offset='0%' stopColor='#a99878' />
-            <stop offset='7%' stopColor='#dfd0b0' />
-            <stop offset='20%' stopColor='#fffef9' />
-            <stop offset='40%' stopColor='#fbf0d7' />
-            <stop offset='78%' stopColor='#efe0be' />
-            <stop offset='100%' stopColor='#d9c69e' />
+            <stop offset='0%' stopColor={foldStops[0]} />
+            <stop offset='7%' stopColor={foldStops[1]} />
+            <stop offset='20%' stopColor={foldStops[2]} />
+            <stop offset='40%' stopColor={foldStops[3]} />
+            <stop offset='78%' stopColor={foldStops[4]} />
+            <stop offset='100%' stopColor={foldStops[5]} />
           </linearGradient>
 
           <pattern
@@ -82,7 +87,13 @@ export const ComicPageFlip = ({
             height='10'
             patternUnits='userSpaceOnUse'
           >
-            <circle cx='3' cy='3' r='1.15' fill='#111111' fillOpacity='0.09' />
+            <circle
+              cx='3'
+              cy='3'
+              r='1.15'
+              fill={theme.COLORS.COMIC_WEB}
+              fillOpacity='0.1'
+            />
           </pattern>
 
           <filter
@@ -96,8 +107,8 @@ export const ComicPageFlip = ({
               dx='-8'
               dy='-2'
               stdDeviation='11'
-              floodColor='#111111'
-              floodOpacity='0.34'
+              floodColor='#05060c'
+              floodOpacity='0.42'
             />
           </filter>
         </defs>
@@ -107,7 +118,7 @@ export const ComicPageFlip = ({
         <polygon
           ref={flapPolyRef}
           fill={`url(#${flapGradId})`}
-          stroke='#111111'
+          stroke={theme.COLORS.COMIC_BORDER}
           strokeWidth='3.5'
           strokeLinejoin='round'
           filter={`url(#${shadowFilterId})`}
@@ -121,7 +132,7 @@ export const ComicPageFlip = ({
 
         <line
           ref={creaseLineRef}
-          stroke='#111111'
+          stroke={theme.COLORS.COMIC_BORDER}
           strokeWidth='2.5'
           strokeLinecap='round'
           opacity='0'

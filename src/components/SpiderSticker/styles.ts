@@ -32,7 +32,9 @@ export const StickerImg = styled.img<{
   width: ${({ $width }) => `${$width}px`};
   height: auto;
 
-  filter: drop-shadow(4px 4px 0 rgba(17, 17, 17, 0.85));
+  filter: drop-shadow(
+    4px 4px 0 ${({ theme }) => theme.COLORS.COMIC_DROP_SHADOW}
+  );
 
   ${({ $variant }) =>
     $variant === 'hanging'

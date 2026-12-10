@@ -17,8 +17,8 @@ export const SkillTitle = styled.h4`
   width: fit-content;
   padding: 5px 14px;
 
-  background: ${({ theme }) => theme.COLORS.COMIC_INK};
-  color: ${({ theme }) => theme.COLORS.COMIC_YELLOW};
+  background: ${({ theme }) => theme.COLORS.COMIC_BADGE_BG};
+  color: ${({ theme }) => theme.COLORS.COMIC_BADGE_TEXT};
 
   font-family: ${({ theme }) => theme.FONTS.COMIC_DISPLAY};
   font-size: 22px;
@@ -26,7 +26,7 @@ export const SkillTitle = styled.h4`
   text-transform: uppercase;
   line-height: 1.1;
 
-  border: 3px solid ${({ theme }) => theme.COLORS.COMIC_INK};
+  border: 3px solid ${({ theme }) => theme.COLORS.COMIC_BORDER};
   box-shadow: 4px 4px 0 ${({ theme }) => theme.COLORS.COMIC_PURPLE};
   transform: rotate(-0.8deg);
 `
@@ -45,8 +45,8 @@ export const SkillItem = styled.div`
   padding: 14px;
 
   background: ${({ theme }) => theme.COLORS.COMIC_PAPER};
-  border: 3.5px solid ${({ theme }) => theme.COLORS.COMIC_INK};
-  box-shadow: 4px 4px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+  border: 3.5px solid ${({ theme }) => theme.COLORS.COMIC_BORDER};
+  box-shadow: 4px 4px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
 
   transition:
     transform 0.14s ease,
@@ -56,7 +56,7 @@ export const SkillItem = styled.div`
   &:hover {
     background: ${({ theme }) => theme.COLORS.COMIC_YELLOW_BRIGHT};
     transform: translate(-2px, -2px) rotate(-0.8deg);
-    box-shadow: 6px 6px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+    box-shadow: 6px 6px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
   }
 `
 
@@ -70,8 +70,8 @@ export const SkillIconFrame = styled.div`
   height: 52px;
   padding: 8px;
 
-  background: ${({ theme }) => theme.COLORS.COMIC_INK};
-  border: 3px solid ${({ theme }) => theme.COLORS.COMIC_INK};
+  background: ${({ theme }) => theme.COLORS.COMIC_BADGE_BG};
+  border: 3px solid ${({ theme }) => theme.COLORS.COMIC_BORDER};
   box-shadow: 3px 3px 0 ${({ theme }) => theme.COLORS.COMIC_PURPLE};
 
   img {
@@ -93,14 +93,14 @@ export const SkillType = styled.span`
   padding: 1px 6px;
 
   background: ${({ theme }) => theme.COLORS.COMIC_CYAN};
-  color: ${({ theme }) => theme.COLORS.COMIC_INK};
+  color: ${({ theme }) => theme.COLORS.COMIC_ON_LIGHT};
 
   font-family: ${({ theme }) => theme.FONTS.COMIC_BODY};
   font-size: 10px;
   font-weight: 700;
   text-transform: uppercase;
 
-  border: 2px solid ${({ theme }) => theme.COLORS.COMIC_INK};
+  border: 2px solid ${({ theme }) => theme.COLORS.COMIC_BORDER};
 `
 
 export const SkillName = styled.strong`

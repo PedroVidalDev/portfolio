@@ -26,10 +26,13 @@ export const ProjectsContainer = styled.section`
 
   background-color: ${({ theme }) => theme.COLORS.COMIC_PAPER};
   background-image:
-    radial-gradient(rgba(17, 17, 17, 0.09) 1.25px, transparent 1.25px),
+    radial-gradient(
+      ${({ theme }) => theme.COLORS.COMIC_HALFTONE} 1.25px,
+      transparent 1.25px
+    ),
     repeating-conic-gradient(
       from -18deg at 80% 30%,
-      rgba(255, 59, 48, 0.12) 0deg 10deg,
+      ${({ theme }) => theme.COLORS.COMIC_RAY_PROJECTS} 0deg 10deg,
       transparent 10deg 22deg
     );
   background-size:
@@ -79,8 +82,8 @@ export const ProjectMastheadStrip = styled.div`
   padding: 7px 14px;
 
   background: ${({ theme }) => theme.COLORS.COMIC_PANEL};
-  border: 4px solid ${({ theme }) => theme.COLORS.COMIC_INK};
-  box-shadow: 5px 5px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+  border: 4px solid ${({ theme }) => theme.COLORS.COMIC_BORDER};
+  box-shadow: 5px 5px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
 
   @media (max-width: 640px) {
     padding: 7px 10px;
@@ -98,7 +101,7 @@ export const ProjectPageBadge = styled.span`
   padding: 4px 12px;
 
   background: ${({ theme }) => theme.COLORS.COMIC_RED};
-  color: ${({ theme }) => theme.COLORS.GRAY_0};
+  color: ${({ theme }) => theme.COLORS.COMIC_ON_DARK};
 
   font-family: ${({ theme }) => theme.FONTS.COMIC_DISPLAY};
   font-size: 20px;
@@ -106,8 +109,8 @@ export const ProjectPageBadge = styled.span`
   line-height: 1;
   text-transform: uppercase;
 
-  border: 3px solid ${({ theme }) => theme.COLORS.COMIC_INK};
-  box-shadow: 3px 3px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+  border: 3px solid ${({ theme }) => theme.COLORS.COMIC_BORDER};
+  box-shadow: 3px 3px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
   transform: rotate(-2deg);
 `
 
@@ -128,8 +131,8 @@ export const ProjectStamp = styled.div`
   padding: 4px 10px;
 
   background: ${({ theme }) => theme.COLORS.COMIC_PAPER_ALT};
-  border: 3px solid ${({ theme }) => theme.COLORS.COMIC_INK};
-  box-shadow: 3px 3px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+  border: 3px solid ${({ theme }) => theme.COLORS.COMIC_BORDER};
+  box-shadow: 3px 3px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
   transform: rotate(1.5deg);
 
   @media (max-width: 640px) {
@@ -170,17 +173,34 @@ export const ProjectComicTitle = styled.h1`
   line-height: 0.96;
   text-transform: uppercase;
 
-  color: ${({ theme }) => theme.COLORS.COMIC_RED};
-  -webkit-text-stroke: 2px ${({ theme }) => theme.COLORS.COMIC_INK};
-  text-shadow:
-    4px 4px 0 ${({ theme }) => theme.COLORS.COMIC_YELLOW},
-    6px 6px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+  ${({ theme }) =>
+    theme.MODE === 'dark'
+      ? css`
+          color: ${theme.COLORS.COMIC_INK};
+          -webkit-text-stroke: 1.5px ${theme.COLORS.COMIC_ON_LIGHT};
+          text-shadow:
+            4px 4px 0 ${theme.COLORS.COMIC_RED},
+            6px 6px 0 ${theme.COLORS.COMIC_ON_LIGHT};
 
-  span {
-    color: ${({ theme }) => theme.COLORS.COMIC_INK};
-    -webkit-text-stroke: 0;
-    text-shadow: 3px 3px 0 ${({ theme }) => theme.COLORS.COMIC_YELLOW};
-  }
+          span {
+            color: ${theme.COLORS.COMIC_CYAN};
+            -webkit-text-stroke: 0;
+            text-shadow: 3px 3px 0 ${theme.COLORS.COMIC_ON_LIGHT};
+          }
+        `
+      : css`
+          color: ${theme.COLORS.COMIC_RED};
+          -webkit-text-stroke: 2px ${theme.COLORS.COMIC_BORDER};
+          text-shadow:
+            4px 4px 0 ${theme.COLORS.COMIC_YELLOW},
+            6px 6px 0 ${theme.COLORS.COMIC_SHADOW};
+
+          span {
+            color: ${theme.COLORS.COMIC_INK};
+            -webkit-text-stroke: 0;
+            text-shadow: 3px 3px 0 ${theme.COLORS.COMIC_YELLOW};
+          }
+        `}
 `
 
 export const MissionSelectorRow = styled.div`
@@ -201,18 +221,20 @@ export const MissionTabButton = styled.button<{ $active: boolean }>`
     background: ${$active
       ? theme.COLORS.COMIC_YELLOW
       : theme.COLORS.COMIC_PANEL};
-    border: 3.5px solid ${theme.COLORS.COMIC_INK};
+    border: 3.5px solid ${theme.COLORS.COMIC_BORDER};
     box-shadow: ${$active
-      ? `5px 5px 0 ${theme.COLORS.COMIC_INK}`
-      : `3px 3px 0 ${theme.COLORS.COMIC_INK}`};
+      ? `5px 5px 0 ${theme.COLORS.COMIC_SHADOW}`
+      : `3px 3px 0 ${theme.COLORS.COMIC_SHADOW}`};
     transform: ${$active ? 'translate(-2px, -2px) rotate(-1deg)' : 'none'};
 
     span {
       padding: 2px 6px;
       background: ${$active
-        ? theme.COLORS.COMIC_INK
+        ? theme.COLORS.COMIC_BADGE_BG
         : theme.COLORS.COMIC_PURPLE};
-      color: ${$active ? theme.COLORS.COMIC_YELLOW : theme.COLORS.GRAY_0};
+      color: ${$active
+        ? theme.COLORS.COMIC_BADGE_TEXT
+        : theme.COLORS.COMIC_ON_DARK};
       font-family: ${theme.FONTS.COMIC_DISPLAY};
       font-size: 16px;
       letter-spacing: 0.06em;
@@ -223,13 +245,17 @@ export const MissionTabButton = styled.button<{ $active: boolean }>`
       font-size: 20px;
       letter-spacing: 0.05em;
       text-transform: uppercase;
-      color: ${theme.COLORS.COMIC_INK};
+      color: ${$active ? theme.COLORS.COMIC_ON_LIGHT : theme.COLORS.COMIC_INK};
     }
 
     &:hover {
       background: ${theme.COLORS.COMIC_YELLOW};
       transform: translate(-2px, -2px) rotate(-1deg);
-      box-shadow: 5px 5px 0 ${theme.COLORS.COMIC_INK};
+      box-shadow: 5px 5px 0 ${theme.COLORS.COMIC_SHADOW};
+
+      strong {
+        color: ${theme.COLORS.COMIC_ON_LIGHT};
+      }
     }
   `}
 
@@ -262,13 +288,13 @@ export const ProjectBody = styled.div`
 
   background: ${({ theme }) => theme.COLORS.COMIC_PANEL};
   background-image: radial-gradient(
-    rgba(255, 59, 48, 0.06) 1.2px,
+    ${({ theme }) => theme.COLORS.COMIC_HALFTONE_ACCENT} 1.2px,
     transparent 1.2px
   );
   background-size: 10px 10px;
 
-  border: 5px solid ${({ theme }) => theme.COLORS.COMIC_INK};
-  box-shadow: 8px 8px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+  border: 5px solid ${({ theme }) => theme.COLORS.COMIC_BORDER};
+  box-shadow: 8px 8px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
 `
 
 export const ProjectMetaRow = styled.div`
@@ -282,15 +308,15 @@ export const ProjectCounter = styled.div`
   padding: 5px 14px;
 
   background: ${({ theme }) => theme.COLORS.COMIC_YELLOW};
-  border: 3px solid ${({ theme }) => theme.COLORS.COMIC_INK};
-  box-shadow: 3px 3px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+  border: 3px solid ${({ theme }) => theme.COLORS.COMIC_BORDER};
+  box-shadow: 3px 3px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
   transform: rotate(-1deg);
 
   strong {
     font-family: ${({ theme }) => theme.FONTS.COMIC_DISPLAY};
     font-size: 20px;
     letter-spacing: 0.08em;
-    color: ${({ theme }) => theme.COLORS.COMIC_INK};
+    color: ${({ theme }) => theme.COLORS.COMIC_ON_LIGHT};
   }
 `
 
@@ -309,8 +335,8 @@ export const ProjectControlButton = styled.button`
   height: 42px;
 
   background: ${({ theme }) => theme.COLORS.COMIC_PAPER};
-  border: 3.5px solid ${({ theme }) => theme.COLORS.COMIC_INK};
-  box-shadow: 3px 3px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+  border: 3.5px solid ${({ theme }) => theme.COLORS.COMIC_BORDER};
+  box-shadow: 3px 3px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
   cursor: pointer;
 
   transition:
@@ -321,12 +347,16 @@ export const ProjectControlButton = styled.button`
   &:hover {
     background: ${({ theme }) => theme.COLORS.COMIC_CYAN};
     transform: translate(-2px, -2px);
-    box-shadow: 5px 5px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+    box-shadow: 5px 5px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
+
+    svg {
+      color: ${({ theme }) => theme.COLORS.COMIC_ON_LIGHT} !important;
+    }
   }
 
   &:active {
     transform: translate(1px, 1px);
-    box-shadow: 1px 1px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+    box-shadow: 1px 1px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
   }
 `
 
@@ -342,11 +372,23 @@ export const ProjectTitle = styled.h2`
   letter-spacing: 0.04em;
   line-height: 0.98;
   text-transform: uppercase;
-  color: ${({ theme }) => theme.COLORS.COMIC_PURPLE};
-  -webkit-text-stroke: 1.8px ${({ theme }) => theme.COLORS.COMIC_INK};
-  text-shadow:
-    3px 3px 0 ${({ theme }) => theme.COLORS.COMIC_YELLOW},
-    5px 5px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+
+  ${({ theme }) =>
+    theme.MODE === 'dark'
+      ? css`
+          color: ${theme.COLORS.COMIC_INK};
+          -webkit-text-stroke: 1.5px ${theme.COLORS.COMIC_ON_LIGHT};
+          text-shadow:
+            3px 3px 0 ${theme.COLORS.COMIC_RED},
+            5px 5px 0 ${theme.COLORS.COMIC_ON_LIGHT};
+        `
+      : css`
+          color: ${theme.COLORS.COMIC_PURPLE};
+          -webkit-text-stroke: 1.8px ${theme.COLORS.COMIC_BORDER};
+          text-shadow:
+            3px 3px 0 ${theme.COLORS.COMIC_YELLOW},
+            5px 5px 0 ${theme.COLORS.COMIC_SHADOW};
+        `}
 `
 
 export const ProjectTechWrapper = styled.div`
@@ -360,24 +402,24 @@ export const ProjectTechBadge = styled.span<{ $alt: boolean }>`
 
   background: ${({ theme, $alt }) =>
     $alt ? theme.COLORS.COMIC_YELLOW : theme.COLORS.COMIC_CYAN};
-  color: ${({ theme }) => theme.COLORS.COMIC_INK};
+  color: ${({ theme }) => theme.COLORS.COMIC_ON_LIGHT};
 
   font-family: ${({ theme }) => theme.FONTS.COMIC_BODY};
   font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
 
-  border: 2.5px solid ${({ theme }) => theme.COLORS.COMIC_INK};
-  box-shadow: 2px 2px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+  border: 2.5px solid ${({ theme }) => theme.COLORS.COMIC_BORDER};
+  box-shadow: 2px 2px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
 `
 
 export const ProjectDescriptionBubble = styled.p`
   padding: 16px 18px;
 
   background: ${({ theme }) => theme.COLORS.COMIC_PAPER};
-  border: 3.5px solid ${({ theme }) => theme.COLORS.COMIC_INK};
+  border: 3.5px solid ${({ theme }) => theme.COLORS.COMIC_BORDER};
   border-radius: 16px;
-  box-shadow: 4px 4px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+  box-shadow: 4px 4px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
 
   font-family: ${({ theme }) => theme.FONTS.COMIC_BODY};
   font-size: clamp(14px, 1.15vw, 16px);
@@ -408,8 +450,8 @@ export const ProjectComicButton = styled.button<{
       ? theme.COLORS.COMIC_RED
       : theme.COLORS.COMIC_YELLOW};
     color: ${$variant === 'primary'
-      ? theme.COLORS.GRAY_0
-      : theme.COLORS.COMIC_INK};
+      ? theme.COLORS.COMIC_ON_DARK
+      : theme.COLORS.COMIC_ON_LIGHT};
 
     font-family: ${theme.FONTS.COMIC_DISPLAY};
     font-size: 21px;
@@ -417,28 +459,40 @@ export const ProjectComicButton = styled.button<{
     text-transform: uppercase;
     line-height: 1;
 
-    border: 4px solid ${theme.COLORS.COMIC_INK};
-    box-shadow: 5px 5px 0 ${theme.COLORS.COMIC_INK};
+    border: 4px solid ${theme.COLORS.COMIC_BORDER};
+    box-shadow: 5px 5px 0 ${theme.COLORS.COMIC_SHADOW};
     cursor: pointer;
 
     &:hover {
       background: ${$variant === 'primary'
-        ? theme.COLORS.COMIC_PURPLE
+        ? theme.MODE === 'dark'
+          ? theme.COLORS.COMIC_CYAN
+          : theme.COLORS.COMIC_PURPLE
         : theme.COLORS.COMIC_CYAN};
+      color: ${$variant === 'primary' && theme.MODE !== 'dark'
+        ? theme.COLORS.COMIC_ON_DARK
+        : theme.COLORS.COMIC_ON_LIGHT};
       transform: translate(-2px, -2px) rotate(-1deg);
-      box-shadow: 7px 7px 0 ${theme.COLORS.COMIC_INK};
+      box-shadow: 7px 7px 0 ${theme.COLORS.COMIC_SHADOW};
+
+      svg {
+        color: ${$variant === 'primary' && theme.MODE !== 'dark'
+          ? theme.COLORS.COMIC_ON_DARK
+          : theme.COLORS.COMIC_ON_LIGHT} !important;
+      }
     }
 
     &:active {
       transform: translate(2px, 2px);
-      box-shadow: 2px 2px 0 ${theme.COLORS.COMIC_INK};
+      box-shadow: 2px 2px 0 ${theme.COLORS.COMIC_SHADOW};
     }
   `}
 
   transition:
     transform 0.14s ease,
     box-shadow 0.14s ease,
-    background-color 0.14s ease;
+    background-color 0.14s ease,
+    color 0.14s ease;
 `
 
 export const ProjectVisualFrame = styled.div`
@@ -461,7 +515,7 @@ export const ProjectVisual = styled.div<{
   min-height: clamp(290px, 46dvh, 410px);
   overflow: hidden;
 
-  background-color: ${({ theme }) => theme.COLORS.COMIC_INK};
+  background-color: ${({ theme }) => theme.COLORS.COMIC_BADGE_BG};
   background-image:
     linear-gradient(
       180deg,
@@ -473,8 +527,8 @@ export const ProjectVisual = styled.div<{
   background-size: cover;
   background-position: center;
 
-  border: 5px solid ${({ theme }) => theme.COLORS.COMIC_INK};
-  box-shadow: 10px 10px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+  border: 5px solid ${({ theme }) => theme.COLORS.COMIC_BORDER};
+  box-shadow: 10px 10px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
   transform: rotate(0.9deg);
   cursor: ${({ $clickable }) => ($clickable ? 'pointer' : 'default')};
 
@@ -484,7 +538,7 @@ export const ProjectVisual = styled.div<{
 
   &:hover {
     transform: rotate(0deg) translate(-2px, -2px);
-    box-shadow: 12px 12px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+    box-shadow: 12px 12px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
   }
 
   @media (max-width: 980px) {
@@ -516,8 +570,8 @@ export const ProjectVisualContent = styled.div`
   padding: 12px 16px;
 
   background: ${({ theme }) => theme.COLORS.COMIC_YELLOW};
-  border: 3.5px solid ${({ theme }) => theme.COLORS.COMIC_INK};
-  box-shadow: 4px 4px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+  border: 3.5px solid ${({ theme }) => theme.COLORS.COMIC_BORDER};
+  box-shadow: 4px 4px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
 `
 
 export const ProjectVisualTitle = styled.strong`
@@ -526,14 +580,14 @@ export const ProjectVisualTitle = styled.strong`
   letter-spacing: 0.05em;
   line-height: 1;
   text-transform: uppercase;
-  color: ${({ theme }) => theme.COLORS.COMIC_INK};
+  color: ${({ theme }) => theme.COLORS.COMIC_ON_LIGHT};
 `
 
 export const ProjectVisualTechs = styled.span`
   font-family: ${({ theme }) => theme.FONTS.COMIC_BODY};
   font-size: 13px;
   font-weight: 700;
-  color: ${({ theme }) => theme.COLORS.COMIC_INK};
+  color: ${({ theme }) => theme.COLORS.COMIC_ON_LIGHT};
 `
 
 export const ProjectBurstAnchor = styled.div`

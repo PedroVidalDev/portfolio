@@ -39,7 +39,7 @@ export const PortfolioShell = styled.main`
   height: 100dvh;
 
   overflow: hidden;
-  background: #171422;
+  background: ${({ theme }) => theme.COLORS.COMIC_PAPER};
 `
 
 export const PageBody = styled.div`
@@ -153,7 +153,7 @@ export const CornerPeelButton = styled.button`
       135deg,
       rgba(17, 17, 17, 0.45) 48%,
       rgba(17, 17, 17, 0.16) 62%,
-      #ffd43b 100%
+      ${({ theme }) => theme.COLORS.COMIC_PEEL_UNDER} 100%
     );
     clip-path: polygon(0 100%, 100% 0, 100% 100%);
   }
@@ -164,16 +164,16 @@ export const CornerPeelButton = styled.button`
     inset: 0;
     background: linear-gradient(
       135deg,
-      #dfd0ae 0%,
-      #f6ebd0 35%,
-      #fffef8 68%,
-      #bfa982 95%,
-      #111111 100%
+      ${({ theme }) => theme.PAGE_FLIP.PEEL_STOPS[0]} 0%,
+      ${({ theme }) => theme.PAGE_FLIP.PEEL_STOPS[1]} 35%,
+      ${({ theme }) => theme.PAGE_FLIP.PEEL_STOPS[2]} 68%,
+      ${({ theme }) => theme.PAGE_FLIP.PEEL_STOPS[3]} 95%,
+      ${({ theme }) => theme.PAGE_FLIP.PEEL_STOPS[4]} 100%
     );
     clip-path: polygon(0 0, 100% 0, 0 100%);
-    border-top: 2.5px solid #111111;
-    border-left: 2.5px solid #111111;
-    filter: drop-shadow(-3px -2px 4px rgba(17, 17, 17, 0.28));
+    border-top: 2.5px solid ${({ theme }) => theme.COLORS.COMIC_BORDER};
+    border-left: 2.5px solid ${({ theme }) => theme.COLORS.COMIC_BORDER};
+    filter: drop-shadow(-3px -2px 4px rgba(17, 17, 17, 0.36));
   }
 
   &:hover {
@@ -198,11 +198,11 @@ export const PageTurnBar = styled.nav`
 
   background: ${({ theme }) => theme.COLORS.COMIC_PAPER_ALT};
   background-image: radial-gradient(
-    rgba(17, 17, 17, 0.08) 1px,
+    ${({ theme }) => theme.COLORS.COMIC_HALFTONE} 1px,
     transparent 1px
   );
   background-size: 10px 10px;
-  border-top: 4px solid ${({ theme }) => theme.COLORS.COMIC_INK};
+  border-top: 4px solid ${({ theme }) => theme.COLORS.COMIC_BORDER};
 
   @media (max-width: 720px) {
     padding: 8px 12px;
@@ -222,7 +222,7 @@ export const TurnButton = styled.button<{ $primary?: boolean }>`
     background: ${$primary
       ? theme.COLORS.COMIC_YELLOW
       : theme.COLORS.COMIC_PANEL};
-    color: ${theme.COLORS.COMIC_INK};
+    color: ${$primary ? theme.COLORS.COMIC_ON_LIGHT : theme.COLORS.COMIC_INK};
 
     font-family: ${theme.FONTS.COMIC_DISPLAY};
     font-size: 18px;
@@ -230,34 +230,36 @@ export const TurnButton = styled.button<{ $primary?: boolean }>`
     text-transform: uppercase;
     line-height: 1;
 
-    border: 3px solid ${theme.COLORS.COMIC_INK};
-    box-shadow: 3px 3px 0 ${theme.COLORS.COMIC_INK};
+    border: 3px solid ${theme.COLORS.COMIC_BORDER};
+    box-shadow: 3px 3px 0 ${theme.COLORS.COMIC_SHADOW};
     cursor: pointer;
 
     &:hover:not(:disabled) {
       background: ${$primary
         ? theme.COLORS.COMIC_RED
         : theme.COLORS.COMIC_CYAN};
-      color: ${$primary ? theme.COLORS.GRAY_0 : theme.COLORS.COMIC_INK};
+      color: ${$primary
+        ? theme.COLORS.COMIC_ON_DARK
+        : theme.COLORS.COMIC_ON_LIGHT};
       transform: translate(-2px, -2px);
-      box-shadow: 5px 5px 0 ${theme.COLORS.COMIC_INK};
+      box-shadow: 5px 5px 0 ${theme.COLORS.COMIC_SHADOW};
 
       svg {
         color: ${$primary
-          ? theme.COLORS.GRAY_0
-          : theme.COLORS.COMIC_INK} !important;
+          ? theme.COLORS.COMIC_ON_DARK
+          : theme.COLORS.COMIC_ON_LIGHT} !important;
       }
     }
 
     &:active:not(:disabled) {
       transform: translate(1px, 1px);
-      box-shadow: 1px 1px 0 ${theme.COLORS.COMIC_INK};
+      box-shadow: 1px 1px 0 ${theme.COLORS.COMIC_SHADOW};
     }
 
     &:disabled {
       opacity: 0.4;
       cursor: not-allowed;
-      box-shadow: 2px 2px 0 ${theme.COLORS.COMIC_INK};
+      box-shadow: 2px 2px 0 ${theme.COLORS.COMIC_SHADOW};
     }
 
     @media (max-width: 640px) {
@@ -306,22 +308,26 @@ export const PageNumberButton = styled.button<{ $active: boolean }>`
     background: ${$active
       ? theme.COLORS.COMIC_PURPLE
       : theme.COLORS.COMIC_PANEL};
-    color: ${$active ? theme.COLORS.COMIC_YELLOW : theme.COLORS.COMIC_INK};
+    color: ${$active
+      ? theme.MODE === 'dark'
+        ? theme.COLORS.COMIC_ON_DARK
+        : theme.COLORS.COMIC_YELLOW
+      : theme.COLORS.COMIC_INK};
 
     font-family: ${theme.FONTS.COMIC_DISPLAY};
     font-size: 15px;
     letter-spacing: 0.06em;
 
-    border: 2.5px solid ${theme.COLORS.COMIC_INK};
+    border: 2.5px solid ${theme.COLORS.COMIC_BORDER};
     box-shadow: ${$active
-      ? `3px 3px 0 ${theme.COLORS.COMIC_INK}`
-      : `2px 2px 0 ${theme.COLORS.COMIC_INK}`};
+      ? `3px 3px 0 ${theme.COLORS.COMIC_SHADOW}`
+      : `2px 2px 0 ${theme.COLORS.COMIC_SHADOW}`};
     transform: ${$active ? 'translate(-1px, -1px) rotate(-3deg)' : 'none'};
     cursor: pointer;
 
     &:hover {
       background: ${theme.COLORS.COMIC_YELLOW};
-      color: ${theme.COLORS.COMIC_INK};
+      color: ${theme.COLORS.COMIC_ON_LIGHT};
     }
   `}
 

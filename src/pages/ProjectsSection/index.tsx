@@ -163,7 +163,7 @@ export const ProjectsSection = () => {
                 $variant='secondary'
                 onClick={() => window.open(displayedProject.link, '_blank')}
               >
-                <Icon name='FaGithub' color='COMIC_INK' size={18} />
+                <Icon name='FaGithub' color='COMIC_ON_LIGHT' size={18} />
                 <span>{t('project.codeCta')}</span>
               </ProjectComicButton>
 

@@ -8,7 +8,11 @@
         "option2": "Experience",
         "option3": "Skills",
         "option4": "Projects",
-        "option5": "Contact"
+        "option5": "Contact",
+        "themeToggle": {
+            "toDark": "Switch to Symbiote mode (dark)",
+            "toLight": "Switch to Classic mode (light)"
+        }
     },
     "home": {
         "currentJob": "Mid-Level Software Engineer",

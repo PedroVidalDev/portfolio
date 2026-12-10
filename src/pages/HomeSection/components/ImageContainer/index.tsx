@@ -1,8 +1,10 @@
 import { useTranslation } from 'react-i18next'
 
 import SpiderCoffeeInset from 'assets/comic/spider-coffee-inset.jpg'
-import ProfilePhoto from 'assets/profile.jpeg'
+import SpiderCoffeeInsetSymbiote from 'assets/comic/spider-coffee-inset-symbiote.jpg'
+import ProfilePhoto from 'assets/profile-suit.png'
 import { ComicBurst } from 'components/ComicBurst'
+import { useThemeContext } from 'contexts/ThemeContext'
 
 import { DanglingSpiderOverlay } from './components/DanglingSpiderOverlay'
 import { ProfileStickers } from './components/ProfileStickers'
@@ -25,6 +27,7 @@ import {
 
 export const ImageContainer = () => {
   const { t } = useTranslation()
+  const { isDarkMode } = useThemeContext()
   const { bursts, spawnBurstAt, handlePanelClick } = useImageContainer()
 
   return (
@@ -72,8 +75,12 @@ export const ImageContainer = () => {
       <ActionInsetFrame>
         <ActionCaption>{t('home.comic.actionCaption')}</ActionCaption>
         <ActionInsetImage
-          src={SpiderCoffeeInset}
-          alt='Spider-Man holding a cup of coffee and giving a thumbs up'
+          src={isDarkMode ? SpiderCoffeeInsetSymbiote : SpiderCoffeeInset}
+          alt={
+            isDarkMode
+              ? 'Symbiote Spider-Man holding a cup of coffee and giving a thumbs up'
+              : 'Spider-Man holding a cup of coffee and giving a thumbs up'
+          }
         />
         <BottomBurstAnchor>
           <ComicBurst

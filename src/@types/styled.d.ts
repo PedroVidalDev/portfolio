@@ -1,9 +1,7 @@
 import 'styled-components'
-import { themes } from 'themes/'
-
-type ThemeType = typeof themes
+import type { AppTheme } from 'themes/'
 
 declare module 'styled-components' {
   // eslint-disable-next-line @typescript-eslint/no-empty-object-type
-  export interface DefaultTheme extends ThemeType {}
+  export interface DefaultTheme extends AppTheme {}
 }

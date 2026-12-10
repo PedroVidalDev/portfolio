@@ -49,12 +49,12 @@ export const HeroPanelFrame = styled.div`
 
   background: ${({ theme }) => theme.COLORS.COMIC_PAPER};
   background-image: radial-gradient(
-    rgba(17, 17, 17, 0.12) 1px,
+    ${({ theme }) => theme.COLORS.COMIC_HALFTONE_STRONG} 1px,
     transparent 1px
   );
   background-size: 8px 8px;
-  border: 5px solid ${({ theme }) => theme.COLORS.COMIC_INK};
-  box-shadow: 9px 9px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+  border: 5px solid ${({ theme }) => theme.COLORS.COMIC_BORDER};
+  box-shadow: 9px 9px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
   transform: rotate(1.1deg);
 
   transition:
@@ -63,7 +63,7 @@ export const HeroPanelFrame = styled.div`
 
   &:hover {
     transform: rotate(0.4deg) translate(-2px, -2px);
-    box-shadow: 11px 11px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+    box-shadow: 11px 11px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
   }
 `
 
@@ -73,8 +73,8 @@ export const PhotoViewport = styled.div`
   height: 100%;
   overflow: hidden;
 
-  background: ${({ theme }) => theme.COLORS.COMIC_INK};
-  border: 3px solid ${({ theme }) => theme.COLORS.COMIC_INK};
+  background: ${({ theme }) => theme.COLORS.COMIC_BADGE_BG};
+  border: 3px solid ${({ theme }) => theme.COLORS.COMIC_BORDER};
 `
 
 export const HeroArtImage = styled.img`
@@ -118,7 +118,7 @@ export const ClickHintTag = styled.div`
   max-width: 58%;
 
   background: ${({ theme }) => theme.COLORS.COMIC_YELLOW};
-  color: ${({ theme }) => theme.COLORS.COMIC_INK};
+  color: ${({ theme }) => theme.COLORS.COMIC_ON_LIGHT};
 
   font-family: ${({ theme }) => theme.FONTS.COMIC_BODY};
   font-size: 10px;
@@ -128,8 +128,8 @@ export const ClickHintTag = styled.div`
   line-height: 1.15;
   text-align: right;
 
-  border: 3px solid ${({ theme }) => theme.COLORS.COMIC_INK};
-  box-shadow: 3px 3px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+  border: 3px solid ${({ theme }) => theme.COLORS.COMIC_BORDER};
+  box-shadow: 3px 3px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
   pointer-events: none;
 `
 
@@ -154,8 +154,8 @@ export const ActionInsetFrame = styled.div`
   width: clamp(190px, 46%, 245px);
 
   background: ${({ theme }) => theme.COLORS.COMIC_PANEL};
-  border: 4px solid ${({ theme }) => theme.COLORS.COMIC_INK};
-  box-shadow: 7px 7px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+  border: 4px solid ${({ theme }) => theme.COLORS.COMIC_BORDER};
+  box-shadow: 7px 7px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
   transform: rotate(-3deg);
 
   transition:
@@ -164,7 +164,7 @@ export const ActionInsetFrame = styled.div`
 
   &:hover {
     transform: rotate(-1deg) translate(-2px, -3px);
-    box-shadow: 9px 9px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+    box-shadow: 9px 9px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
   }
 
   @media (max-width: 1024px) {
@@ -182,7 +182,7 @@ export const ActionCaption = styled.div`
   padding: 5px 10px;
 
   background: ${({ theme }) => theme.COLORS.COMIC_YELLOW};
-  color: ${({ theme }) => theme.COLORS.COMIC_INK};
+  color: ${({ theme }) => theme.COLORS.COMIC_ON_LIGHT};
 
   font-family: ${({ theme }) => theme.FONTS.COMIC_DISPLAY};
   font-size: 16px;
@@ -190,7 +190,7 @@ export const ActionCaption = styled.div`
   text-transform: uppercase;
   line-height: 1.1;
 
-  border-bottom: 3.5px solid ${({ theme }) => theme.COLORS.COMIC_INK};
+  border-bottom: 3.5px solid ${({ theme }) => theme.COLORS.COMIC_BORDER};
 `
 
 export const ActionInsetImage = styled.img`

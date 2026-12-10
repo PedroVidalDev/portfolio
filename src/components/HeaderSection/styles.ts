@@ -23,12 +23,15 @@ export const HeaderSectionContainer = styled.header`
 
   background-color: ${({ theme }) => theme.COLORS.COMIC_PAPER};
   background-image: radial-gradient(
-    rgba(17, 17, 17, 0.08) 1px,
+    ${({ theme }) => theme.COLORS.COMIC_HALFTONE} 1px,
     transparent 1px
   );
   background-size: 10px 10px;
-  border-bottom: 4px solid ${({ theme }) => theme.COLORS.COMIC_INK};
-  box-shadow: 0 5px 0 rgba(17, 17, 17, 0.16);
+  border-bottom: 4px solid ${({ theme }) => theme.COLORS.COMIC_BORDER};
+  box-shadow: 0 5px 0 ${({ theme }) => theme.COLORS.COMIC_HEADER_SHADOW};
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
 `
 
 export const LogoButton = styled.button`
@@ -52,7 +55,7 @@ export const BrandBadgeIcon = styled.img`
   width: 38px;
   height: 38px;
   object-fit: contain;
-  filter: drop-shadow(2px 2px 0 ${({ theme }) => theme.COLORS.COMIC_INK});
+  filter: drop-shadow(2px 2px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW});
   transform: rotate(-4deg);
   transition: transform 0.16s ease;
 
@@ -69,15 +72,15 @@ export const IssueTag = styled.span`
   padding: 2px 8px;
 
   background: ${({ theme }) => theme.COLORS.COMIC_RED};
-  color: ${({ theme }) => theme.COLORS.GRAY_0};
+  color: ${({ theme }) => theme.COLORS.COMIC_ON_DARK};
 
   font-family: ${({ theme }) => theme.FONTS.COMIC_DISPLAY};
   font-size: 18px;
   letter-spacing: 0.08em;
   line-height: 1.1;
 
-  border: 3px solid ${({ theme }) => theme.COLORS.COMIC_INK};
-  box-shadow: 3px 3px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+  border: 3px solid ${({ theme }) => theme.COLORS.COMIC_BORDER};
+  box-shadow: 3px 3px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
   transform: rotate(-6deg);
 `
 
@@ -88,12 +91,24 @@ export const TitleHeader = styled.span`
   line-height: 1;
   color: ${({ theme }) => theme.COLORS.COMIC_INK};
   text-transform: uppercase;
-  text-shadow: 2px 2px 0 ${({ theme }) => theme.COLORS.COMIC_YELLOW};
+  text-shadow: 2px 2px 0
+    ${({ theme }) =>
+      theme.MODE === 'dark'
+        ? theme.COLORS.COMIC_SHADOW
+        : theme.COLORS.COMIC_YELLOW};
 
   span {
     color: ${({ theme }) => theme.COLORS.COMIC_PURPLE};
-    -webkit-text-stroke: 1px ${({ theme }) => theme.COLORS.COMIC_INK};
-    text-shadow: 2px 2px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+    -webkit-text-stroke: 1px
+      ${({ theme }) =>
+        theme.MODE === 'dark'
+          ? theme.COLORS.COMIC_ON_LIGHT
+          : theme.COLORS.COMIC_BORDER};
+    text-shadow: 2px 2px 0
+      ${({ theme }) =>
+        theme.MODE === 'dark'
+          ? theme.COLORS.COMIC_ON_LIGHT
+          : theme.COLORS.COMIC_SHADOW};
   }
 `
 
@@ -132,17 +147,29 @@ export const Options = styled.nav<OptionsProps>`
 
     background-color: ${({ theme }) => theme.COLORS.COMIC_PAPER};
     background-image: radial-gradient(
-      rgba(17, 17, 17, 0.09) 1px,
+      ${({ theme }) => theme.COLORS.COMIC_HALFTONE} 1px,
       transparent 1px
     );
     background-size: 10px 10px;
-    border-bottom: 4px solid ${({ theme }) => theme.COLORS.COMIC_INK};
-    box-shadow: 0 8px 0 rgba(17, 17, 17, 0.25);
+    border-bottom: 4px solid ${({ theme }) => theme.COLORS.COMIC_BORDER};
+    box-shadow: 0 8px 0 ${({ theme }) => theme.COLORS.COMIC_MENU_SHADOW};
 
     z-index: 1000;
 
     display: ${({ $expanded }) => ($expanded ? 'flex' : 'none')};
     animation: ${slideIn} 0.2s ease-out forwards;
+  }
+`
+
+export const HeaderControls = styled.div`
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: 4px;
+
+  @media (max-width: 960px) {
+    margin-left: 0;
+    margin-top: 4px;
   }
 `
 
@@ -159,8 +186,8 @@ export const Option = styled.button<OptionProps>`
     const activeBg = theme.COLORS[$tone]
     const activeText =
       $tone === 'COMIC_RED' || $tone === 'COMIC_PURPLE'
-        ? theme.COLORS.GRAY_0
-        : theme.COLORS.COMIC_INK
+        ? theme.COLORS.COMIC_ON_DARK
+        : theme.COLORS.COMIC_ON_LIGHT
 
     return css`
       font-family: ${theme.FONTS.COMIC_DISPLAY};
@@ -172,10 +199,10 @@ export const Option = styled.button<OptionProps>`
       color: ${$selected ? activeText : theme.COLORS.COMIC_INK};
       background: ${$selected ? activeBg : theme.COLORS.COMIC_PANEL};
 
-      border: 3px solid ${theme.COLORS.COMIC_INK};
+      border: 3px solid ${theme.COLORS.COMIC_BORDER};
       box-shadow: ${$selected
-        ? `4px 4px 0 ${theme.COLORS.COMIC_INK}`
-        : `2px 2px 0 ${theme.COLORS.COMIC_INK}`};
+        ? `4px 4px 0 ${theme.COLORS.COMIC_SHADOW}`
+        : `2px 2px 0 ${theme.COLORS.COMIC_SHADOW}`};
 
       transform: ${$selected
         ? 'translate(-1px, -1px) rotate(-1.5deg)'
@@ -185,12 +212,12 @@ export const Option = styled.button<OptionProps>`
         background: ${activeBg};
         color: ${activeText};
         transform: translate(-2px, -2px) rotate(-1.5deg);
-        box-shadow: 5px 5px 0 ${theme.COLORS.COMIC_INK};
+        box-shadow: 5px 5px 0 ${theme.COLORS.COMIC_SHADOW};
       }
 
       &:active {
         transform: translate(1px, 1px);
-        box-shadow: 1px 1px 0 ${theme.COLORS.COMIC_INK};
+        box-shadow: 1px 1px 0 ${theme.COLORS.COMIC_SHADOW};
       }
 
       @media (max-width: 960px) {
@@ -208,13 +235,82 @@ export const Option = styled.button<OptionProps>`
     color 0.14s ease;
 `
 
+export const ThemeToggleButton = styled.button<{ $isDark: boolean }>`
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 60px;
+  height: 30px;
+  padding: 0 7px;
+
+  cursor: pointer;
+
+  background: ${({ theme, $isDark }) =>
+    $isDark ? theme.COLORS.COMIC_BADGE_BG : theme.COLORS.COMIC_PANEL};
+  border: 3px solid ${({ theme }) => theme.COLORS.COMIC_BORDER};
+  box-shadow: 3px 3px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
+
+  transition:
+    transform 0.14s ease,
+    box-shadow 0.14s ease,
+    background-color 0.2s ease;
+
+  &:hover {
+    transform: translate(-2px, -2px) rotate(-2deg);
+    box-shadow: 5px 5px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
+  }
+
+  &:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
+  }
+`
+
+export const ThemeToggleThumb = styled.span<{ $isDark: boolean }>`
+  position: absolute;
+  top: 2px;
+  left: 2px;
+
+  width: 24px;
+  height: 20px;
+
+  background: ${({ theme, $isDark }) =>
+    $isDark ? theme.COLORS.COMIC_PURPLE : theme.COLORS.COMIC_YELLOW};
+  border: 2px solid ${({ theme }) => theme.COLORS.COMIC_BORDER};
+
+  transform: ${({ $isDark }) =>
+    $isDark ? 'translateX(26px)' : 'translateX(0)'};
+  transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease;
+`
+
+export const ThemeToggleIcon = styled.span<{ $active: boolean }>`
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  color: ${({ theme, $active }) =>
+    $active
+      ? theme.MODE === 'dark'
+        ? theme.COLORS.COMIC_ON_DARK
+        : theme.COLORS.COMIC_ON_LIGHT
+      : theme.COLORS.COMIC_INK};
+  opacity: ${({ $active }) => ($active ? 1 : 0.45)};
+  transition:
+    color 0.2s ease,
+    opacity 0.2s ease;
+`
+
 export const LanguageSelector = styled.button<{ $language: string }>`
   cursor: pointer;
 
   width: 40px;
-  height: 26px;
-
-  margin-left: 4px;
+  height: 28px;
 
   background-image: ${({ $language }) =>
     $language === 'en' ? `url(${USFlag})` : `url(${BrazilFlag})`};
@@ -223,8 +319,8 @@ export const LanguageSelector = styled.button<{ $language: string }>`
   background-position: center;
   background-repeat: no-repeat;
 
-  border: 3px solid ${({ theme }) => theme.COLORS.COMIC_INK};
-  box-shadow: 3px 3px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+  border: 3px solid ${({ theme }) => theme.COLORS.COMIC_BORDER};
+  box-shadow: 3px 3px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
 
   transition:
     transform 0.14s ease,
@@ -232,12 +328,12 @@ export const LanguageSelector = styled.button<{ $language: string }>`
 
   &:hover {
     transform: translate(-2px, -2px) rotate(3deg);
-    box-shadow: 5px 5px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+    box-shadow: 5px 5px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
   }
 
   &:active {
     transform: translate(1px, 1px);
-    box-shadow: 1px 1px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+    box-shadow: 1px 1px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
   }
 `
 
@@ -250,8 +346,8 @@ export const MobileMenuIcon = styled.button`
   height: 42px;
 
   background: ${({ theme }) => theme.COLORS.COMIC_YELLOW};
-  border: 3px solid ${({ theme }) => theme.COLORS.COMIC_INK};
-  box-shadow: 3px 3px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+  border: 3px solid ${({ theme }) => theme.COLORS.COMIC_BORDER};
+  box-shadow: 3px 3px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
 
   @media (max-width: 960px) {
     display: inline-flex;
@@ -260,6 +356,6 @@ export const MobileMenuIcon = styled.button`
 
   &:active {
     transform: translate(2px, 2px);
-    box-shadow: 1px 1px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+    box-shadow: 1px 1px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
   }
 `

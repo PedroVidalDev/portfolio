@@ -37,7 +37,11 @@ export const Education = () => {
                 }
                 onClick={() => window.open(item.link, '_blank')}
               >
-                <Icon name='FaUpRightFromSquare' color='COMIC_INK' size={17} />
+                <Icon
+                  name='FaUpRightFromSquare'
+                  color='COMIC_ON_LIGHT'
+                  size={17}
+                />
               </ExperienceCardAction>
             )}
           </ExperienceItemDetailsHeader>

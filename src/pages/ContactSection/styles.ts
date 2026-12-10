@@ -1,11 +1,17 @@
 import styled, { css } from 'styled-components'
 import { SpiderSticker } from 'components/SpiderSticker'
+import type { AppTheme } from 'themes'
 import type { ContactLinkTone } from './consts'
 
-const LINK_TONE_BG: Record<ContactLinkTone, string> = {
-  PRIMARY: '#b78cff',
-  ACCENT_COOL: '#00c2ff',
-  ACCENT_WARM: '#ffd43b',
+const getLinkToneBg = (theme: AppTheme, tone: ContactLinkTone) => {
+  switch (tone) {
+    case 'PRIMARY':
+      return theme.COLORS.COMIC_PURPLE_SOFT
+    case 'ACCENT_COOL':
+      return theme.COLORS.COMIC_CYAN
+    case 'ACCENT_WARM':
+      return theme.COLORS.COMIC_YELLOW
+  }
 }
 
 export const ContactSectionContainer = styled.section`
@@ -22,10 +28,13 @@ export const ContactSectionContainer = styled.section`
 
   background-color: ${({ theme }) => theme.COLORS.COMIC_PAPER};
   background-image:
-    radial-gradient(rgba(17, 17, 17, 0.09) 1.25px, transparent 1.25px),
+    radial-gradient(
+      ${({ theme }) => theme.COLORS.COMIC_HALFTONE} 1.25px,
+      transparent 1.25px
+    ),
     repeating-conic-gradient(
       from 8deg at 22% 72%,
-      rgba(123, 77, 255, 0.14) 0deg 10deg,
+      ${({ theme }) => theme.COLORS.COMIC_RAY_CONTACT} 0deg 10deg,
       transparent 10deg 22deg
     );
   background-size:
@@ -78,8 +87,8 @@ export const ContactMastheadStrip = styled.div`
   padding: 7px 14px;
 
   background: ${({ theme }) => theme.COLORS.COMIC_PANEL};
-  border: 4px solid ${({ theme }) => theme.COLORS.COMIC_INK};
-  box-shadow: 5px 5px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+  border: 4px solid ${({ theme }) => theme.COLORS.COMIC_BORDER};
+  box-shadow: 5px 5px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
 
   @media (max-width: 640px) {
     padding: 7px 10px;
@@ -97,7 +106,7 @@ export const ContactPageBadge = styled.span`
   padding: 4px 12px;
 
   background: ${({ theme }) => theme.COLORS.COMIC_PURPLE};
-  color: ${({ theme }) => theme.COLORS.GRAY_0};
+  color: ${({ theme }) => theme.COLORS.COMIC_ON_DARK};
 
   font-family: ${({ theme }) => theme.FONTS.COMIC_DISPLAY};
   font-size: 20px;
@@ -105,8 +114,8 @@ export const ContactPageBadge = styled.span`
   line-height: 1;
   text-transform: uppercase;
 
-  border: 3px solid ${({ theme }) => theme.COLORS.COMIC_INK};
-  box-shadow: 3px 3px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+  border: 3px solid ${({ theme }) => theme.COLORS.COMIC_BORDER};
+  box-shadow: 3px 3px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
   transform: rotate(-2deg);
 `
 
@@ -127,8 +136,8 @@ export const ContactStamp = styled.div`
   padding: 4px 10px;
 
   background: ${({ theme }) => theme.COLORS.COMIC_PAPER_ALT};
-  border: 3px solid ${({ theme }) => theme.COLORS.COMIC_INK};
-  box-shadow: 3px 3px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+  border: 3px solid ${({ theme }) => theme.COLORS.COMIC_BORDER};
+  box-shadow: 3px 3px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
   transform: rotate(1.5deg);
 
   @media (max-width: 640px) {
@@ -149,7 +158,7 @@ export const ContactStamp = styled.div`
     font-size: 16px;
     letter-spacing: 0.08em;
     line-height: 1;
-    color: ${({ theme }) => theme.COLORS.COMIC_RED};
+    color: ${({ theme }) => theme.COLORS.COMIC_CYAN};
     text-transform: uppercase;
   }
 `
@@ -169,15 +178,30 @@ export const ContactComicTitle = styled.h1`
   line-height: 0.96;
   text-transform: uppercase;
 
-  color: ${({ theme }) => theme.COLORS.COMIC_PURPLE};
-  -webkit-text-stroke: 1.8px ${({ theme }) => theme.COLORS.COMIC_INK};
-  text-shadow:
-    3px 3px 0 ${({ theme }) => theme.COLORS.COMIC_YELLOW},
-    6px 6px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+  ${({ theme }) =>
+    theme.MODE === 'dark'
+      ? css`
+          color: ${theme.COLORS.COMIC_INK};
+          -webkit-text-stroke: 1.5px ${theme.COLORS.COMIC_ON_LIGHT};
+          text-shadow:
+            3px 3px 0 ${theme.COLORS.COMIC_RED},
+            6px 6px 0 ${theme.COLORS.COMIC_ON_LIGHT};
 
-  span {
-    color: ${({ theme }) => theme.COLORS.COMIC_RED};
-  }
+          span {
+            color: ${theme.COLORS.COMIC_CYAN};
+          }
+        `
+      : css`
+          color: ${theme.COLORS.COMIC_PURPLE};
+          -webkit-text-stroke: 1.8px ${theme.COLORS.COMIC_BORDER};
+          text-shadow:
+            3px 3px 0 ${theme.COLORS.COMIC_YELLOW},
+            6px 6px 0 ${theme.COLORS.COMIC_SHADOW};
+
+          span {
+            color: ${theme.COLORS.COMIC_RED};
+          }
+        `}
 `
 
 export const ContactIntroBubble = styled.p`
@@ -187,9 +211,9 @@ export const ContactIntroBubble = styled.p`
   padding: 9px 14px;
 
   background: ${({ theme }) => theme.COLORS.COMIC_PANEL};
-  border: 3px solid ${({ theme }) => theme.COLORS.COMIC_INK};
+  border: 3px solid ${({ theme }) => theme.COLORS.COMIC_BORDER};
   border-radius: 12px;
-  box-shadow: 4px 4px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+  box-shadow: 4px 4px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
 
   font-family: ${({ theme }) => theme.FONTS.COMIC_BODY};
   font-size: 13px;
@@ -218,9 +242,9 @@ export const ContactLeftColumn = styled.div`
 export const ContactSignalCard = styled.div`
   position: relative;
 
-  background: ${({ theme }) => theme.COLORS.COMIC_INK};
-  border: 4px solid ${({ theme }) => theme.COLORS.COMIC_INK};
-  box-shadow: 7px 7px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+  background: ${({ theme }) => theme.COLORS.COMIC_BADGE_BG};
+  border: 4px solid ${({ theme }) => theme.COLORS.COMIC_BORDER};
+  box-shadow: 7px 7px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
   transform: rotate(-0.6deg);
 `
 
@@ -228,14 +252,14 @@ export const ContactSignalCaption = styled.div`
   padding: 5px 12px;
 
   background: ${({ theme }) => theme.COLORS.COMIC_YELLOW};
-  color: ${({ theme }) => theme.COLORS.COMIC_INK};
+  color: ${({ theme }) => theme.COLORS.COMIC_ON_LIGHT};
 
   font-family: ${({ theme }) => theme.FONTS.COMIC_DISPLAY};
   font-size: 16px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 
-  border-bottom: 3.5px solid ${({ theme }) => theme.COLORS.COMIC_INK};
+  border-bottom: 3.5px solid ${({ theme }) => theme.COLORS.COMIC_BORDER};
 `
 
 export const ContactSignalImage = styled.img`
@@ -263,8 +287,8 @@ export const ContactInfoPanel = styled.div`
   padding: 14px 16px;
 
   background: ${({ theme }) => theme.COLORS.COMIC_PANEL};
-  border: 4px solid ${({ theme }) => theme.COLORS.COMIC_INK};
-  box-shadow: 7px 7px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+  border: 4px solid ${({ theme }) => theme.COLORS.COMIC_BORDER};
+  box-shadow: 7px 7px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
 
   @media (max-width: 980px) {
     display: none;
@@ -276,8 +300,8 @@ export const ContactEyebrow = styled.span`
   margin-bottom: 6px;
   padding: 2px 10px;
 
-  background: ${({ theme }) => theme.COLORS.COMIC_INK};
-  color: ${({ theme }) => theme.COLORS.COMIC_YELLOW};
+  background: ${({ theme }) => theme.COLORS.COMIC_BADGE_BG};
+  color: ${({ theme }) => theme.COLORS.COMIC_BADGE_TEXT};
 
   font-family: ${({ theme }) => theme.FONTS.COMIC_DISPLAY};
   font-size: 15px;
@@ -317,6 +341,22 @@ export const ContactLinksList = styled.div`
   }
 `
 
+export const ContactLinkLabel = styled.strong`
+  font-family: ${({ theme }) => theme.FONTS.COMIC_DISPLAY};
+  font-size: 20px;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: ${({ theme }) => theme.COLORS.COMIC_INK};
+`
+
+export const ContactLinkDescription = styled.span`
+  font-family: ${({ theme }) => theme.FONTS.COMIC_BODY};
+  font-size: 12px;
+  font-weight: 700;
+  color: ${({ theme }) => theme.COLORS.COMIC_INK};
+`
+
 export const ContactLinkCard = styled.a<{ $tone: ContactLinkTone }>`
   display: flex;
   align-items: center;
@@ -326,8 +366,8 @@ export const ContactLinkCard = styled.a<{ $tone: ContactLinkTone }>`
   padding: 9px 10px;
 
   background: ${({ theme }) => theme.COLORS.COMIC_PAPER};
-  border: 3px solid ${({ theme }) => theme.COLORS.COMIC_INK};
-  box-shadow: 3px 3px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+  border: 3px solid ${({ theme }) => theme.COLORS.COMIC_BORDER};
+  box-shadow: 3px 3px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
 
   transition:
     transform 0.14s ease,
@@ -335,9 +375,13 @@ export const ContactLinkCard = styled.a<{ $tone: ContactLinkTone }>`
     background-color 0.14s ease;
 
   &:hover {
-    background: ${({ $tone }) => LINK_TONE_BG[$tone]};
+    background: ${({ theme, $tone }) => getLinkToneBg(theme, $tone)};
     transform: translate(-2px, -2px);
-    box-shadow: 5px 5px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+    box-shadow: 5px 5px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
+
+    ${ContactLinkLabel}, ${ContactLinkDescription} {
+      color: ${({ theme }) => theme.COLORS.COMIC_ON_LIGHT};
+    }
   }
 `
 
@@ -356,31 +400,15 @@ export const ContactLinkIcon = styled.div<{ $tone: ContactLinkTone }>`
   width: 38px;
   height: 38px;
 
-  background: ${({ $tone }) => LINK_TONE_BG[$tone]};
-  border: 3px solid ${({ theme }) => theme.COLORS.COMIC_INK};
-  box-shadow: 2px 2px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+  background: ${({ theme, $tone }) => getLinkToneBg(theme, $tone)};
+  border: 3px solid ${({ theme }) => theme.COLORS.COMIC_BORDER};
+  box-shadow: 2px 2px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
 `
 
 export const ContactLinkCopy = styled.div`
   display: flex;
   flex-direction: column;
   gap: 2px;
-`
-
-export const ContactLinkLabel = styled.strong`
-  font-family: ${({ theme }) => theme.FONTS.COMIC_DISPLAY};
-  font-size: 20px;
-  letter-spacing: 0.05em;
-  line-height: 1;
-  text-transform: uppercase;
-  color: ${({ theme }) => theme.COLORS.COMIC_INK};
-`
-
-export const ContactLinkDescription = styled.span`
-  font-family: ${({ theme }) => theme.FONTS.COMIC_BODY};
-  font-size: 12px;
-  font-weight: 700;
-  color: ${({ theme }) => theme.COLORS.COMIC_INK};
 `
 
 export const ContactLinkArrow = styled.span`
@@ -393,7 +421,7 @@ export const ContactLinkArrow = styled.span`
   height: 28px;
 
   background: ${({ theme }) => theme.COLORS.COMIC_PANEL};
-  border: 2.5px solid ${({ theme }) => theme.COLORS.COMIC_INK};
+  border: 2.5px solid ${({ theme }) => theme.COLORS.COMIC_BORDER};
 `
 
 export const ContactFormPanel = styled.div`
@@ -406,21 +434,25 @@ export const ContactFormPanel = styled.div`
 
   background: ${({ theme }) => theme.COLORS.COMIC_PANEL};
   background-image: radial-gradient(
-    rgba(123, 77, 255, 0.06) 1.2px,
+    ${({ theme }) => theme.COLORS.COMIC_HALFTONE_ACCENT} 1.2px,
     transparent 1.2px
   );
   background-size: 10px 10px;
 
-  border: 4px solid ${({ theme }) => theme.COLORS.COMIC_INK};
-  box-shadow: 8px 8px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+  border: 4px solid ${({ theme }) => theme.COLORS.COMIC_BORDER};
+  box-shadow: 8px 8px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
 `
 
 export const ContactFormHeader = styled.div`
   padding: 9px 12px;
 
   background: ${({ theme }) => theme.COLORS.COMIC_YELLOW};
-  border: 3px solid ${({ theme }) => theme.COLORS.COMIC_INK};
-  box-shadow: 3px 3px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+  border: 3px solid ${({ theme }) => theme.COLORS.COMIC_BORDER};
+  box-shadow: 3px 3px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
+
+  ${ContactPanelTitle}, ${ContactPanelDescription} {
+    color: ${({ theme }) => theme.COLORS.COMIC_ON_LIGHT};
+  }
 `
 
 export const ContactForm = styled.form`
@@ -464,8 +496,8 @@ const inputStyles = css`
   font-size: 14px;
   font-weight: 700;
 
-  border: 3px solid ${({ theme }) => theme.COLORS.COMIC_INK};
-  box-shadow: 3px 3px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+  border: 3px solid ${({ theme }) => theme.COLORS.COMIC_BORDER};
+  box-shadow: 3px 3px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
   outline: none;
 
   transition:
@@ -475,12 +507,12 @@ const inputStyles = css`
 
   &:focus {
     background: ${({ theme }) => theme.COLORS.COMIC_PANEL};
-    box-shadow: 5px 5px 0 ${({ theme }) => theme.COLORS.COMIC_PURPLE};
+    box-shadow: 5px 5px 0 ${({ theme }) => theme.COLORS.COMIC_CYAN};
     transform: translate(-1px, -1px);
   }
 
   &::placeholder {
-    color: rgba(17, 17, 17, 0.5);
+    color: ${({ theme }) => theme.COLORS.COMIC_PLACEHOLDER};
   }
 `
 
@@ -523,7 +555,7 @@ export const ContactSubmitButton = styled.button`
   padding: 13px 26px;
 
   background: ${({ theme }) => theme.COLORS.COMIC_RED};
-  color: ${({ theme }) => theme.COLORS.GRAY_0};
+  color: ${({ theme }) => theme.COLORS.COMIC_ON_DARK};
 
   font-family: ${({ theme }) => theme.FONTS.COMIC_DISPLAY};
   font-size: 22px;
@@ -531,23 +563,38 @@ export const ContactSubmitButton = styled.button`
   text-transform: uppercase;
   line-height: 1;
 
-  border: 4px solid ${({ theme }) => theme.COLORS.COMIC_INK};
-  box-shadow: 5px 5px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+  border: 4px solid ${({ theme }) => theme.COLORS.COMIC_BORDER};
+  box-shadow: 5px 5px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
   cursor: pointer;
 
   transition:
     transform 0.14s ease,
     box-shadow 0.14s ease,
-    background-color 0.14s ease;
+    background-color 0.14s ease,
+    color 0.14s ease;
 
   &:hover {
-    background: ${({ theme }) => theme.COLORS.COMIC_PURPLE};
+    background: ${({ theme }) =>
+      theme.MODE === 'dark'
+        ? theme.COLORS.COMIC_CYAN
+        : theme.COLORS.COMIC_PURPLE};
+    color: ${({ theme }) =>
+      theme.MODE === 'dark'
+        ? theme.COLORS.COMIC_ON_LIGHT
+        : theme.COLORS.COMIC_ON_DARK};
     transform: translate(-2px, -2px) rotate(-1deg);
-    box-shadow: 7px 7px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+    box-shadow: 7px 7px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
+
+    svg {
+      color: ${({ theme }) =>
+        theme.MODE === 'dark'
+          ? theme.COLORS.COMIC_ON_LIGHT
+          : theme.COLORS.COMIC_ON_DARK} !important;
+    }
   }
 
   &:active {
     transform: translate(2px, 2px);
-    box-shadow: 2px 2px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+    box-shadow: 2px 2px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
   }
 `

@@ -1,12 +1,18 @@
 import styled, { css } from 'styled-components'
 import { SpiderSticker } from 'components/SpiderSticker'
+import type { AppTheme } from 'themes'
 
 type SocialTone = 'yellow' | 'cyan' | 'purple'
 
-const SOCIAL_BG: Record<SocialTone, string> = {
-  yellow: '#ffd43b',
-  cyan: '#00c2ff',
-  purple: '#b78cff',
+const getSocialBg = (theme: AppTheme, tone: SocialTone) => {
+  switch (tone) {
+    case 'yellow':
+      return theme.COLORS.COMIC_YELLOW
+    case 'cyan':
+      return theme.COLORS.COMIC_CYAN
+    case 'purple':
+      return theme.COLORS.COMIC_PURPLE_SOFT
+  }
 }
 
 export const HomeSectionContainer = styled.section`
@@ -22,10 +28,13 @@ export const HomeSectionContainer = styled.section`
 
   background-color: ${({ theme }) => theme.COLORS.COMIC_PAPER};
   background-image:
-    radial-gradient(rgba(17, 17, 17, 0.1) 1.25px, transparent 1.25px),
+    radial-gradient(
+      ${({ theme }) => theme.COLORS.COMIC_HALFTONE} 1.25px,
+      transparent 1.25px
+    ),
     repeating-conic-gradient(
       from -8deg at 78% 42%,
-      rgba(255, 212, 59, 0.24) 0deg 10deg,
+      ${({ theme }) => theme.COLORS.COMIC_RAY_HOME} 0deg 10deg,
       transparent 10deg 22deg
     );
   background-size:
@@ -82,8 +91,8 @@ export const ComicMastheadStrip = styled.div`
   padding: 7px 14px;
 
   background: ${({ theme }) => theme.COLORS.COMIC_PANEL};
-  border: 4px solid ${({ theme }) => theme.COLORS.COMIC_INK};
-  box-shadow: 5px 5px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+  border: 4px solid ${({ theme }) => theme.COLORS.COMIC_BORDER};
+  box-shadow: 5px 5px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
 
   @media (max-width: 1024px) {
     display: none;
@@ -101,7 +110,7 @@ export const IssueBadge = styled.span`
   padding: 4px 12px;
 
   background: ${({ theme }) => theme.COLORS.COMIC_RED};
-  color: ${({ theme }) => theme.COLORS.GRAY_0};
+  color: ${({ theme }) => theme.COLORS.COMIC_ON_DARK};
 
   font-family: ${({ theme }) => theme.FONTS.COMIC_DISPLAY};
   font-size: 20px;
@@ -109,8 +118,8 @@ export const IssueBadge = styled.span`
   line-height: 1;
   text-transform: uppercase;
 
-  border: 3px solid ${({ theme }) => theme.COLORS.COMIC_INK};
-  box-shadow: 3px 3px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+  border: 3px solid ${({ theme }) => theme.COLORS.COMIC_BORDER};
+  box-shadow: 3px 3px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
   transform: rotate(-2deg);
 `
 
@@ -132,8 +141,8 @@ export const ApprovedStamp = styled.div`
   padding: 4px 10px;
 
   background: ${({ theme }) => theme.COLORS.COMIC_PAPER_ALT};
-  border: 3px solid ${({ theme }) => theme.COLORS.COMIC_INK};
-  box-shadow: 3px 3px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+  border: 3px solid ${({ theme }) => theme.COLORS.COMIC_BORDER};
+  box-shadow: 3px 3px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
   transform: rotate(1.5deg);
 
   @media (max-width: 640px) {
@@ -181,13 +190,13 @@ export const StoryPanel = styled.div`
 
   background-color: ${({ theme }) => theme.COLORS.COMIC_PANEL};
   background-image: radial-gradient(
-    rgba(123, 77, 255, 0.08) 1.2px,
+    ${({ theme }) => theme.COLORS.COMIC_HALFTONE_ACCENT} 1.2px,
     transparent 1.2px
   );
   background-size: 10px 10px;
 
-  border: 5px solid ${({ theme }) => theme.COLORS.COMIC_INK};
-  box-shadow: 8px 8px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+  border: 5px solid ${({ theme }) => theme.COLORS.COMIC_BORDER};
+  box-shadow: 8px 8px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
 
   @media (max-width: 1024px) {
     gap: 16px;
@@ -206,8 +215,8 @@ export const CaptionBar = styled.div`
   margin-top: -6px;
 
   background: ${({ theme }) => theme.COLORS.COMIC_YELLOW};
-  border: 3.5px solid ${({ theme }) => theme.COLORS.COMIC_INK};
-  box-shadow: 4px 4px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+  border: 3.5px solid ${({ theme }) => theme.COLORS.COMIC_BORDER};
+  box-shadow: 4px 4px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
   transform: rotate(-0.6deg);
 `
 
@@ -217,14 +226,14 @@ export const OriginLabel = styled.span`
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: ${({ theme }) => theme.COLORS.COMIC_INK};
+  color: ${({ theme }) => theme.COLORS.COMIC_ON_LIGHT};
 `
 
 export const RoleBadge = styled.span`
   padding: 3px 10px;
 
-  background: ${({ theme }) => theme.COLORS.COMIC_INK};
-  color: ${({ theme }) => theme.COLORS.COMIC_YELLOW};
+  background: ${({ theme }) => theme.COLORS.COMIC_BADGE_BG};
+  color: ${({ theme }) => theme.COLORS.COMIC_BADGE_TEXT};
 
   font-family: ${({ theme }) => theme.FONTS.COMIC_DISPLAY};
   font-size: 17px;
@@ -260,7 +269,7 @@ export const GreetingTag = styled.span`
   padding: 4px 14px;
 
   background: ${({ theme }) => theme.COLORS.COMIC_CYAN};
-  color: ${({ theme }) => theme.COLORS.COMIC_INK};
+  color: ${({ theme }) => theme.COLORS.COMIC_ON_LIGHT};
 
   font-family: ${({ theme }) => theme.FONTS.COMIC_DISPLAY};
   font-size: clamp(24px, 2.5vw, 34px);
@@ -268,8 +277,8 @@ export const GreetingTag = styled.span`
   line-height: 1;
   text-transform: uppercase;
 
-  border: 3.5px solid ${({ theme }) => theme.COLORS.COMIC_INK};
-  box-shadow: 4px 4px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+  border: 3.5px solid ${({ theme }) => theme.COLORS.COMIC_BORDER};
+  box-shadow: 4px 4px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
   transform: rotate(-3deg);
 `
 
@@ -280,11 +289,22 @@ export const HeroName = styled.h1`
   line-height: 0.92;
   text-transform: uppercase;
 
-  color: ${({ theme }) => theme.COLORS.COMIC_PURPLE};
-  -webkit-text-stroke: 2px ${({ theme }) => theme.COLORS.COMIC_INK};
-  text-shadow:
-    4px 4px 0 ${({ theme }) => theme.COLORS.COMIC_YELLOW},
-    7px 7px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+  ${({ theme }) =>
+    theme.MODE === 'dark'
+      ? css`
+          color: ${theme.COLORS.COMIC_INK};
+          -webkit-text-stroke: 2px ${theme.COLORS.COMIC_ON_LIGHT};
+          text-shadow:
+            4px 4px 0 ${theme.COLORS.COMIC_RED},
+            7px 7px 0 ${theme.COLORS.COMIC_ON_LIGHT};
+        `
+      : css`
+          color: ${theme.COLORS.COMIC_PURPLE};
+          -webkit-text-stroke: 2px ${theme.COLORS.COMIC_BORDER};
+          text-shadow:
+            4px 4px 0 ${theme.COLORS.COMIC_YELLOW},
+            7px 7px 0 ${theme.COLORS.COMIC_SHADOW};
+        `}
 `
 
 export const SpeechBubble = styled.div`
@@ -292,9 +312,9 @@ export const SpeechBubble = styled.div`
   padding: 13px 16px;
 
   background: ${({ theme }) => theme.COLORS.COMIC_PAPER};
-  border: 3.5px solid ${({ theme }) => theme.COLORS.COMIC_INK};
+  border: 3.5px solid ${({ theme }) => theme.COLORS.COMIC_BORDER};
   border-radius: 20px;
-  box-shadow: 5px 5px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+  box-shadow: 5px 5px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
 
   &::before {
     content: '';
@@ -307,7 +327,7 @@ export const SpeechBubble = styled.div`
 
     border-top: 12px solid transparent;
     border-bottom: 14px solid transparent;
-    border-left: 22px solid ${({ theme }) => theme.COLORS.COMIC_INK};
+    border-left: 22px solid ${({ theme }) => theme.COLORS.COMIC_BORDER};
   }
 
   &::after {
@@ -334,7 +354,7 @@ export const SpeechBubble = styled.div`
       border-left: 12px solid transparent;
       border-right: 14px solid transparent;
       border-bottom: 0;
-      border-top: 22px solid ${({ theme }) => theme.COLORS.COMIC_INK};
+      border-top: 22px solid ${({ theme }) => theme.COLORS.COMIC_BORDER};
     }
 
     &::after {
@@ -378,7 +398,7 @@ export const ComicCtaButton = styled.button`
   padding: 13px 26px;
 
   background: ${({ theme }) => theme.COLORS.COMIC_RED};
-  color: ${({ theme }) => theme.COLORS.GRAY_0};
+  color: ${({ theme }) => theme.COLORS.COMIC_ON_DARK};
 
   font-family: ${({ theme }) => theme.FONTS.COMIC_DISPLAY};
   font-size: 24px;
@@ -386,31 +406,46 @@ export const ComicCtaButton = styled.button`
   text-transform: uppercase;
   line-height: 1;
 
-  border: 4px solid ${({ theme }) => theme.COLORS.COMIC_INK};
-  box-shadow: 6px 6px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+  border: 4px solid ${({ theme }) => theme.COLORS.COMIC_BORDER};
+  box-shadow: 6px 6px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
   cursor: pointer;
 
   transition:
     transform 0.14s ease,
     box-shadow 0.14s ease,
-    background-color 0.14s ease;
+    background-color 0.14s ease,
+    color 0.14s ease;
 
   &:hover {
-    background: ${({ theme }) => theme.COLORS.COMIC_PURPLE};
+    background: ${({ theme }) =>
+      theme.MODE === 'dark'
+        ? theme.COLORS.COMIC_CYAN
+        : theme.COLORS.COMIC_PURPLE};
+    color: ${({ theme }) =>
+      theme.MODE === 'dark'
+        ? theme.COLORS.COMIC_ON_LIGHT
+        : theme.COLORS.COMIC_ON_DARK};
     transform: translate(-2px, -2px) rotate(-1deg);
-    box-shadow: 8px 8px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+    box-shadow: 8px 8px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
+
+    svg {
+      color: ${({ theme }) =>
+        theme.MODE === 'dark'
+          ? theme.COLORS.COMIC_ON_LIGHT
+          : theme.COLORS.COMIC_ON_DARK} !important;
+    }
   }
 
   &:active {
     transform: translate(3px, 3px);
-    box-shadow: 2px 2px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+    box-shadow: 2px 2px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
   }
 
   @media (max-width: 520px) {
     padding: 10px 16px;
     font-size: 19px;
     gap: 8px;
-    box-shadow: 4px 4px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+    box-shadow: 4px 4px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
   }
 `
 
@@ -429,8 +464,8 @@ export const SocialComicButton = styled.button<{ $tone: SocialTone }>`
   height: 48px;
 
   background: ${({ theme }) => theme.COLORS.COMIC_PAPER};
-  border: 3.5px solid ${({ theme }) => theme.COLORS.COMIC_INK};
-  box-shadow: 4px 4px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+  border: 3.5px solid ${({ theme }) => theme.COLORS.COMIC_BORDER};
+  box-shadow: 4px 4px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
   cursor: pointer;
 
   transition:
@@ -439,14 +474,18 @@ export const SocialComicButton = styled.button<{ $tone: SocialTone }>`
     background-color 0.14s ease;
 
   &:hover {
-    background: ${({ $tone }) => SOCIAL_BG[$tone]};
+    background: ${({ theme, $tone }) => getSocialBg(theme, $tone)};
     transform: translate(-2px, -3px) rotate(-4deg);
-    box-shadow: 6px 6px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+    box-shadow: 6px 6px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
+
+    svg {
+      color: ${({ theme }) => theme.COLORS.COMIC_ON_LIGHT} !important;
+    }
   }
 
   &:active {
     transform: translate(2px, 2px);
-    box-shadow: 1px 1px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+    box-shadow: 1px 1px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
   }
 
   @media (max-width: 520px) {

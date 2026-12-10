@@ -23,7 +23,7 @@ const ART_STICKER_BASE = css`
   cursor: pointer;
   user-select: none;
 
-  filter: drop-shadow(4px 5px 0 ${({ theme }) => theme.COLORS.COMIC_INK});
+  filter: drop-shadow(4px 5px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW});
   transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
 
   svg,
@@ -49,7 +49,9 @@ export const SpiderPeekingButton = styled.button`
   z-index: 9;
 
   transform: rotate(1.1deg);
-  filter: drop-shadow(4px 4px 0 rgba(17, 17, 17, 0.85));
+  filter: drop-shadow(
+    4px 4px 0 ${({ theme }) => theme.COLORS.COMIC_DROP_SHADOW}
+  );
 
   &:hover {
     transform: rotate(-1.5deg) translateY(-4px) scale(1.06);
@@ -116,13 +118,27 @@ export const DieCutStickerButton = styled.button<{
   cursor: pointer;
   user-select: none;
 
-  background: ${({ $tone }) => STICKER_TONE_CONFIG[$tone].background};
-  color: ${({ $tone }) => STICKER_TONE_CONFIG[$tone].color};
-  border: 3px solid ${({ theme }) => theme.COLORS.COMIC_INK};
+  background: ${({ theme, $tone }) =>
+    theme.MODE === 'dark'
+      ? $tone === 'red'
+        ? theme.COLORS.COMIC_RED
+        : $tone === 'purple'
+          ? theme.COLORS.COMIC_BADGE_BG
+          : STICKER_TONE_CONFIG[$tone].background
+      : STICKER_TONE_CONFIG[$tone].background};
+  color: ${({ theme, $tone }) =>
+    theme.MODE === 'dark'
+      ? $tone === 'red'
+        ? theme.COLORS.COMIC_ON_DARK
+        : $tone === 'purple'
+          ? theme.COLORS.COMIC_CYAN
+          : STICKER_TONE_CONFIG[$tone].color
+      : STICKER_TONE_CONFIG[$tone].color};
+  border: 3px solid ${({ theme }) => theme.COLORS.COMIC_ON_LIGHT};
   box-shadow:
-    0 0 0 3px ${({ theme }) => theme.COLORS.GRAY_0},
-    0 0 0 5.5px ${({ theme }) => theme.COLORS.COMIC_INK},
-    6px 6px 0 3px ${({ theme }) => theme.COLORS.COMIC_INK};
+    0 0 0 3px ${({ theme }) => theme.COLORS.COMIC_BORDER},
+    0 0 0 5.5px ${({ theme }) => theme.COLORS.COMIC_ON_LIGHT},
+    6px 6px 0 3px ${({ theme }) => theme.COLORS.COMIC_SHADOW};
 
   font-family: ${({ theme }) => theme.FONTS.COMIC_DISPLAY};
   font-size: 19px;
@@ -141,9 +157,9 @@ export const DieCutStickerButton = styled.button<{
     transform: rotate(calc(var(--sticker-rot) + 4deg)) scale(1.08)
       translateY(-2px);
     box-shadow:
-      0 0 0 3px ${({ theme }) => theme.COLORS.GRAY_0},
-      0 0 0 5.5px ${({ theme }) => theme.COLORS.COMIC_INK},
-      8px 8px 0 3px ${({ theme }) => theme.COLORS.COMIC_INK};
+      0 0 0 3px ${({ theme }) => theme.COLORS.COMIC_BORDER},
+      0 0 0 5.5px ${({ theme }) => theme.COLORS.COMIC_ON_LIGHT},
+      8px 8px 0 3px ${({ theme }) => theme.COLORS.COMIC_SHADOW};
   }
 
   &:active {

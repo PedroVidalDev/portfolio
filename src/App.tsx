@@ -1,30 +1,37 @@
-import { ThemeProvider } from 'styled-components'
 import { Bounce, ToastContainer } from 'react-toastify'
 
-import { themes } from './themes'
 import { GlobalStyle } from 'themes/globalStyle'
 
 import { LanguageContextProvider } from 'contexts/LanguageContext'
+import { ThemeContextProvider, useThemeContext } from 'contexts/ThemeContext'
 import { AppRoutes } from './Routes'
+
+const AppContent = () => {
+  const { themeMode } = useThemeContext()
+
+  return (
+    <LanguageContextProvider>
+      <GlobalStyle />
+      <ToastContainer
+        position='top-center'
+        autoClose={2500}
+        hideProgressBar={false}
+        newestOnTop={false}
+        closeOnClick={false}
+        rtl={false}
+        theme={themeMode}
+        transition={Bounce}
+      />
+      <AppRoutes />
+    </LanguageContextProvider>
+  )
+}
 
 function App() {
   return (
-    <ThemeProvider theme={themes}>
-      <LanguageContextProvider>
-        <GlobalStyle />
-        <ToastContainer
-          position='top-center'
-          autoClose={2500}
-          hideProgressBar={false}
-          newestOnTop={false}
-          closeOnClick={false}
-          rtl={false}
-          theme='light'
-          transition={Bounce}
-        />
-        <AppRoutes />
-      </LanguageContextProvider>
-    </ThemeProvider>
+    <ThemeContextProvider>
+      <AppContent />
+    </ThemeContextProvider>
   )
 }
 

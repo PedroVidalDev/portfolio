@@ -1,12 +1,15 @@
 import { useTranslation } from 'react-i18next'
-import { FaBars, FaXmark } from 'react-icons/fa6'
+import { FaBars, FaSpider, FaSun, FaXmark } from 'react-icons/fa6'
+import { useTheme } from 'styled-components'
 
 import BrandIcon from 'assets/icon.png'
+import BrandIconSymbiote from 'assets/icon-symbiote.png'
 
 import { HEADER_ITEMS } from './consts'
 import { useHeaderSection } from './hooks/useHeaderSection'
 import {
   BrandBadgeIcon,
+  HeaderControls,
   HeaderSectionContainer,
   IssueTag,
   LanguageSelector,
@@ -14,6 +17,9 @@ import {
   MobileMenuIcon,
   Option,
   Options,
+  ThemeToggleButton,
+  ThemeToggleIcon,
+  ThemeToggleThumb,
   TitleHeader,
 } from './styles'
 import type { HeaderSectionProps } from './types'
@@ -25,13 +31,20 @@ export const HeaderSection = ({
   onNavigate,
 }: HeaderSectionProps) => {
   const { t } = useTranslation()
+  const theme = useTheme()
   const {
     currentLang,
+    isDarkMode,
     menuExpanded,
     handleMenu,
     handleToggleLanguage,
+    handleToggleTheme,
     handleToggleMenu,
   } = useHeaderSection({ onNavigate })
+
+  const themeToggleLabel = isDarkMode
+    ? t('header.themeToggle.toLight')
+    : t('header.themeToggle.toDark')
 
   return (
     <HeaderSectionContainer>
@@ -40,7 +53,10 @@ export const HeaderSection = ({
         aria-label='Pedro Vidal Home'
         onClick={() => handleMenu('home')}
       >
-        <BrandBadgeIcon src={BrandIcon} alt='PV Comic Icon' />
+        <BrandBadgeIcon
+          src={isDarkMode ? BrandIconSymbiote : BrandIcon}
+          alt='PV Comic Icon'
+        />
         <IssueTag>#01</IssueTag>
         <TitleHeader>
           <span>{t('header.headerTitle.part1')}</span>
@@ -54,9 +70,9 @@ export const HeaderSection = ({
         onClick={handleToggleMenu}
       >
         {menuExpanded ? (
-          <FaXmark size={20} color='#111111' />
+          <FaXmark size={20} color={theme.COLORS.COMIC_ON_LIGHT} />
         ) : (
-          <FaBars size={20} color='#111111' />
+          <FaBars size={20} color={theme.COLORS.COMIC_ON_LIGHT} />
         )}
       </MobileMenuIcon>
 
@@ -73,12 +89,32 @@ export const HeaderSection = ({
           </Option>
         ))}
 
-        <LanguageSelector
-          type='button'
-          aria-label='Change language'
-          $language={currentLang}
-          onClick={handleToggleLanguage}
-        />
+        <HeaderControls>
+          <ThemeToggleButton
+            type='button'
+            role='switch'
+            aria-checked={isDarkMode}
+            aria-label={themeToggleLabel}
+            title={themeToggleLabel}
+            $isDark={isDarkMode}
+            onClick={handleToggleTheme}
+          >
+            <ThemeToggleThumb $isDark={isDarkMode} />
+            <ThemeToggleIcon $active={!isDarkMode}>
+              <FaSun size={12} />
+            </ThemeToggleIcon>
+            <ThemeToggleIcon $active={isDarkMode}>
+              <FaSpider size={13} />
+            </ThemeToggleIcon>
+          </ThemeToggleButton>
+
+          <LanguageSelector
+            type='button'
+            aria-label='Change language'
+            $language={currentLang}
+            onClick={handleToggleLanguage}
+          />
+        </HeaderControls>
       </Options>
     </HeaderSectionContainer>
   )

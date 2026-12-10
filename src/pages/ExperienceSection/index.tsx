@@ -154,7 +154,7 @@ export const ExperienceSection = () => {
                       <Icon
                         name={section.icon}
                         size={20}
-                        color={isSelected ? 'COMIC_YELLOW' : 'COMIC_INK'}
+                        color={isSelected ? 'COMIC_BADGE_TEXT' : 'COMIC_INK'}
                       />
                     </ExperienceNavigationIcon>
                   </ExperienceNavigationMeta>

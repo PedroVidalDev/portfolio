@@ -21,13 +21,13 @@ export const ExperienceItemDetails = styled.article`
 
   background: ${({ theme }) => theme.COLORS.COMIC_PAPER};
   background-image: radial-gradient(
-    rgba(17, 17, 17, 0.06) 1px,
+    ${({ theme }) => theme.COLORS.COMIC_HALFTONE} 1px,
     transparent 1px
   );
   background-size: 9px 9px;
 
-  border: 4px solid ${({ theme }) => theme.COLORS.COMIC_INK};
-  box-shadow: 6px 6px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+  border: 4px solid ${({ theme }) => theme.COLORS.COMIC_BORDER};
+  box-shadow: 6px 6px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
 
   transition:
     transform 0.15s ease,
@@ -35,7 +35,7 @@ export const ExperienceItemDetails = styled.article`
 
   &:hover {
     transform: translate(-2px, -2px);
-    box-shadow: 8px 8px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+    box-shadow: 8px 8px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
   }
 `
 
@@ -56,8 +56,8 @@ export const ExperienceItemDate = styled.span`
   width: fit-content;
   padding: 3px 10px;
 
-  background: ${({ theme }) => theme.COLORS.COMIC_INK};
-  color: ${({ theme }) => theme.COLORS.COMIC_YELLOW};
+  background: ${({ theme }) => theme.COLORS.COMIC_BADGE_BG};
+  color: ${({ theme }) => theme.COLORS.COMIC_BADGE_TEXT};
 
   font-family: ${({ theme }) => theme.FONTS.COMIC_DISPLAY};
   font-size: 16px;
@@ -92,8 +92,8 @@ export const ExperienceCardAction = styled.button`
   height: 42px;
 
   background: ${({ theme }) => theme.COLORS.COMIC_YELLOW};
-  border: 3px solid ${({ theme }) => theme.COLORS.COMIC_INK};
-  box-shadow: 3px 3px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+  border: 3px solid ${({ theme }) => theme.COLORS.COMIC_BORDER};
+  box-shadow: 3px 3px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
   cursor: pointer;
 
   transition:
@@ -104,7 +104,7 @@ export const ExperienceCardAction = styled.button`
   &:hover {
     background: ${({ theme }) => theme.COLORS.COMIC_CYAN};
     transform: translate(-2px, -2px);
-    box-shadow: 5px 5px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+    box-shadow: 5px 5px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
   }
 `
 
@@ -118,15 +118,15 @@ export const ExperienceTag = styled.span`
   padding: 4px 10px;
 
   background: ${({ theme }) => theme.COLORS.COMIC_CYAN};
-  color: ${({ theme }) => theme.COLORS.COMIC_INK};
+  color: ${({ theme }) => theme.COLORS.COMIC_ON_LIGHT};
 
   font-family: ${({ theme }) => theme.FONTS.COMIC_BODY};
   font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
 
-  border: 2.5px solid ${({ theme }) => theme.COLORS.COMIC_INK};
-  box-shadow: 2px 2px 0 ${({ theme }) => theme.COLORS.COMIC_INK};
+  border: 2.5px solid ${({ theme }) => theme.COLORS.COMIC_BORDER};
+  box-shadow: 2px 2px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
 `
 
 export const ExperienceDescriptionList = styled.ul`
@@ -143,7 +143,7 @@ export const ExperienceDescriptionList = styled.ul`
     color: ${({ theme }) => theme.COLORS.COMIC_INK};
 
     &::marker {
-      color: ${({ theme }) => theme.COLORS.COMIC_RED};
+      color: ${({ theme }) => theme.COLORS.COMIC_CYAN};
     }
   }
 `

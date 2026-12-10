@@ -1,6 +1,7 @@
 import { useState } from 'react'
 
 import { useLanguageContext } from 'contexts/LanguageContext'
+import { useThemeContext } from 'contexts/ThemeContext'
 
 import type { HeaderSectionId } from '../types'
 
@@ -10,6 +11,7 @@ interface UseHeaderSectionParams {
 
 export const useHeaderSection = ({ onNavigate }: UseHeaderSectionParams) => {
   const { currentLang, changeLanguage } = useLanguageContext()
+  const { isDarkMode, toggleTheme } = useThemeContext()
   const [menuExpanded, setMenuExpanded] = useState(false)
 
   const handleMenu = (sectionId?: HeaderSectionId) => {
@@ -27,15 +29,22 @@ export const useHeaderSection = ({ onNavigate }: UseHeaderSectionParams) => {
     handleMenu()
   }
 
+  const handleToggleTheme = () => {
+    toggleTheme()
+    handleMenu()
+  }
+
   const handleToggleMenu = () => {
     setMenuExpanded((prev) => !prev)
   }
 
   return {
     currentLang,
+    isDarkMode,
     menuExpanded,
     handleMenu,
     handleToggleLanguage,
+    handleToggleTheme,
     handleToggleMenu,
   }
 }

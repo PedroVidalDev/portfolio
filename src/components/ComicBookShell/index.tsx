@@ -174,7 +174,7 @@ export const ComicBookShell = () => {
             </span>
             <Icon
               name={nextId ? 'FaArrowRight' : 'FaRotateLeft'}
-              color='COMIC_INK'
+              color='COMIC_ON_LIGHT'
               size={14}
             />
           </TurnButton>

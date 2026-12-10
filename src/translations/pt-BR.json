@@ -8,7 +8,11 @@
         "option2": "Experiência",
         "option3": "Habilidades",
         "option4": "Projetos",
-        "option5": "Contato"
+        "option5": "Contato",
+        "themeToggle": {
+            "toDark": "Ativar modo Simbionte (escuro)",
+            "toLight": "Ativar modo Clássico (claro)"
+        }
     },
     "home": {
         "currentJob": "Engenheiro de Software Pleno",

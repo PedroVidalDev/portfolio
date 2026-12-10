@@ -32,8 +32,8 @@ export const GlobalStyle = createGlobalStyle`
         width: 100%;
         min-height: 100vh;
         overflow: hidden;
-        color-scheme: light;
-        background: #171422;
+        color-scheme: ${({ theme }) => theme.MODE};
+        background: ${({ theme }) => theme.COLORS.COMIC_PAPER};
     }
 
     #root{
