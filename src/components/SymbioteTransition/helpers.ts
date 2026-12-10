@@ -16,9 +16,6 @@ import type {
 const clamp = (value: number, min: number, max: number) =>
   Math.max(min, Math.min(max, value))
 
-const easeInOutCubic = (t: number) =>
-  t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
-
 const easeOutQuart = (t: number) => 1 - Math.pow(1 - t, 4)
 
 const createSeededRandom = (seed: number) => {
@@ -244,15 +241,16 @@ const drawGooeyStroke = (
   ctx.fill()
 }
 
+// Accelerates into peak closure and snaps right back open so there is no lingering black screen
 export const computeCoverageProgress = (timeline: number) => {
   if (timeline < SYMBIOTE_HOLD_START) {
-    return easeInOutCubic(timeline / SYMBIOTE_HOLD_START)
+    return Math.pow(timeline / SYMBIOTE_HOLD_START, 1.45)
   }
   if (timeline <= SYMBIOTE_HOLD_END) {
     return 1
   }
   const retractRatio = (timeline - SYMBIOTE_HOLD_END) / (1 - SYMBIOTE_HOLD_END)
-  return 1 - easeInOutCubic(retractRatio)
+  return Math.pow(1 - retractRatio, 1.45)
 }
 
 export const renderSymbioteFrame = (
@@ -273,7 +271,7 @@ export const renderSymbioteFrame = (
   maskCtx.filter = 'none'
   maskCtx.clearRect(0, 0, SIM_WIDTH, SIM_HEIGHT)
 
-  const isFullCover = coverage >= 0.96
+  const isFullCover = coverage >= 0.985
 
   if (isFullCover) {
     maskCtx.fillStyle = '#000000'
@@ -286,8 +284,8 @@ export const renderSymbioteFrame = (
     rawCtx.lineCap = 'round'
     rawCtx.lineJoin = 'round'
 
-    // Advancing liquid tide along top and bottom borders (late surge)
-    const edgeSurge = Math.pow(clamp((coverage - 0.56) / 0.44, 0, 1), 1.65)
+    // Advancing liquid tide along top and bottom borders (very late surge to keep tendrils visible longer)
+    const edgeSurge = Math.pow(clamp((coverage - 0.68) / 0.32, 0, 1), 1.5)
     const bottomTide = edgeSurge * (SIM_HEIGHT * 0.62)
     const topTide = edgeSurge * (SIM_HEIGHT * 0.58)
 
@@ -319,8 +317,8 @@ export const renderSymbioteFrame = (
       rawCtx.fill()
     }
 
-    // Keep tendrils sleek and stringy early on, then swell into viscous sheets
-    const swellFactor = 1 + Math.pow(coverage, 4.1) * 5.8
+    // Keep tendrils sleek and stringy almost all the way, swelling only right at closure
+    const swellFactor = 1 + Math.pow(coverage, 5.2) * 5.8
     const tendrilSnapshots: ({ x: number; y: number }[] | null)[] = new Array(
       tendrils.length,
     ).fill(null)
@@ -519,20 +517,16 @@ export const renderSymbioteFrame = (
 
   const [outR, outG, outB] = SYMBIOTE_PALETTE.outline
   const [bodyR, bodyG, bodyB] = SYMBIOTE_PALETTE.body
-  const [ripR, ripG, ripB] = SYMBIOTE_PALETTE.innerRipple
   const [midR, midG, midB] = SYMBIOTE_PALETTE.midHighlight
   const [specR, specG, specB] = SYMBIOTE_PALETTE.specHighlight
   const [glintR, glintG, glintB] = SYMBIOTE_PALETTE.wetGlint
 
   const shiftX = 3
   const shiftY = 3
-  const ripplePhase = timeline * 10.5
 
   for (let y = 0; y < SIM_HEIGHT; y++) {
     const rowOffset = y * SIM_WIDTH
     const prevRowOffset = Math.max(0, y - shiftY) * SIM_WIDTH
-    const sinY = Math.sin(y * 0.029 - ripplePhase * 0.55)
-    const cosY = Math.cos(y * 0.017 + ripplePhase * 0.35)
 
     for (let x = 0; x < SIM_WIDTH; x++) {
       const idx = (rowOffset + x) * 4
@@ -585,27 +579,9 @@ export const renderSymbioteFrame = (
         dstData[idx + 2] = midB
         dstData[idx + 3] = 255
       } else {
-        // Subtle organic liquid oil sheen rippling inside thick symbiote body
-        const waveVal =
-          Math.sin(x * 0.021 + y * 0.013 + ripplePhase * 0.8 + sinY * 1.6) *
-            0.55 +
-          Math.cos(x * 0.014 - y * 0.027 - ripplePhase * 0.6 + cosY * 1.4) *
-            0.45 +
-          Math.sin((x - y * 0.7) * 0.032 + ripplePhase * 1.1) * 0.32
-
-        if (waveVal > 1.02) {
-          dstData[idx] = midR
-          dstData[idx + 1] = midG
-          dstData[idx + 2] = midB
-        } else if (waveVal > 0.62) {
-          dstData[idx] = ripR
-          dstData[idx + 1] = ripG
-          dstData[idx + 2] = ripB
-        } else {
-          dstData[idx] = bodyR
-          dstData[idx + 1] = bodyG
-          dstData[idx + 2] = bodyB
-        }
+        dstData[idx] = bodyR
+        dstData[idx + 1] = bodyG
+        dstData[idx + 2] = bodyB
         dstData[idx + 3] = 255
       }
     }
