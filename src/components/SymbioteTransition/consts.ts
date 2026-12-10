@@ -6,6 +6,7 @@ export const SYMBIOTE_HOLD_END = 0.51
 export const SIM_WIDTH = 720
 export const SIM_HEIGHT = 405
 export const SIM_BLUR_PX = 7
+export const SIM_BLEED_PX = 18
 
 export const SYMBIOTE_PALETTE = {
   outline: [3, 4, 9] as const,

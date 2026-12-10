@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 
 import {
+  SIM_BLEED_PX,
   SIM_HEIGHT,
   SIM_WIDTH,
   SYMBIOTE_DURATION_MS,
@@ -98,7 +99,17 @@ export const useSymbioteTransition = ({
 
       displayCtx.clearRect(0, 0, canvas.width, canvas.height)
       displayCtx.imageSmoothingEnabled = true
-      displayCtx.drawImage(outCanvas, 0, 0, canvas.width, canvas.height)
+      displayCtx.drawImage(
+        outCanvas,
+        SIM_BLEED_PX,
+        SIM_BLEED_PX,
+        SIM_WIDTH - SIM_BLEED_PX * 2,
+        SIM_HEIGHT - SIM_BLEED_PX * 2,
+        0,
+        0,
+        canvas.width,
+        canvas.height,
+      )
 
       if (!midpointFired && timeline >= SYMBIOTE_MIDPOINT_RATIO) {
         midpointFired = true
