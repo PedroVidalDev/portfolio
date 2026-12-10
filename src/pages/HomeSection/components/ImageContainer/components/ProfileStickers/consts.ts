@@ -28,15 +28,6 @@ export const STICKER_TONE_CONFIG: Record<
 
 export const PROFILE_STICKERS: ProfileStickerItem[] = [
   {
-    id: 'web-dev-tag',
-    label: 'WEB-DEV',
-    iconName: 'FaCode',
-    tone: 'cyan',
-    slot: 'top-left',
-    rotation: -9,
-    burstPoint: { x: 96, y: 92 },
-  },
-  {
     id: 'fullstack-badge',
     label: 'FULLSTACK',
     iconName: 'FaTerminal',
@@ -57,6 +48,7 @@ export const PROFILE_STICKERS: ProfileStickerItem[] = [
 ]
 
 export const SPIDER_ART_BURST_POINTS = {
+  peeking: { x: 96, y: 78 },
   sense: { x: 84, y: 175 },
   emblem: { x: 274, y: 162 },
 }

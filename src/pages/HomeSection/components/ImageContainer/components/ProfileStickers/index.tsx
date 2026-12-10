@@ -1,3 +1,4 @@
+import SpiderPeekingImg from 'assets/comic/spider-peeking.png'
 import { Icon } from 'components/Icon'
 
 import { SpiderEmblemArt } from './components/SpiderEmblemArt'
@@ -8,9 +9,9 @@ import {
   STICKER_TONE_CONFIG,
 } from './consts'
 import {
-  ComicTapeStrip,
   DieCutStickerButton,
   SpiderEmblemButton,
+  SpiderPeekingButton,
   SpiderSenseButton,
 } from './styles'
 import type { ProfileStickersProps } from './types'
@@ -18,7 +19,18 @@ import type { ProfileStickersProps } from './types'
 export const ProfileStickers = ({ onStickerClick }: ProfileStickersProps) => {
   return (
     <>
-      <ComicTapeStrip aria-hidden='true' />
+      <SpiderPeekingButton
+        type='button'
+        aria-label='Spider-Man peeking comic sticker'
+        onClick={() =>
+          onStickerClick(
+            SPIDER_ART_BURST_POINTS.peeking.x,
+            SPIDER_ART_BURST_POINTS.peeking.y,
+          )
+        }
+      >
+        <img src={SpiderPeekingImg} alt='' aria-hidden='true' />
+      </SpiderPeekingButton>
 
       <SpiderSenseButton
         type='button'

@@ -4,10 +4,6 @@ import { STICKER_TONE_CONFIG } from './consts'
 import type { StickerSlot, StickerTone } from './types'
 
 const SLOT_POSITIONS: Record<StickerSlot, ReturnType<typeof css>> = {
-  'top-left': css`
-    top: 14px;
-    left: -28px;
-  `,
   'lower-right': css`
     top: 56%;
     right: -26px;
@@ -30,11 +26,13 @@ const ART_STICKER_BASE = css`
   filter: drop-shadow(4px 5px 0 ${({ theme }) => theme.COLORS.COMIC_INK});
   transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
 
-  svg {
+  svg,
+  img {
     display: block;
     width: 100%;
-    height: 100%;
+    height: auto;
     overflow: visible;
+    pointer-events: none;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -42,30 +40,30 @@ const ART_STICKER_BASE = css`
   }
 `
 
-export const ComicTapeStrip = styled.span`
-  position: absolute;
-  top: -13px;
-  left: 34%;
-  z-index: 6;
+export const SpiderPeekingButton = styled.button`
+  ${ART_STICKER_BASE}
 
-  width: 88px;
-  height: 24px;
-  pointer-events: none;
+  top: -66px;
+  left: 16px;
+  width: 122px;
+  z-index: 9;
 
-  background: repeating-linear-gradient(
-    -45deg,
-    rgba(255, 212, 59, 0.92) 0 7px,
-    rgba(255, 228, 94, 0.92) 7px 14px
-  );
-  border: 2.5px solid ${({ theme }) => theme.COLORS.COMIC_INK};
-  box-shadow: 3px 3px 0 rgba(17, 17, 17, 0.85);
-  transform: rotate(-4deg);
+  transform: rotate(1.1deg);
+  filter: drop-shadow(4px 4px 0 rgba(17, 17, 17, 0.85));
+
+  &:hover {
+    transform: rotate(-1.5deg) translateY(-4px) scale(1.06);
+  }
+
+  &:active {
+    transform: rotate(1.1deg) scale(0.96);
+  }
 `
 
 export const SpiderSenseButton = styled.button`
   ${ART_STICKER_BASE}
 
-  top: 32%;
+  top: 28%;
   left: -24px;
   width: 62px;
   height: 62px;
