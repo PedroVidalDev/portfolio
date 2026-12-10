@@ -2,7 +2,7 @@ import type { IconProps } from 'components/Icon/types'
 
 export type StickerTone = 'cyan' | 'purple' | 'red' | 'yellow'
 
-export type StickerSlot = 'top-left' | 'mid-right' | 'bottom-right'
+export type StickerSlot = 'mid-left' | 'lower-right' | 'bottom-right'
 
 export interface ProfileStickerItem {
   id: string

@@ -28,32 +28,36 @@ export const STICKER_TONE_CONFIG: Record<
 
 export const PROFILE_STICKERS: ProfileStickerItem[] = [
   {
-    id: 'dev-tag',
-    label: 'DEV',
+    id: 'web-dev-tag',
+    label: 'WEB-DEV',
     iconName: 'FaCode',
     tone: 'cyan',
-    slot: 'top-left',
-    rotation: -9,
-    burstPoint: { x: 96, y: 92 },
+    slot: 'mid-left',
+    rotation: -8,
+    burstPoint: { x: 96, y: 215 },
   },
   {
     id: 'fullstack-badge',
     label: 'FULLSTACK',
     iconName: 'FaTerminal',
     tone: 'purple',
-    slot: 'mid-right',
-    rotation: 7,
-    burstPoint: { x: 280, y: 210 },
+    slot: 'lower-right',
+    rotation: 6,
+    burstPoint: { x: 280, y: 255 },
   },
   {
-    id: 'build-bolt',
-    label: 'BUILD!',
-    iconName: 'FaBolt',
+    id: 'thwip-spider',
+    label: 'THWIP!',
+    iconName: 'FaSpider',
     tone: 'red',
     slot: 'bottom-right',
-    rotation: -7,
+    rotation: -6,
     burstPoint: { x: 268, y: 340 },
   },
 ]
 
-export const SPIDER_SENSE_BURST_POINT = { x: 84, y: 185 }
+export const SPIDER_ART_BURST_POINTS = {
+  mask: { x: 86, y: 76 },
+  sense: { x: 84, y: 158 },
+  emblem: { x: 274, y: 162 },
+}

@@ -4,6 +4,7 @@ import HeroActionInset from 'assets/comic/hero-action-inset.png'
 import ProfilePhoto from 'assets/profile.jpeg'
 import { ComicBurst } from 'components/ComicBurst'
 
+import { DanglingSpiderOverlay } from './components/DanglingSpiderOverlay'
 import { ProfileStickers } from './components/ProfileStickers'
 import { useImageContainer } from './hooks/useImageContainer'
 import {
@@ -38,6 +39,7 @@ export const ImageContainer = () => {
               alt='Pedro Vidal - Software Engineer'
             />
             <PanelHalftoneOverlay />
+            <DanglingSpiderOverlay />
             <ClickHintTag>{t('home.comic.panelNote')}</ClickHintTag>
 
             {bursts.map((burst) => (

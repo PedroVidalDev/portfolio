@@ -4,19 +4,43 @@ import { STICKER_TONE_CONFIG } from './consts'
 import type { StickerSlot, StickerTone } from './types'
 
 const SLOT_POSITIONS: Record<StickerSlot, ReturnType<typeof css>> = {
-  'top-left': css`
-    top: 18px;
-    left: -26px;
+  'mid-left': css`
+    top: 45%;
+    left: -32px;
   `,
-  'mid-right': css`
-    top: 44%;
-    right: -24px;
+  'lower-right': css`
+    top: 56%;
+    right: -26px;
   `,
   'bottom-right': css`
     bottom: -17px;
-    right: 22px;
+    right: 18px;
   `,
 }
+
+const ART_STICKER_BASE = css`
+  position: absolute;
+  z-index: 8;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  user-select: none;
+
+  filter: drop-shadow(4px 5px 0 ${({ theme }) => theme.COLORS.COMIC_INK});
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+`
 
 export const ComicTapeStrip = styled.span`
   position: absolute;
@@ -36,6 +60,63 @@ export const ComicTapeStrip = styled.span`
   border: 2.5px solid ${({ theme }) => theme.COLORS.COMIC_INK};
   box-shadow: 3px 3px 0 rgba(17, 17, 17, 0.85);
   transform: rotate(-4deg);
+`
+
+export const SpiderMaskButton = styled.button`
+  ${ART_STICKER_BASE}
+
+  top: -24px;
+  left: -26px;
+  width: 74px;
+  height: 82px;
+
+  transform: rotate(-12deg);
+
+  &:hover {
+    transform: rotate(-5deg) scale(1.1) translateY(-2px);
+  }
+
+  &:active {
+    transform: rotate(-12deg) scale(0.94);
+  }
+`
+
+export const SpiderSenseButton = styled.button`
+  ${ART_STICKER_BASE}
+
+  top: 23%;
+  left: -24px;
+  width: 60px;
+  height: 60px;
+
+  transform: rotate(-14deg);
+
+  &:hover {
+    transform: rotate(-6deg) scale(1.12);
+  }
+
+  &:active {
+    transform: rotate(-14deg) scale(0.94);
+  }
+`
+
+export const SpiderEmblemButton = styled.button`
+  ${ART_STICKER_BASE}
+
+  top: 31%;
+  right: -28px;
+  width: 68px;
+  height: 68px;
+
+  transform: rotate(10deg);
+
+  &:hover {
+    transform: rotate(18deg) scale(1.1) translateY(-2px);
+  }
+
+  &:active {
+    transform: rotate(10deg) scale(0.94);
+  }
 `
 
 export const DieCutStickerButton = styled.button<{
@@ -88,44 +169,6 @@ export const DieCutStickerButton = styled.button<{
 
   &:active {
     transform: rotate(var(--sticker-rot)) scale(0.96);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
-  }
-`
-
-export const SpiderSenseSticker = styled.button`
-  position: absolute;
-  top: 31%;
-  left: -22px;
-  z-index: 7;
-
-  width: 64px;
-  height: 64px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-  user-select: none;
-
-  transform: rotate(-14deg);
-  filter: drop-shadow(3px 4px 0 ${({ theme }) => theme.COLORS.COMIC_INK});
-  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
-
-  &:hover {
-    transform: rotate(-6deg) scale(1.12);
-  }
-
-  &:active {
-    transform: rotate(-14deg) scale(0.94);
-  }
-
-  svg {
-    display: block;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
   }
 
   @media (prefers-reduced-motion: reduce) {
