@@ -4,9 +4,11 @@ import { useLanguageContext } from 'contexts/LanguageContext'
 
 import {
   EXPERIENCE_BURST_WORDS,
+  EXPERIENCE_PANEL_SCROLL_OFFSET_PX,
   EXPERIENCE_SECTIONS,
   type ExperienceSectionValue,
 } from '../consts'
+import { scrollElementWithinContainer } from '../helpers'
 
 export const useExperienceSection = () => {
   const { currentLang } = useLanguageContext()
@@ -22,10 +24,12 @@ export const useExperienceSection = () => {
 
     if (window.matchMedia('(max-width: 1024px)').matches) {
       window.requestAnimationFrame(() => {
-        contentPanelRef.current?.scrollIntoView({
-          behavior: 'smooth',
-          block: 'start',
-        })
+        if (contentPanelRef.current) {
+          scrollElementWithinContainer(
+            contentPanelRef.current,
+            EXPERIENCE_PANEL_SCROLL_OFFSET_PX,
+          )
+        }
       })
     }
   }

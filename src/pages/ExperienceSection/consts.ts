@@ -24,6 +24,8 @@ export const EXPERIENCE_RESUME_LABEL: LocalizedString = {
   pt: 'Baixar CV',
 }
 
+export const EXPERIENCE_PANEL_SCROLL_OFFSET_PX = 4
+
 export const EXPERIENCE_TAB_TONES = ['yellow', 'cyan', 'purple'] as const
 
 export const EXPERIENCE_BURST_WORDS = [

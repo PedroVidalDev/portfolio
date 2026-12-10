@@ -12,7 +12,9 @@ export const GlobalStyle = createGlobalStyle`
 
     html {
         width: 100%;
-        min-height: 100%;
+        height: 100%;
+        height: 100dvh;
+        overflow: hidden;
         background: var(--color-bg-start);
     }
 
@@ -30,7 +32,8 @@ export const GlobalStyle = createGlobalStyle`
     body {
         font-family: "Poppins", sans-serif;
         width: 100%;
-        min-height: 100vh;
+        height: 100%;
+        height: 100dvh;
         overflow: hidden;
         color-scheme: ${({ theme }) => theme.MODE};
         background: ${({ theme }) => theme.COLORS.COMIC_PAPER};
