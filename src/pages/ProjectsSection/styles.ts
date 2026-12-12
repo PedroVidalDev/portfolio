@@ -503,7 +503,6 @@ export const ProjectVisualFrame = styled.div`
 `
 
 export const ProjectVisual = styled.div<{
-  $image: string
   $clickable: boolean
 }>`
   position: relative;
@@ -516,16 +515,6 @@ export const ProjectVisual = styled.div<{
   overflow: hidden;
 
   background-color: ${({ theme }) => theme.COLORS.COMIC_BADGE_BG};
-  background-image:
-    linear-gradient(
-      180deg,
-      rgba(17, 17, 17, 0.08) 0%,
-      rgba(17, 17, 17, 0.25) 55%,
-      rgba(17, 17, 17, 0.88) 100%
-    ),
-    url(${({ $image }) => $image});
-  background-size: cover;
-  background-position: center;
 
   border: 5px solid ${({ theme }) => theme.COLORS.COMIC_BORDER};
   box-shadow: 10px 10px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
@@ -546,9 +535,36 @@ export const ProjectVisual = styled.div<{
   }
 `
 
+export const ProjectVisualImage = styled.img`
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+`
+
+export const ProjectVisualScrim = styled.div`
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(17, 17, 17, 0.08) 0%,
+    rgba(17, 17, 17, 0.25) 55%,
+    rgba(17, 17, 17, 0.88) 100%
+  );
+`
+
 export const ProjectVisualHalftone = styled.div`
   position: absolute;
   inset: 0;
+  z-index: 1;
   pointer-events: none;
   background-image: radial-gradient(
     rgba(17, 17, 17, 0.18) 1px,

@@ -39,6 +39,8 @@ import {
   ProjectVisualContent,
   ProjectVisualFrame,
   ProjectVisualHalftone,
+  ProjectVisualImage,
+  ProjectVisualScrim,
   ProjectVisualTechs,
   ProjectVisualTitle,
 } from './styles'
@@ -182,7 +184,6 @@ export const ProjectsSection = () => {
 
           <ProjectVisualFrame>
             <ProjectVisual
-              $image={displayedProject.image}
               $clickable={Boolean(displayedProject.deploy)}
               onClick={() => {
                 if (displayedProject.deploy) {
@@ -190,6 +191,12 @@ export const ProjectsSection = () => {
                 }
               }}
             >
+              <ProjectVisualImage
+                src={displayedProject.image}
+                alt={displayedProject.name}
+                draggable={false}
+              />
+              <ProjectVisualScrim />
               <ProjectVisualHalftone />
               <ProjectVisualContent>
                 <ProjectVisualTitle>{displayedProject.name}</ProjectVisualTitle>

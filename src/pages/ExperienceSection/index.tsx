@@ -39,11 +39,11 @@ import {
   ExperienceNavigationTop,
   ExperiencePageBadge,
   ExperiencePageSheet,
+  ExperiencePanelBody,
   ExperiencePanelDescription,
   ExperiencePanelEyebrow,
   ExperiencePanelTitle,
   ExperienceResumeButton,
-  ExperienceScrollBody,
   ExperienceSpiderAccent,
   ExperienceStamp,
 } from './styles'
@@ -198,9 +198,9 @@ export const ExperienceSection = () => {
             </ExperiencePanelDescription>
           </ExperienceContentHeader>
 
-          <ExperienceScrollBody>
+          <ExperiencePanelBody>
             <RightSection selectedExperienceItem={selectedExperienceItem} />
-          </ExperienceScrollBody>
+          </ExperiencePanelBody>
         </ExperienceContentPanel>
       </ExperiencePageSheet>
     </ExperienceContainer>

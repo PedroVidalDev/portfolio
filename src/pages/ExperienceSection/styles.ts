@@ -29,14 +29,15 @@ const getTabColors = (theme: AppTheme, tone: TabTone) => {
 
 export const ExperienceContainer = styled.section`
   position: relative;
+  flex-shrink: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
 
   width: 100%;
-  height: 100%;
+  min-height: 100%;
 
-  padding: 14px clamp(16px, 4vw, 56px);
+  padding: 14px clamp(16px, 4vw, 56px) 28px;
 
   background-color: ${({ theme }) => theme.COLORS.COMIC_PAPER};
   background-image:
@@ -54,8 +55,6 @@ export const ExperienceContainer = styled.section`
     100% 100%;
 
   @media (max-width: 1024px) {
-    height: auto;
-    min-height: 100%;
     padding: 16px 14px 28px;
   }
 `
@@ -85,13 +84,7 @@ export const ExperiencePageSheet = styled.div`
   gap: 12px;
 
   width: 100%;
-  height: 100%;
-  min-height: 0;
   max-width: 1240px;
-
-  @media (max-width: 1024px) {
-    height: auto;
-  }
 `
 
 export const ExperienceMastheadStrip = styled.div`
@@ -497,8 +490,6 @@ export const ExperienceNavigationContent = styled.div`
 `
 
 export const ExperienceContentPanel = styled.div`
-  flex: 1;
-  min-height: 0;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -508,25 +499,11 @@ export const ExperienceContentPanel = styled.div`
   background: ${({ theme }) => theme.COLORS.COMIC_PANEL};
   border: 4px solid ${({ theme }) => theme.COLORS.COMIC_BORDER};
   box-shadow: 8px 8px 0 ${({ theme }) => theme.COLORS.COMIC_SHADOW};
-  overflow: hidden;
-
-  @media (max-width: 1024px) {
-    flex: none;
-    overflow: visible;
-  }
 `
 
-export const ExperienceScrollBody = styled.div`
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  overflow-x: hidden;
-  padding: 2px 6px 6px 2px;
-
-  @media (max-width: 1024px) {
-    overflow: visible;
-    padding: 0;
-  }
+export const ExperiencePanelBody = styled.div`
+  display: flex;
+  flex-direction: column;
 `
 
 export const ExperienceContentHeader = styled.div`
